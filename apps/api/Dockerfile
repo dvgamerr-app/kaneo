@@ -89,7 +89,7 @@ COPY packages/plugin-loader/package.json ./packages/plugin-loader/
 COPY plugins/gantt/package.json ./plugins/gantt/
 COPY apps/api/package.json ./apps/api/
 
-RUN sed -i 's/"prepare": "husky"/"prepare": ""/g' package.json && \
+RUN sed -i 's/"prepare": "bun --bun husky"/"prepare": ""/g' package.json && \
   HUSKY=0 NODE_ENV=production bun install --production --frozen-lockfile --omit=optional
 
 # Production stage - use specific version tag without SHA256

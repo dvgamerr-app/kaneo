@@ -25,15 +25,8 @@ function bun(args) {
 }
 
 function generate(into) {
-  bun(["x", "vp", "run", "--filter", "@kaneo/api^...", "build"]);
-  bun([
-    "run",
-    "--filter",
-    "@kaneo/api",
-    "tsx",
-    "scripts/export-openapi.ts",
-    into,
-  ]);
+  bun(["--bun", "vp", "run", "--filter", "@kaneo/api^...", "build"]);
+  bun(["--cwd", "apps/api", "scripts/export-openapi.ts", into]);
 }
 
 function run() {

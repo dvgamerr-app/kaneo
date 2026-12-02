@@ -24,11 +24,11 @@ test("Expo glob retains recursive matching, dotfile and ignore behavior", async 
     const options = { cwd: directory, dot: true, ignore: "**/ignore.json" };
     assert.deepEqual((await glob("**/*.json", options)).sort(), [
       ".hidden.json",
-      "nested/keep.json",
+      join("nested", "keep.json"),
     ]);
     assert.deepEqual(cliRequire("glob").globSync("**/*.json", options).sort(), [
       ".hidden.json",
-      "nested/keep.json",
+      join("nested", "keep.json"),
     ]);
   } finally {
     await rm(directory, { recursive: true, force: true });
