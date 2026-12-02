@@ -1,6 +1,6 @@
 import type { PluginDescriptor } from "@kaneo/plugin-sdk";
 
-export const OFFICIAL_PLUGINS = ["gantt"] as const;
+export const OFFICIAL_PLUGINS = ["gantt", "mermaid"] as const;
 
 export type OfficialPluginId = (typeof OFFICIAL_PLUGINS)[number];
 

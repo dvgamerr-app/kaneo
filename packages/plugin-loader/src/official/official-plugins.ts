@@ -5,4 +5,5 @@ export type OfficialPlugin = {
 
 export const OFFICIAL_PLUGINS: readonly OfficialPlugin[] = [
   { id: "gantt", packageName: "@kaneo/gantt" },
+  { id: "mermaid", packageName: "@kaneo/mermaid" },
 ];

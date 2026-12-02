@@ -22,6 +22,7 @@ COPY packages/plugin-sdk/bin ./packages/plugin-sdk/bin
 COPY packages/plugin-loader/package.json ./packages/plugin-loader/
 COPY packages/cli/package.json ./packages/cli/
 COPY plugins/gantt/package.json ./plugins/gantt/
+COPY plugins/mermaid/package.json ./plugins/mermaid/
 COPY apps/api/package.json ./apps/api/
 
 # Install dependencies
@@ -38,6 +39,7 @@ COPY packages/plugin-sdk ./packages/plugin-sdk
 COPY packages/plugin-loader ./packages/plugin-loader
 COPY packages/cli ./packages/cli
 COPY plugins/gantt ./plugins/gantt
+COPY plugins/mermaid ./plugins/mermaid
 COPY i18n ./i18n
 COPY apps/api ./apps/api
 
@@ -57,6 +59,9 @@ WORKDIR /app/packages/plugin-sdk
 RUN bun run build
 
 WORKDIR /app/plugins/gantt
+RUN bun run build
+
+WORKDIR /app/plugins/mermaid
 RUN bun run build
 
 WORKDIR /app/packages/cli
@@ -87,6 +92,7 @@ COPY packages/mcp/package.json ./packages/mcp/
 COPY packages/plugin-sdk/package.json ./packages/plugin-sdk/
 COPY packages/plugin-loader/package.json ./packages/plugin-loader/
 COPY plugins/gantt/package.json ./plugins/gantt/
+COPY plugins/mermaid/package.json ./plugins/mermaid/
 COPY apps/api/package.json ./apps/api/
 
 RUN sed -i 's/"prepare": "bun --bun husky"/"prepare": ""/g' package.json && \
@@ -116,11 +122,12 @@ COPY --from=builder --chown=appuser:appuser /app/packages/importers/dist ./packa
 COPY --from=builder --chown=appuser:appuser /app/packages/mcp/dist ./packages/mcp/dist
 COPY --from=builder --chown=appuser:appuser /app/packages/plugin-sdk/dist ./packages/plugin-sdk/dist
 COPY --from=builder --chown=appuser:appuser /app/plugins/gantt/dist ./plugins/gantt/dist
+COPY --from=builder --chown=appuser:appuser /app/plugins/mermaid/dist ./plugins/mermaid/dist
 COPY --from=builder --chown=appuser:appuser /app/packages/plugin-loader/dist ./packages/plugin-loader/dist
 COPY --from=builder --chown=appuser:appuser /app/packages/cli/dist ./packages/cli/dist
 
 # Fail the build early if the runtime dependency layout is broken on the target architecture
-RUN cd /app/apps/api && node -e "const fs=require('fs');for(const m of ['bcryptjs','hono','pg','drizzle-orm','better-auth','ioredis','valibot','octokit','@modelcontextprotocol/sdk']){fs.accessSync('node_modules/'+m+'/package.json')}for(const m of ['email','permissions','importers','plugin-sdk','plugin-loader','gantt']){fs.accessSync('node_modules/@kaneo/'+m+'/dist/index.js')}fs.accessSync('node_modules/@kaneo/gantt/dist/web/index.js');fs.accessSync('/app/packages/cli/dist/kaneo.mjs')" && \
+RUN cd /app/apps/api && node -e "const fs=require('fs');for(const m of ['bcryptjs','hono','pg','drizzle-orm','better-auth','ioredis','valibot','octokit','@modelcontextprotocol/sdk']){fs.accessSync('node_modules/'+m+'/package.json')}for(const m of ['email','permissions','importers','plugin-sdk','plugin-loader','gantt','mermaid']){fs.accessSync('node_modules/@kaneo/'+m+'/dist/index.js')}fs.accessSync('node_modules/@kaneo/gantt/dist/web/index.js');fs.accessSync('node_modules/@kaneo/mermaid/dist/web/index.js');fs.accessSync('/app/packages/cli/dist/kaneo.mjs')" && \
   node -e "require.resolve('semver')" && \
   node --input-type=module -e "import { registerTools } from '@kaneo/mcp/tools'; if (typeof registerTools !== 'function') process.exit(1)"
 

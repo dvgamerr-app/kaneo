@@ -38,6 +38,7 @@
     "@kaneo/gantt": "workspace:*",
     "@kaneo/importers": "workspace:*",
     "@kaneo/mcp": "workspace:*",
+    "@kaneo/mermaid": "workspace:*",
     "@kaneo/permissions": "workspace:*",
     "@kaneo/plugin-loader": "workspace:*",
     "@kaneo/plugin-sdk": "workspace:*",

@@ -15,9 +15,12 @@ describe("selectOfficialPlugins", () => {
 });
 
 describe("OFFICIAL_PLUGINS", () => {
-  it("ships Gantt as a built-in plugin", () => {
+  it("ships Gantt and Mermaid as built-in plugins", () => {
     expect(
       OFFICIAL_PLUGINS.map(({ id, packageName }) => ({ id, packageName })),
-    ).toEqual([{ id: "gantt", packageName: "@kaneo/gantt" }]);
+    ).toEqual([
+      { id: "gantt", packageName: "@kaneo/gantt" },
+      { id: "mermaid", packageName: "@kaneo/mermaid" },
+    ]);
   });
 });
