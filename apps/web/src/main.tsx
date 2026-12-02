@@ -100,8 +100,9 @@ function RootCrashFallback({
 }
 
 const rootElement = document.getElementById("root") as HTMLElement;
-if (!rootElement.innerHTML) {
+if (!rootElement.innerHTML && rootElement.dataset.kaneoMounted === undefined) {
   const root = createRoot(rootElement);
+  rootElement.dataset.kaneoMounted = "";
   root.render(
     <StrictMode>
       <ErrorBoundary fallback={RootCrashFallback}>
