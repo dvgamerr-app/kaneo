@@ -169,6 +169,13 @@
 				"placeholder": "Dán hoặc nhập liên kết…",
 				"apply": "Áp dụng liên kết",
 				"remove": "Xóa liên kết"
+			},
+			"codeBlock": {
+				"copy": "Copy",
+				"noLanguage": "No languages found",
+				"render": "Render",
+				"searchLanguage": "Search languages",
+				"showSource": "Show source"
 			}
 		},
 		"wiki": {
@@ -3441,9 +3448,6 @@
 					"addRowAfter": "Chèn hàng phía dưới",
 					"deleteRow": "Xóa hàng",
 					"deleteTable": "Xóa bảng"
-				},
-				"mermaid": {
-					"renderFailed": "Mermaid diagram couldn't be rendered"
 				}
 			},
 			"importedFrom": "Imported from {{source}}",
@@ -3601,9 +3605,6 @@
 						"onlyYoutube": "Chỉ có thể nhúng liên kết YouTube."
 					},
 					"onlyYoutubeInline": "Chỉ có thể nhúng URL YouTube. Hãy dùng chế độ liên kết thay thế."
-				},
-				"mermaid": {
-					"renderFailed": "Mermaid diagram couldn't be rendered"
 				},
 				"image": {
 					"large": "Large",

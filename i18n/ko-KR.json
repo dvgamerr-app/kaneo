@@ -169,6 +169,13 @@
 				"placeholder": "링크를 붙여넣거나 입력하세요…",
 				"apply": "링크 적용",
 				"remove": "링크 제거"
+			},
+			"codeBlock": {
+				"copy": "Copy",
+				"noLanguage": "No languages found",
+				"render": "Render",
+				"searchLanguage": "Search languages",
+				"showSource": "Show source"
 			}
 		},
 		"wiki": {
@@ -3441,9 +3448,6 @@
 					"addRowAfter": "아래에 행 삽입",
 					"deleteRow": "행 삭제",
 					"deleteTable": "표 삭제"
-				},
-				"mermaid": {
-					"renderFailed": "Mermaid 다이어그램을 렌더링할 수 없습니다"
 				}
 			},
 			"importedFrom": "Imported from {{source}}",
@@ -3601,9 +3605,6 @@
 						"onlyYoutube": "YouTube 링크만 임베드할 수 있습니다."
 					},
 					"onlyYoutubeInline": "YouTube URL만 임베드할 수 있습니다. 대신 링크 모드를 사용하세요."
-				},
-				"mermaid": {
-					"renderFailed": "Mermaid 다이어그램을 렌더링할 수 없습니다"
 				},
 				"image": {
 					"large": "Large",

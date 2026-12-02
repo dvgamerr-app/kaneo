@@ -169,6 +169,13 @@
 				"placeholder": "Plak of typ een link…",
 				"apply": "Link toepassen",
 				"remove": "Link verwijderen"
+			},
+			"codeBlock": {
+				"copy": "Copy",
+				"noLanguage": "No languages found",
+				"render": "Render",
+				"searchLanguage": "Search languages",
+				"showSource": "Show source"
 			}
 		},
 		"wiki": {
@@ -3495,9 +3502,6 @@
 					"addRowAfter": "Rij eronder invoegen",
 					"deleteRow": "Rij verwijderen",
 					"deleteTable": "Tabel verwijderen"
-				},
-				"mermaid": {
-					"renderFailed": "Mermaid-diagram kon niet worden weergegeven"
 				}
 			},
 			"importedFrom": "Imported from {{source}}",
@@ -3655,9 +3659,6 @@
 						"onlyYoutube": "Alleen YouTube-links kunnen worden ingesloten."
 					},
 					"onlyYoutubeInline": "Alleen YouTube URL's kunnen worden ingesloten. Gebruik link-modus."
-				},
-				"mermaid": {
-					"renderFailed": "Mermaid-diagram kon niet worden weergegeven"
 				},
 				"image": {
 					"large": "Large",

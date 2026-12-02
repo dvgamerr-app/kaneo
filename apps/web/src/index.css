@@ -549,47 +549,127 @@ input:-webkit-autofill:active {
     margin: 0 0.15rem;
   }
 
+  /* The colours of a drawn diagram's toolbar (the Mermaid plugin), so both
+     toolbars of a code block look and react the same. */
   .kaneo-codeblock-language {
+    --cb-rule: #bfc0c0;
+    --cb-node: #ffffff;
+    --cb-muted: #4f5d75;
+    --cb-accent: #eb6c36;
+    --cb-accent-text: #bf4520;
+    --cb-accent-tint: rgba(235, 108, 54, 0.08);
+    --cb-focus: #2e5aa8;
     position: fixed;
     z-index: 40;
     display: inline-flex;
     align-items: center;
-    gap: 0.3rem;
+    gap: 4px;
     transform: translateX(-100%);
+  }
+
+  .dark .kaneo-codeblock-language {
+    --cb-rule: #404040;
+    --cb-node: #0f0f0f;
+    --cb-muted: #dedede;
+    --cb-accent: #79b1f9;
+    --cb-accent-text: #a8cdfc;
+    --cb-accent-tint: rgba(121, 177, 249, 0.1);
+    --cb-focus: #dcaf61;
   }
 
   .kaneo-codeblock-language-trigger {
     display: inline-flex;
+    height: 28px;
     max-width: 10rem;
     align-items: center;
     gap: 0.35rem;
-    border: 1px solid color-mix(in srgb, var(--border) 80%, transparent);
-    border-radius: 0.45rem;
-    background: color-mix(in srgb, var(--background) 90%, transparent);
-    padding: 0.2rem 0.5rem;
+    margin: 0;
+    border: 1px solid var(--cb-rule);
+    border-radius: 6px;
+    background: var(--cb-node);
+    padding: 0 0.5rem;
     font-size: 0.72rem;
     line-height: 1;
-    color: color-mix(in srgb, var(--foreground) 80%, transparent);
-    backdrop-filter: blur(8px);
-    transition:
-      border-color 0.12s ease,
-      color 0.12s ease,
-      background-color 0.12s ease;
+    color: var(--cb-muted);
+    box-shadow: none;
+    cursor: pointer;
   }
 
   .kaneo-codeblock-language-trigger:hover {
-    border-color: color-mix(in srgb, var(--ring) 42%, var(--border));
+    border-color: var(--cb-accent);
+    color: var(--cb-accent-text);
+  }
+
+  .kaneo-codeblock-language-trigger:active {
+    border-color: var(--cb-accent);
+    background: var(--cb-accent-tint);
+    color: var(--cb-accent-text);
+  }
+
+  .kaneo-codeblock-language-trigger:focus-visible {
+    outline: 2px solid var(--cb-focus);
+    outline-offset: 1px;
+  }
+
+  .kaneo-codeblock-language-search {
+    width: 9rem;
+    cursor: text;
+    outline: none;
+  }
+
+  .kaneo-codeblock-language-search:focus {
+    border-color: var(--cb-accent);
     color: var(--foreground);
-    background: color-mix(in srgb, var(--background) 96%, transparent);
   }
 
-  .kaneo-codeblock-copy-trigger {
-    min-width: 4.6rem;
+  .kaneo-codeblock-icon-button {
+    width: 28px;
     justify-content: center;
+    padding: 0;
   }
 
-  .kaneo-codeblock-copy-trigger > span {
-    line-height: 1;
+  .kaneo-codeblock-language-picker {
+    position: relative;
+  }
+
+  .kaneo-codeblock-language-list {
+    position: absolute;
+    top: calc(100% + 4px);
+    right: 0;
+    z-index: 1;
+    width: 12rem;
+    max-height: 18rem;
+    overflow-y: auto;
+    margin: 0;
+    padding: 4px;
+    list-style: none;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--popover);
+    color: var(--popover-foreground);
+    box-shadow: 0 8px 24px rgb(0 0 0 / 0.18);
+    font-size: 0.8rem;
+  }
+
+  .kaneo-codeblock-language-option {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    border-radius: 4px;
+    padding: 0.3rem 0.5rem;
+    cursor: default;
+  }
+
+  .kaneo-codeblock-language-option[data-highlighted] {
+    background: var(--accent);
+    color: var(--accent-foreground);
+  }
+
+  .kaneo-codeblock-language-empty {
+    padding: 0.5rem;
+    text-align: center;
+    color: var(--muted-foreground);
   }
 
   .kaneo-tiptap-content .ProseMirror {
@@ -876,29 +956,15 @@ input:-webkit-autofill:active {
     padding: 0.75rem 0.9rem;
   }
 
+  /* A code block a plugin draws shows only the drawing until someone edits it. */
+  .ProseMirror pre.kaneo-code-block-drawn {
+    display: none;
+  }
+
   .kaneo-tiptap-content .ProseMirror pre code {
     font-family: var(--font-mono);
     font-size: 0.85rem;
     color: var(--code-foreground);
-  }
-
-  .kaneo-mermaid-preview {
-    margin: 0.45rem 0;
-    border: 1px solid var(--border);
-    border-radius: calc(var(--radius) - 3px);
-    background: var(--code);
-    padding: 0.75rem 0.9rem;
-    overflow-x: auto;
-    text-align: center;
-  }
-
-  .kaneo-mermaid-preview svg {
-    max-width: 100%;
-    height: auto;
-  }
-
-  .kaneo-mermaid-preview[data-state="loading"] {
-    display: none;
   }
 
   .kaneo-tiptap-content .ProseMirror blockquote {

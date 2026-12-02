@@ -169,6 +169,13 @@
 				"placeholder": "Keçidi yapışdırın və ya yazın…",
 				"apply": "Keçidi tətbiq et",
 				"remove": "Keçidi sil"
+			},
+			"codeBlock": {
+				"copy": "Copy",
+				"noLanguage": "No languages found",
+				"render": "Render",
+				"searchLanguage": "Search languages",
+				"showSource": "Show source"
 			}
 		},
 		"wiki": {
@@ -3495,9 +3502,6 @@
 					"addRowAfter": "Aşağıya sətir daxil et",
 					"deleteRow": "Sətri sil",
 					"deleteTable": "Cədvəli sil"
-				},
-				"mermaid": {
-					"renderFailed": "Mermaid diaqramını göstərmək mümkün olmadı"
 				}
 			},
 			"importedFrom": "Imported from {{source}}",
@@ -3655,9 +3659,6 @@
 						"onlyYoutube": "Yalnız YouTube keçidləri yerləşdirilə bilər."
 					},
 					"onlyYoutubeInline": "Yalnız YouTube URL-ləri yerləşdirilə bilər. Keçid rejimindən istifadə edin."
-				},
-				"mermaid": {
-					"renderFailed": "Mermaid diaqramını göstərmək mümkün olmadı"
 				},
 				"image": {
 					"large": "Large",

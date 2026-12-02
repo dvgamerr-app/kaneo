@@ -169,6 +169,13 @@
 				"placeholder": "貼上或輸入連結…",
 				"apply": "套用連結",
 				"remove": "移除連結"
+			},
+			"codeBlock": {
+				"copy": "Copy",
+				"noLanguage": "No languages found",
+				"render": "Render",
+				"searchLanguage": "Search languages",
+				"showSource": "Show source"
 			}
 		},
 		"wiki": {
@@ -3441,9 +3448,6 @@
 					"addRowAfter": "在下方插入列",
 					"deleteRow": "刪除列",
 					"deleteTable": "刪除表格"
-				},
-				"mermaid": {
-					"renderFailed": "無法繪製 Mermaid 圖表"
 				}
 			},
 			"importedFrom": "匯入自 {{source}}",
@@ -3601,9 +3605,6 @@
 						"onlyYoutube": "只能嵌入 YouTube 連結。"
 					},
 					"onlyYoutubeInline": "僅支援嵌入 YouTube URL，請改用連結模式。"
-				},
-				"mermaid": {
-					"renderFailed": "無法繪製 Mermaid 圖表"
 				},
 				"image": {
 					"large": "大",

@@ -13,14 +13,19 @@ import { useEditorHighlighter } from "@/components/editor/use-editor-highlighter
 import type { Editor } from "@tiptap/core";
 import { EditorState, TextSelection } from "@tiptap/pm/state";
 import { EditorContent, useEditor } from "@tiptap/react";
+import { createCodeBlockRegistry } from "@/components/editor/code-block-widgets/code-block-registry";
+import { PluginCodeBlockPortals } from "@/components/editor/code-block-widgets/plugin-code-block-portals";
+import { CodeBlockRenderButton } from "@/components/editor/code-block-widgets/code-block-render-button";
+import { CodeBlockIcon } from "@/components/editor/code-block-widgets/code-block-icon";
+import { CODE_BLOCK_TOOLBAR_INSET } from "@/components/editor/code-block-widgets/code-block-toolbar-inset";
+import { useRevealCodeBlockToolbar } from "@/components/editor/code-block-widgets/use-reveal-code-block-toolbar";
+import { CodeLanguagePicker } from "@/components/editor/code-block-widgets/code-language-picker";
+import { withPluginLanguages } from "@/components/editor/code-block-widgets/with-plugin-languages";
 import { BubbleMenu } from "@tiptap/react/menus";
 import {
   Bold,
   Braces,
-  Check,
-  ChevronDown,
   Code,
-  Copy,
   Heading2,
   Italic,
   Link2,
@@ -50,14 +55,6 @@ import { AuthContext } from "@/components/providers/auth-provider";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogPopup } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuRadioGroup,
-  DropdownMenuRadioItem,
-  DropdownMenuSeparator,
-  DropdownMenuTrigger,
-} from "@/components/ui/menu";
 import { useUpdateTaskDescription } from "@/hooks/mutations/task/use-update-task-description";
 import useGetTask from "@/hooks/queries/task/use-get-task";
 import { useWorkspacePermission } from "@/hooks/use-workspace-permission";
@@ -457,11 +454,13 @@ export default function TaskDescription({ taskId }: TaskDescriptionProps) {
 
   const linkShortcutRef = useRef(() => {});
   const attachShortcutRef = useRef(() => {});
+  const [codeBlocks] = useState(createCodeBlockRegistry);
   const editor = useEditor(
     {
       immediatelyRender: false,
       extensions: createEditorExtensions({
         placeholder: t("tasks:detail.editor.placeholder"),
+        codeBlocks,
         highlighter: () => shikiHighlighterRef.current,
         resolveLanguage: toShikiLanguage,
         image: ResizableImage,
@@ -1069,18 +1068,22 @@ export default function TaskDescription({ taskId }: TaskDescriptionProps) {
         return {
           language: nodeData.language,
           nodePos: nodeData.nodePos,
-          top: shellRect ? rect.top - shellRect.top + 8 : rect.top + 8,
-          left: shellRect ? rect.right - shellRect.left - 10 : rect.right - 10,
+          top:
+            (shellRect ? rect.top - shellRect.top : rect.top) +
+            CODE_BLOCK_TOOLBAR_INSET,
+          left:
+            (shellRect ? rect.right - shellRect.left : rect.right) -
+            CODE_BLOCK_TOOLBAR_INSET,
         };
       });
     },
     [editor, isCodeLanguageMenuOpen, resolveCodeBlockNodeData],
   );
-
-  const activeCodeLanguageLabel =
-    codeLanguages.find(
-      (language) => language.value === hoveredCodeBlock?.language,
-    )?.label || t("tasks:detail.editor.autoDetect");
+  useRevealCodeBlockToolbar(
+    editor,
+    codeBlocks,
+    updateHoveredCodeBlockFromElement,
+  );
 
   useEffect(() => {
     return () => {
@@ -1247,10 +1250,28 @@ export default function TaskDescription({ taskId }: TaskDescriptionProps) {
             position: "absolute",
           }}
         >
+          {canEdit && (
+            <CodeLanguagePicker
+              value={hoveredCodeBlock.language}
+              languages={withPluginLanguages(
+                codeLanguages,
+                codeBlocks.languages(),
+              )}
+              autoDetectLabel={t("tasks:detail.editor.autoDetect")}
+              open={isCodeLanguageMenuOpen}
+              onOpenChange={setIsCodeLanguageMenuOpen}
+              onChange={setCodeLanguage}
+            />
+          )}
           <button
             type="button"
-            className="kaneo-codeblock-language-trigger kaneo-codeblock-copy-trigger"
+            className="kaneo-codeblock-language-trigger kaneo-codeblock-icon-button"
             aria-label={
+              isCodeCopied
+                ? t("tasks:detail.editor.copied")
+                : t("tasks:detail.editor.copyCode")
+            }
+            title={
               isCodeCopied
                 ? t("tasks:detail.editor.copied")
                 : t("tasks:detail.editor.copyCode")
@@ -1262,54 +1283,19 @@ export default function TaskDescription({ taskId }: TaskDescriptionProps) {
               void copyHoveredCodeBlock();
             }}
           >
-            {isCodeCopied ? (
-              <Check className="size-3.5" />
-            ) : (
-              <Copy className="size-3.5" />
-            )}
-            <span>
-              {isCodeCopied
-                ? t("tasks:detail.editor.copied")
-                : t("tasks:detail.editor.copy")}
-            </span>
+            <CodeBlockIcon name={isCodeCopied ? "check" : "copy"} />
           </button>
-          {canEdit && (
-            <DropdownMenu
-              open={isCodeLanguageMenuOpen}
-              onOpenChange={setIsCodeLanguageMenuOpen}
-            >
-              <DropdownMenuTrigger asChild>
-                <button
-                  type="button"
-                  className="kaneo-codeblock-language-trigger"
-                >
-                  <span className="truncate">{activeCodeLanguageLabel}</span>
-                  <ChevronDown className="size-3.5 opacity-70" />
-                </button>
-              </DropdownMenuTrigger>
-              <DropdownMenuContent
-                align="end"
-                side="bottom"
-                sideOffset={6}
-                className="max-h-72 w-48 overflow-y-auto"
-              >
-                <DropdownMenuRadioGroup
-                  value={hoveredCodeBlock.language}
-                  onValueChange={setCodeLanguage}
-                >
-                  <DropdownMenuRadioItem value="auto">
-                    {t("tasks:detail.editor.autoDetect")}
-                  </DropdownMenuRadioItem>
-                  <DropdownMenuSeparator />
-                  {codeLanguages.map(({ value, label }) => (
-                    <DropdownMenuRadioItem key={value} value={value}>
-                      {label}
-                    </DropdownMenuRadioItem>
-                  ))}
-                </DropdownMenuRadioGroup>
-              </DropdownMenuContent>
-            </DropdownMenu>
-          )}
+          <CodeBlockRenderButton
+            registry={codeBlocks}
+            nodePos={hoveredCodeBlock.nodePos}
+            onRender={() => {
+              // A caret left in the block would keep its source on screen.
+              editor.commands.blur();
+              hoveredCodeBlockElementRef.current = null;
+              setIsCodeLanguageMenuOpen(false);
+              setHoveredCodeBlock(null);
+            }}
+          />
         </div>
       )}
 
@@ -1706,6 +1692,7 @@ export default function TaskDescription({ taskId }: TaskDescriptionProps) {
         onMouseMove={handleEditorMouseMove}
         onMouseLeave={handleEditorMouseLeave}
       />
+      <PluginCodeBlockPortals registry={codeBlocks} />
       {canEdit && (
         <button
           type="button"

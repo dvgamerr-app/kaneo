@@ -5,6 +5,7 @@ export const CONTRIBUTION_KINDS = [
   "taskPanels",
   "pages",
   "commands",
+  "codeBlocks",
 ] as const;
 
 export type ContributionKind = (typeof CONTRIBUTION_KINDS)[number];
@@ -25,9 +26,25 @@ function isContributionItem(kind: ContributionKind, value: unknown): boolean {
   if (!isRecord(value)) return false;
   if (typeof value.id !== "string" || value.id === "") return false;
   if (typeof value.title !== "string") return false;
+  if (kind === "codeBlocks" && !isLanguage(value.language)) return false;
   return kind === "commands"
     ? typeof value.run === "function"
     : isComponent(value.component);
+}
+
+function isLanguage(value: unknown): value is string {
+  return typeof value === "string" && value.trim() !== "";
+}
+
+function normalizeCodeBlock(value: unknown) {
+  const item = value as Record<string, unknown>;
+  return { ...item, language: String(item.language).trim().toLowerCase() };
+}
+
+function normalizeKind(kind: ContributionKind, items: unknown[]): unknown[] {
+  if (kind === "projectViews") return items.map(normalizeProjectView);
+  if (kind === "codeBlocks") return items.map(normalizeCodeBlock);
+  return items;
 }
 
 function normalizeItems(kind: ContributionKind, value: unknown): unknown[] {
@@ -58,9 +75,10 @@ export function normalizeWebDefinition(
 ): WebPluginDefinition {
   const normalized: Record<string, unknown> = { ...definition };
   for (const kind of CONTRIBUTION_KINDS) {
-    const items = normalizeItems(kind, definition[kind]);
-    normalized[kind] =
-      kind === "projectViews" ? items.map(normalizeProjectView) : items;
+    normalized[kind] = normalizeKind(
+      kind,
+      normalizeItems(kind, definition[kind]),
+    );
   }
   if (!isComponent(definition.settingsPanel)) {
     normalized.settingsPanel = undefined;

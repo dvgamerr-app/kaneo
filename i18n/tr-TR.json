@@ -169,6 +169,13 @@
 				"placeholder": "Bir bağlantı yapıştırın veya yazın…",
 				"apply": "Bağlantıyı uygula",
 				"remove": "Bağlantıyı kaldır"
+			},
+			"codeBlock": {
+				"copy": "Copy",
+				"noLanguage": "No languages found",
+				"render": "Render",
+				"searchLanguage": "Search languages",
+				"showSource": "Show source"
 			}
 		},
 		"wiki": {
@@ -3495,9 +3502,6 @@
 					"addRowAfter": "Alta satır ekle",
 					"deleteRow": "Satırı sil",
 					"deleteTable": "Tabloyu sil"
-				},
-				"mermaid": {
-					"renderFailed": "Mermaid diyagramı oluşturulamadı"
 				}
 			},
 			"importedFrom": "Imported from {{source}}",
@@ -3655,9 +3659,6 @@
 						"onlyYoutube": "Yalnızca YouTube bağlantıları gömülebilir."
 					},
 					"onlyYoutubeInline": "Yalnızca YouTube URL'leri gömülebilir. Bağlantı modunu kullanın."
-				},
-				"mermaid": {
-					"renderFailed": "Mermaid diyagramı oluşturulamadı"
 				},
 				"image": {
 					"large": "Large",

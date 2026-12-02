@@ -169,6 +169,13 @@
 				"placeholder": "लिंक पेस्ट करें या लिखें…",
 				"apply": "लिंक लागू करें",
 				"remove": "लिंक हटाएँ"
+			},
+			"codeBlock": {
+				"copy": "Copy",
+				"noLanguage": "No languages found",
+				"render": "Render",
+				"searchLanguage": "Search languages",
+				"showSource": "Show source"
 			}
 		},
 		"wiki": {
@@ -3495,9 +3502,6 @@
 					"addRowAfter": "नीचे पंक्ति जोड़ें",
 					"deleteRow": "पंक्ति हटाएँ",
 					"deleteTable": "तालिका हटाएँ"
-				},
-				"mermaid": {
-					"renderFailed": "Mermaid डायग्राम प्रस्तुत नहीं किया जा सका"
 				}
 			},
 			"importedFrom": "Imported from {{source}}",
@@ -3655,9 +3659,6 @@
 						"onlyYoutube": "केवल YouTube लिंक एम्बेड किए जा सकते हैं।"
 					},
 					"onlyYoutubeInline": "केवल YouTube URL एम्बेड किए जा सकते हैं। इसके बजाय लिंक मोड का उपयोग करें।"
-				},
-				"mermaid": {
-					"renderFailed": "Mermaid डायग्राम प्रस्तुत नहीं किया जा सका"
 				},
 				"image": {
 					"large": "Large",

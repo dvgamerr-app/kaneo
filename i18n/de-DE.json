@@ -169,6 +169,13 @@
 				"placeholder": "Link einfügen oder eingeben…",
 				"apply": "Link übernehmen",
 				"remove": "Link entfernen"
+			},
+			"codeBlock": {
+				"copy": "Copy",
+				"noLanguage": "No languages found",
+				"render": "Render",
+				"searchLanguage": "Search languages",
+				"showSource": "Show source"
 			}
 		},
 		"wiki": {
@@ -3495,9 +3502,6 @@
 					"addRowAfter": "Zeile unterhalb einfügen",
 					"deleteRow": "Zeile löschen",
 					"deleteTable": "Tabelle löschen"
-				},
-				"mermaid": {
-					"renderFailed": "Mermaid-Diagramm konnte nicht gerendert werden"
 				}
 			},
 			"importedFrom": "Importiert aus {{source}}",
@@ -3655,9 +3659,6 @@
 						"onlyYoutube": "Nur YouTube-Links können eingebettet werden."
 					},
 					"onlyYoutubeInline": "Nur YouTube-URLs können eingebettet werden. Verwende stattdessen den Link-Modus."
-				},
-				"mermaid": {
-					"renderFailed": "Mermaid-Diagramm konnte nicht gerendert werden"
 				},
 				"image": {
 					"large": "Groß",

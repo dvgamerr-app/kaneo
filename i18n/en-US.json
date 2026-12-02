@@ -315,6 +315,13 @@
 			"layoutPageTitle": "{{name}} / {{view}}"
 		},
 		"editor": {
+			"codeBlock": {
+				"copy": "Copy",
+				"showSource": "Show source",
+				"render": "Render",
+				"searchLanguage": "Search languages",
+				"noLanguage": "No languages found"
+			},
 			"link": {
 				"label": "Link URL",
 				"placeholder": "Paste or type a link…",
@@ -3497,9 +3504,6 @@
 					"addRowAfter": "Insert row below",
 					"deleteRow": "Delete row",
 					"deleteTable": "Delete table"
-				},
-				"mermaid": {
-					"renderFailed": "Mermaid diagram couldn't be rendered"
 				}
 			},
 			"importedFrom": "Imported from {{source}}",
@@ -3642,9 +3646,6 @@
 						"onlyYoutube": "Only YouTube links can be embedded."
 					},
 					"onlyYoutubeInline": "Only YouTube URLs can be embedded. Use link mode instead."
-				},
-				"mermaid": {
-					"renderFailed": "Mermaid diagram couldn't be rendered"
 				},
 				"image": {
 					"large": "Large",

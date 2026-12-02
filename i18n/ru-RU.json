@@ -169,6 +169,13 @@
 				"placeholder": "Вставьте или введите ссылку…",
 				"apply": "Применить ссылку",
 				"remove": "Удалить ссылку"
+			},
+			"codeBlock": {
+				"copy": "Copy",
+				"noLanguage": "No languages found",
+				"render": "Render",
+				"searchLanguage": "Search languages",
+				"showSource": "Show source"
 			}
 		},
 		"wiki": {
@@ -3609,9 +3616,6 @@
 					"addRowAfter": "Вставить строку ниже",
 					"deleteRow": "Удалить строку",
 					"deleteTable": "Удалить таблицу"
-				},
-				"mermaid": {
-					"renderFailed": "Не удалось отобразить диаграмму Mermaid"
 				}
 			},
 			"importedFrom": "Импортировано из {{source}}",
@@ -3771,9 +3775,6 @@
 						"onlyYoutube": "Можно встраивать только ссылки YouTube."
 					},
 					"onlyYoutubeInline": "Можно встраивать только URL YouTube. Используйте режим ссылки."
-				},
-				"mermaid": {
-					"renderFailed": "Не удалось отобразить диаграмму Mermaid"
 				},
 				"image": {
 					"large": "Большой",

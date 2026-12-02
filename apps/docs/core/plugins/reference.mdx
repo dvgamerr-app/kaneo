@@ -246,6 +246,7 @@ defineWeb({
   taskPanels?: TaskPanel[];
   pages?: WorkspacePage[];
   commands?: PluginCommand[];
+  codeBlocks?: CodeBlock[];
   settingsPanel?: ComponentType<SettingsPanelProps>;
   translations?: Translations;
 })
@@ -261,6 +262,7 @@ Contributions only appear in workspaces where the plugin is on. Each one renders
 | `taskPanels` | `id`, `title`, `component` | A section in the task detail sheet and on the full task page |
 | `pages` | `id`, `title`, `icon?`, `component` | A sidebar entry and its page |
 | `commands` | `id`, `title`, `run` | An item in the command palette |
+| `codeBlocks` | `id`, `title`, `language`, `component` | A preview under every fenced code block in `language` (matched case-insensitively) in task descriptions, comments, and wiki pages. The component receives `code`, `theme` (`"light"` or `"dark"`), and `actions`, the buttons to show in its toolbar: `copy` copies the source and `source` switches the block to its text. Kaneo hides the source while the preview shows and the caret is elsewhere; the **Render** button in the code block toolbar draws it again. The first plugin to claim a language draws it. |
 | `settingsPanel` | A component | Custom UI below the generated form in **Settings → Workspace → Plugins** |
 | `translations` | `{ [locale]: { [key]: string } }` | Strings for `useT`, for example under `en-US` and `de-DE` |
 

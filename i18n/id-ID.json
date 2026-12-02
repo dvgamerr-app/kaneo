@@ -169,6 +169,13 @@
 				"placeholder": "Tempel atau ketik tautan…",
 				"apply": "Terapkan tautan",
 				"remove": "Hapus tautan"
+			},
+			"codeBlock": {
+				"copy": "Copy",
+				"noLanguage": "No languages found",
+				"render": "Render",
+				"searchLanguage": "Search languages",
+				"showSource": "Show source"
 			}
 		},
 		"wiki": {
@@ -3441,9 +3448,6 @@
 					"addRowAfter": "Sisipkan baris di bawah",
 					"deleteRow": "Hapus baris",
 					"deleteTable": "Hapus tabel"
-				},
-				"mermaid": {
-					"renderFailed": "Diagram Mermaid tidak dapat dirender"
 				}
 			},
 			"importedFrom": "Imported from {{source}}",
@@ -3601,9 +3605,6 @@
 						"onlyYoutube": "Hanya tautan YouTube yang dapat disematkan."
 					},
 					"onlyYoutubeInline": "Hanya URL YouTube yang dapat disematkan. Gunakan mode tautan."
-				},
-				"mermaid": {
-					"renderFailed": "Diagram Mermaid tidak dapat dirender"
 				},
 				"image": {
 					"large": "Large",

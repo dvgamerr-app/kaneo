@@ -169,6 +169,13 @@
 				"placeholder": "Залепете или внесете врска…",
 				"apply": "Примени врска",
 				"remove": "Отстрани врска"
+			},
+			"codeBlock": {
+				"copy": "Copy",
+				"noLanguage": "No languages found",
+				"render": "Render",
+				"searchLanguage": "Search languages",
+				"showSource": "Show source"
 			}
 		},
 		"wiki": {
@@ -3495,9 +3502,6 @@
 					"addRowAfter": "Вметни ред под",
 					"deleteRow": "Избриши ред",
 					"deleteTable": "Избриши табела"
-				},
-				"mermaid": {
-					"renderFailed": "Mermaid дијаграмот не можеше да се прикаже"
 				}
 			},
 			"importedFrom": "Imported from {{source}}",
@@ -3655,9 +3659,6 @@
 						"onlyYoutube": "Само YouTube линкови може да се вградат."
 					},
 					"onlyYoutubeInline": "Само YouTube URL може да се вградат. Користи режим на линк наместо тоа."
-				},
-				"mermaid": {
-					"renderFailed": "Mermaid дијаграмот не можеше да се прикаже"
 				},
 				"image": {
 					"large": "Large",

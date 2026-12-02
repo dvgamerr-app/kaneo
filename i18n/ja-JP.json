@@ -169,6 +169,13 @@
 				"placeholder": "リンクを貼り付けるか入力…",
 				"apply": "リンクを適用",
 				"remove": "リンクを削除"
+			},
+			"codeBlock": {
+				"copy": "Copy",
+				"noLanguage": "No languages found",
+				"render": "Render",
+				"searchLanguage": "Search languages",
+				"showSource": "Show source"
 			}
 		},
 		"wiki": {
@@ -3441,9 +3448,6 @@
 					"addRowAfter": "下に行を挿入",
 					"deleteRow": "行を削除",
 					"deleteTable": "表を削除"
-				},
-				"mermaid": {
-					"renderFailed": "Mermaid ダイアグラムを描画できませんでした"
 				}
 			},
 			"importedFrom": "Imported from {{source}}",
@@ -3601,9 +3605,6 @@
 						"onlyYoutube": "YouTube のリンクのみ埋め込み可能です。"
 					},
 					"onlyYoutubeInline": "YouTube の URL のみ埋め込み可能です。代わりにリンクモードを使用してください。"
-				},
-				"mermaid": {
-					"renderFailed": "Mermaid ダイアグラムを描画できませんでした"
 				},
 				"image": {
 					"large": "Large",

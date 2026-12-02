@@ -169,6 +169,13 @@
 				"placeholder": "Collez ou saisissez un lien…",
 				"apply": "Appliquer le lien",
 				"remove": "Supprimer le lien"
+			},
+			"codeBlock": {
+				"copy": "Copy",
+				"noLanguage": "No languages found",
+				"render": "Render",
+				"searchLanguage": "Search languages",
+				"showSource": "Show source"
 			}
 		},
 		"wiki": {
@@ -3549,9 +3556,6 @@
 					"addRowAfter": "Insérer une ligne en dessous",
 					"deleteRow": "Supprimer la ligne",
 					"deleteTable": "Supprimer le tableau"
-				},
-				"mermaid": {
-					"renderFailed": "Impossible d'afficher le diagramme Mermaid"
 				}
 			},
 			"importedFrom": "Importé depuis {{source}}",
@@ -3709,9 +3713,6 @@
 						"onlyYoutube": "Seuls les liens YouTube peuvent être intégrés."
 					},
 					"onlyYoutubeInline": "Seuls les liens YouTube peuvent être intégrés. Utilisez le mode lien à la place."
-				},
-				"mermaid": {
-					"renderFailed": "Impossible d'afficher le diagramme Mermaid"
 				},
 				"image": {
 					"large": "Grande",

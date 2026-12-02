@@ -169,6 +169,13 @@
 				"placeholder": "Wklej lub wpisz link…",
 				"apply": "Zastosuj link",
 				"remove": "Usuń link"
+			},
+			"codeBlock": {
+				"copy": "Copy",
+				"noLanguage": "No languages found",
+				"render": "Render",
+				"searchLanguage": "Search languages",
+				"showSource": "Show source"
 			}
 		},
 		"wiki": {
@@ -1374,9 +1381,6 @@
 				"hintTab": "Tabulator",
 				"imageUploaded": "Przesłano obraz",
 				"keepAsLink": "Pozostaw jako link",
-				"mermaid": {
-					"renderFailed": "Nie udało się wyrenderować diagramu Mermaid"
-				},
 				"noCommands": "Brak poleceń",
 				"pasteUrl": "Wklej adres URL",
 				"plaintext": "Zwykły tekst",
@@ -4110,9 +4114,6 @@
 					"typescript": "TypeScript",
 					"xml": "XML",
 					"yaml": "YAML"
-				},
-				"mermaid": {
-					"renderFailed": "Nie udało się wyrenderować diagramu Mermaid"
 				},
 				"placeholder": "Wpisz opis...",
 				"previewImage": "Podgląd obrazu",

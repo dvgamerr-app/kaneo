@@ -169,6 +169,13 @@
 				"placeholder": "Вставте або введіть посилання…",
 				"apply": "Застосувати посилання",
 				"remove": "Видалити посилання"
+			},
+			"codeBlock": {
+				"copy": "Copy",
+				"noLanguage": "No languages found",
+				"render": "Render",
+				"searchLanguage": "Search languages",
+				"showSource": "Show source"
 			}
 		},
 		"wiki": {
@@ -3601,9 +3608,6 @@
 					"addRowAfter": "Вставити рядок нижче",
 					"deleteRow": "Видалити рядок",
 					"deleteTable": "Видалити таблицю"
-				},
-				"mermaid": {
-					"renderFailed": "Не вдалося відобразити діаграму Mermaid"
 				}
 			},
 			"importedFrom": "Imported from {{source}}",
@@ -3763,9 +3767,6 @@
 						"onlyYoutube": "Можна вбудовувати лише посилання YouTube."
 					},
 					"onlyYoutubeInline": "Можна вбудовувати лише URL-адреси YouTube. Натомість використовуйте режим посилання."
-				},
-				"mermaid": {
-					"renderFailed": "Не вдалося відобразити діаграму Mermaid"
 				},
 				"image": {
 					"large": "Large",

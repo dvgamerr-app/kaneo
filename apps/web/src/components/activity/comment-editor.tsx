@@ -16,12 +16,17 @@ import { ResizableImage } from "@/components/task/extensions/resizable-image";
 import { WikiBlockControls } from "@/components/workspace-wiki/wiki-block-controls";
 import { TextSelection } from "@tiptap/pm/state";
 import { EditorContent, useEditor } from "@tiptap/react";
+import { createCodeBlockRegistry } from "@/components/editor/code-block-widgets/code-block-registry";
+import { PluginCodeBlockPortals } from "@/components/editor/code-block-widgets/plugin-code-block-portals";
+import { CodeBlockRenderButton } from "@/components/editor/code-block-widgets/code-block-render-button";
+import { CodeBlockIcon } from "@/components/editor/code-block-widgets/code-block-icon";
+import { CODE_BLOCK_TOOLBAR_INSET } from "@/components/editor/code-block-widgets/code-block-toolbar-inset";
+import { useRevealCodeBlockToolbar } from "@/components/editor/code-block-widgets/use-reveal-code-block-toolbar";
+import { CodeLanguagePicker } from "@/components/editor/code-block-widgets/code-language-picker";
+import { withPluginLanguages } from "@/components/editor/code-block-widgets/with-plugin-languages";
 import { BubbleMenu } from "@tiptap/react/menus";
 import {
   Bold,
-  Check,
-  ChevronDown,
-  Copy,
   Italic,
   Link2,
   List,
@@ -49,14 +54,6 @@ import { SHIKI_CODEBLOCK_REFRESH_META } from "@/components/task/extensions/shiki
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogPopup } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuRadioGroup,
-  DropdownMenuRadioItem,
-  DropdownMenuSeparator,
-  DropdownMenuTrigger,
-} from "@/components/ui/menu";
 import useActiveWorkspace from "@/hooks/queries/workspace/use-active-workspace";
 import { useGetActiveWorkspaceUsers } from "@/hooks/queries/workspace-users/use-get-active-workspace-users";
 import useGetProjectMembers from "@/hooks/queries/workspace-users/use-get-project-members";
@@ -558,6 +555,7 @@ export default function CommentEditor({
   const disabledRef = useRef(disabled);
   disabledRef.current = disabled;
   const editorRef = useRef<Editor | null>(null);
+  const [codeBlocks] = useState(createCodeBlockRegistry);
   const editor = useEditor(
     {
       immediatelyRender: false,
@@ -569,7 +567,7 @@ export default function CommentEditor({
         resolveLanguage: toShikiLanguage,
         image: showBlockInsertButton ? ResizableImage : Image,
         wikiTables: showBlockInsertButton,
-        mermaidErrorKey: "activity:comment.editor.mermaid.renderFailed",
+        codeBlocks,
         extra: [
           KaneoMention,
           MentionSuggestion.configure({
@@ -1077,12 +1075,12 @@ export default function CommentEditor({
       const shellRect = editorShellRef.current?.getBoundingClientRect();
       const top =
         slashMenuPosition === "fixed" || !shellRect
-          ? rect.top + 6
-          : rect.top - shellRect.top + 6;
+          ? rect.top + CODE_BLOCK_TOOLBAR_INSET
+          : rect.top - shellRect.top + CODE_BLOCK_TOOLBAR_INSET;
       const left =
         slashMenuPosition === "fixed" || !shellRect
-          ? rect.right - 12
-          : rect.right - shellRect.left - 12;
+          ? rect.right - CODE_BLOCK_TOOLBAR_INSET
+          : rect.right - shellRect.left - CODE_BLOCK_TOOLBAR_INSET;
       setHoveredCodeBlock((current) => {
         if (current?.nodePos !== nodeData.nodePos) {
           setIsCodeCopied(false);
@@ -1103,6 +1101,11 @@ export default function CommentEditor({
       resolveCodeBlockNodeData,
       slashMenuPosition,
     ],
+  );
+  useRevealCodeBlockToolbar(
+    editor,
+    codeBlocks,
+    updateHoveredCodeBlockFromElement,
   );
 
   const setCodeLanguage = useCallback(
@@ -1131,17 +1134,6 @@ export default function CommentEditor({
     },
     [editor, hoveredCodeBlock],
   );
-
-  const activeCodeLanguageLabel = useMemo(() => {
-    if (!hoveredCodeBlock) return t("activity:comment.editor.plaintext");
-    if (hoveredCodeBlock.language === "auto")
-      return t("activity:comment.editor.autoDetect");
-
-    const match = codeLanguages.find(
-      (option) => option.value === hoveredCodeBlock.language,
-    );
-    return match?.label || hoveredCodeBlock.language;
-  }, [codeLanguages, hoveredCodeBlock, t]);
 
   useEffect(() => {
     if (!hoveredCodeBlock || isCodeLanguageMenuOpen) return;
@@ -1428,10 +1420,28 @@ export default function CommentEditor({
             position: slashMenuPosition,
           }}
         >
+          {!readOnly && (
+            <CodeLanguagePicker
+              value={hoveredCodeBlock.language}
+              languages={withPluginLanguages(
+                codeLanguages,
+                codeBlocks.languages(),
+              )}
+              autoDetectLabel={t("activity:comment.editor.autoDetect")}
+              open={isCodeLanguageMenuOpen}
+              onOpenChange={setIsCodeLanguageMenuOpen}
+              onChange={setCodeLanguage}
+            />
+          )}
           <button
             type="button"
-            className="kaneo-codeblock-language-trigger kaneo-codeblock-copy-trigger"
+            className="kaneo-codeblock-language-trigger kaneo-codeblock-icon-button"
             aria-label={
+              isCodeCopied
+                ? t("activity:comment.editor.ariaCopied")
+                : t("activity:comment.editor.ariaCopyCode")
+            }
+            title={
               isCodeCopied
                 ? t("activity:comment.editor.ariaCopied")
                 : t("activity:comment.editor.ariaCopyCode")
@@ -1443,54 +1453,19 @@ export default function CommentEditor({
               void copyHoveredCodeBlock();
             }}
           >
-            {isCodeCopied ? (
-              <Check className="size-3.5" />
-            ) : (
-              <Copy className="size-3.5" />
-            )}
-            <span>
-              {isCodeCopied
-                ? t("activity:comment.editor.copied")
-                : t("activity:comment.editor.copy")}
-            </span>
+            <CodeBlockIcon name={isCodeCopied ? "check" : "copy"} />
           </button>
-          {!readOnly && (
-            <DropdownMenu
-              open={isCodeLanguageMenuOpen}
-              onOpenChange={setIsCodeLanguageMenuOpen}
-            >
-              <DropdownMenuTrigger asChild>
-                <button
-                  type="button"
-                  className="kaneo-codeblock-language-trigger"
-                >
-                  <span className="truncate">{activeCodeLanguageLabel}</span>
-                  <ChevronDown className="size-3.5 opacity-70" />
-                </button>
-              </DropdownMenuTrigger>
-              <DropdownMenuContent
-                align="end"
-                side="bottom"
-                sideOffset={6}
-                className="max-h-72 w-48 overflow-y-auto"
-              >
-                <DropdownMenuRadioGroup
-                  value={hoveredCodeBlock.language}
-                  onValueChange={setCodeLanguage}
-                >
-                  <DropdownMenuRadioItem value="auto">
-                    {t("activity:comment.editor.autoDetect")}
-                  </DropdownMenuRadioItem>
-                  <DropdownMenuSeparator />
-                  {codeLanguages.map(({ value, label }) => (
-                    <DropdownMenuRadioItem key={value} value={value}>
-                      {label}
-                    </DropdownMenuRadioItem>
-                  ))}
-                </DropdownMenuRadioGroup>
-              </DropdownMenuContent>
-            </DropdownMenu>
-          )}
+          <CodeBlockRenderButton
+            registry={codeBlocks}
+            nodePos={hoveredCodeBlock.nodePos}
+            onRender={() => {
+              // A caret left in the block would keep its source on screen.
+              editor.commands.blur();
+              hoveredCodeBlockElementRef.current = null;
+              setIsCodeLanguageMenuOpen(false);
+              setHoveredCodeBlock(null);
+            }}
+          />
         </div>
       )}
       {editor && !readOnly && !disabled && showBubbleMenu && (
@@ -1829,6 +1804,7 @@ export default function CommentEditor({
         onMouseMove={handleEditorMouseMove}
         onMouseLeave={handleEditorMouseLeave}
       />
+      <PluginCodeBlockPortals registry={codeBlocks} />
       {editor && showBlockInsertButton && !readOnly && !disabled && (
         <WikiBlockControls editor={editor} />
       )}
