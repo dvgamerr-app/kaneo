@@ -8,6 +8,7 @@ import type {
   InstanceConfig,
 } from "./api/types";
 import { sessionStore, type CredentialType } from "./session";
+import { twoFactorCookie } from "./two-factor-cookie";
 
 export type DevicePoll =
   | { kind: "approved"; token: string }
@@ -68,16 +69,52 @@ async function postRaw(
   });
 }
 
+export type PasswordSignIn =
+  | { kind: "done" }
+  | { kind: "twoFactor"; cookie: string };
+
 export async function signInWithPassword(
   serverUrl: string,
   email: string,
   password: string,
-) {
+): Promise<PasswordSignIn> {
   const response = await postRaw(serverUrl, "api/auth/sign-in/email", {
     email: email.trim(),
     password,
     rememberMe: true,
   });
+  // Accounts with two-factor get no session yet, only a cookie for the next step.
+  const challenge = (await response
+    .clone()
+    .json()
+    .catch(() => null)) as { twoFactorRedirect?: boolean } | null;
+  if (response.ok && challenge?.twoFactorRedirect) {
+    const cookie = twoFactorCookie(response.headers.get("set-cookie"));
+    if (!cookie) throw new ApiError(i18n.t("mobile:errors.noSession"));
+    return { kind: "twoFactor", cookie };
+  }
+  await completeWithToken(serverUrl, await tokenFrom(response));
+  return { kind: "done" };
+}
+
+export async function verifyTwoFactor(
+  serverUrl: string,
+  cookie: string,
+  code: string,
+  backup: boolean,
+) {
+  const response = await request<Response>(
+    backup
+      ? "api/auth/two-factor/verify-backup-code"
+      : "api/auth/two-factor/verify-totp",
+    {
+      serverUrl,
+      method: "POST",
+      body: { code: code.trim() },
+      headers: { Cookie: cookie },
+      raw: true,
+    },
+  );
   await completeWithToken(serverUrl, await tokenFrom(response));
 }
 

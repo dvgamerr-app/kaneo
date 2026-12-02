@@ -70,6 +70,8 @@ export type RequestOptions = {
    * properties are dropped by default. A few routes need an explicit null (unassign, clear avatar).
    */
   keepNulls?: boolean;
+  /** Extra request headers, such as the pending two-factor cookie. */
+  headers?: Record<string, string>;
 };
 
 function buildUrl(base: string, path: string, query?: Query) {
@@ -131,7 +133,10 @@ export async function request<T>(
     options.credentials ??
     (session && serverUrl === session.serverUrl ? session : null);
 
-  const headers: Record<string, string> = { Accept: "application/json" };
+  const headers: Record<string, string> = {
+    Accept: "application/json",
+    ...options.headers,
+  };
   if (creds) Object.assign(headers, credentialHeaders(creds));
   let body: string | undefined;
   if (options.body !== undefined) {
