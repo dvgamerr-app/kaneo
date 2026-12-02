@@ -41,6 +41,7 @@ import {
   magicLink,
   openAPI,
   organization,
+  twoFactor,
 } from "better-auth/plugins";
 import type { AccessControl } from "better-auth/plugins/access";
 import type { UserWithAnonymous } from "better-auth/plugins/anonymous";
@@ -336,6 +337,7 @@ export const auth = betterAuth({
       teamMember: schema.teamMemberTable,
       apikey: schema.apikeyTable,
       deviceCode: schema.deviceCodeTable,
+      twoFactor: schema.twoFactorTable,
     },
   }),
   user: {
@@ -431,6 +433,8 @@ export const auth = betterAuth({
         ]
       : []),
     lastLoginMethod(),
+    // Authenticator-app (TOTP) second factor for password sign-in, enabled per user from the profile.
+    twoFactor({ issuer: "Kaneo" }),
     magicLink({
       disableSignUp: isPasswordRegistrationDisabledByEnv,
       sendMagicLink: async ({ email, url }, ctx) => {

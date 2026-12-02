@@ -714,6 +714,17 @@
 				"description": "Bạn sẽ quay lại đây ngay để xem xét.",
 				"submit": "Đăng nhập"
 			}
+		},
+		"twoFactor": {
+			"back": "Back to sign in",
+			"backupDescription": "Enter one of your backup codes. Each code works once.",
+			"backupLabel": "Backup code",
+			"description": "Enter the 6-digit code from your authenticator app.",
+			"invalidCode": "That code didn't work. Try again.",
+			"label": "Authentication code",
+			"useAuthenticator": "Use your authenticator app",
+			"useBackup": "Use a backup code",
+			"verify": "Verify"
 		}
 	},
 	"settings": {
@@ -759,7 +770,28 @@
 				"title": "Delete account",
 				"sessionTooOld": "For security, sign out and sign back in before deleting your account."
 			},
-			"emailHint": "Bạn đăng nhập bằng địa chỉ này."
+			"emailHint": "Bạn đăng nhập bằng địa chỉ này.",
+			"twoFactor": {
+				"backupCodes": "Backup codes",
+				"backupHint": "Save these somewhere safe. Each one works once if you lose your device.",
+				"continue": "Continue",
+				"description": "Ask for a code from an authenticator app when you sign in with your password.",
+				"disable": "Disable",
+				"disableDescription": "Enter your password to confirm. Your account will be protected by your password alone.",
+				"disabledToast": "Two-factor authentication is off",
+				"disableTitle": "Turn off two-factor authentication?",
+				"enable": "Enable",
+				"enabledDescription": "On. You'll need a code from your authenticator app to sign in with your password.",
+				"enabledToast": "Two-factor authentication is on",
+				"enterCode": "Authentication code",
+				"error": "Couldn't update two-factor authentication.",
+				"passwordDescription": "Enter your password to continue.",
+				"qrAlt": "QR code for your authenticator app",
+				"scanDescription": "Scan the QR code with an authenticator app, then enter the code it shows.",
+				"sectionTitle": "Security",
+				"setupTitle": "Set up two-factor authentication",
+				"title": "Two-factor authentication"
+			}
 		},
 		"notificationsPage": {
 			"pageTitle": "Thông báo",
@@ -4612,6 +4644,16 @@
 				"restore": "Restore purchase",
 				"title": "Connect your own server",
 				"unavailable": "Purchases aren't available right now. Try again later."
+			},
+			"twoFactor": {
+				"backupLabel": "Backup code",
+				"backupMessage": "Enter one of your backup codes. Each code works once.",
+				"label": "Authentication code",
+				"message": "Enter the 6-digit code from your authenticator app.",
+				"title": "Two-factor authentication",
+				"useAuthenticator": "Use your authenticator app",
+				"useBackup": "Use a backup code",
+				"verify": "Verify"
 			}
 		},
 		"invitations": {

@@ -5,6 +5,7 @@ import { AutosaveNote } from "@/components/settings/autosave-note";
 import { DeleteAccountSection } from "@/components/settings/profile/delete-account-section";
 import { ProfileDetailsSection } from "@/components/settings/profile/profile-details-section";
 import { useProfileNameAutosave } from "@/components/settings/profile/use-profile-name-autosave";
+import { TwoFactorSection } from "@/components/settings/profile/two-factor-section";
 import { SettingsPage } from "@/components/settings/settings-page";
 import useManagedProfileFields from "@/hooks/queries/user/use-managed-profile-fields";
 
@@ -27,6 +28,10 @@ export function ProfilePage() {
           user={user ?? undefined}
           refetchUser={refetchUser}
           managedFields={managedFields}
+        />
+        <TwoFactorSection
+          enabled={user?.twoFactorEnabled === true}
+          refetchUser={refetchUser}
         />
         <DeleteAccountSection email={user?.email} />
       </SettingsPage>

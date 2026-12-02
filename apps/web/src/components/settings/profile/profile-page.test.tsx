@@ -31,6 +31,9 @@ vi.mock("react-i18next", () => ({
       options?.provider ? `${key}|${options.provider}` : key,
   }),
 }));
+vi.mock("@/components/settings/profile/two-factor-section", () => ({
+  TwoFactorSection: () => null,
+}));
 vi.mock("@/components/providers/auth-provider/hooks/use-auth", () => ({
   default: () => ({ user: m.user, refetchUser: vi.fn() }),
 }));

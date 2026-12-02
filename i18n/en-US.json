@@ -424,6 +424,17 @@
 			},
 			"verifyEmail": "Check your email to confirm your address, then sign in."
 		},
+		"twoFactor": {
+			"description": "Enter the 6-digit code from your authenticator app.",
+			"backupDescription": "Enter one of your backup codes. Each code works once.",
+			"label": "Authentication code",
+			"backupLabel": "Backup code",
+			"verify": "Verify",
+			"invalidCode": "That code didn't work. Try again.",
+			"useBackup": "Use a backup code",
+			"useAuthenticator": "Use your authenticator app",
+			"back": "Back to sign in"
+		},
 		"verifyOtp": {
 			"pageTitle": "Verify Code",
 			"validation": {
@@ -1160,6 +1171,27 @@
 			}
 		},
 		"informationPage": {
+			"twoFactor": {
+				"sectionTitle": "Security",
+				"title": "Two-factor authentication",
+				"description": "Ask for a code from an authenticator app when you sign in with your password.",
+				"enabledDescription": "On. You'll need a code from your authenticator app to sign in with your password.",
+				"enable": "Enable",
+				"disable": "Disable",
+				"continue": "Continue",
+				"setupTitle": "Set up two-factor authentication",
+				"passwordDescription": "Enter your password to continue.",
+				"scanDescription": "Scan the QR code with an authenticator app, then enter the code it shows.",
+				"qrAlt": "QR code for your authenticator app",
+				"backupCodes": "Backup codes",
+				"backupHint": "Save these somewhere safe. Each one works once if you lose your device.",
+				"enterCode": "Authentication code",
+				"enabledToast": "Two-factor authentication is on",
+				"disabledToast": "Two-factor authentication is off",
+				"disableTitle": "Turn off two-factor authentication?",
+				"disableDescription": "Enter your password to confirm. Your account will be protected by your password alone.",
+				"error": "Couldn't update two-factor authentication."
+			},
 			"pageTitle": "Profile",
 			"title": "Profile",
 			"subtitle": "How you show up to your teammates.",
@@ -4648,6 +4680,16 @@
 			"useApiKey": "Use an API key",
 			"newToKaneo": "New to Kaneo?",
 			"createAccount": "Create account",
+			"twoFactor": {
+				"title": "Two-factor authentication",
+				"message": "Enter the 6-digit code from your authenticator app.",
+				"backupMessage": "Enter one of your backup codes. Each code works once.",
+				"label": "Authentication code",
+				"backupLabel": "Backup code",
+				"verify": "Verify",
+				"useBackup": "Use a backup code",
+				"useAuthenticator": "Use your authenticator app"
+			},
 			"code": {
 				"title": "Sign in with a code",
 				"message": "We'll email you a 6-digit code. No password needed.",

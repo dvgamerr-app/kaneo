@@ -9,6 +9,7 @@ import {
   lastLoginMethodClient,
   magicLinkClient,
   organizationClient,
+  twoFactorClient,
 } from "better-auth/client/plugins";
 import type { AccessControl } from "better-auth/plugins/access";
 import { createAuthClient } from "better-auth/react";
@@ -32,6 +33,7 @@ export const authClient = createAuthClient({
     lastLoginMethodClient(),
     magicLinkClient(),
     emailOTPClient(),
+    twoFactorClient(),
     organizationClient({
       // Same widening as the server plugin in `apps/api/src/auth.ts`: our
       // narrow `statement` shape makes `ac`'s inferred `newRole` generic

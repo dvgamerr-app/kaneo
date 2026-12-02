@@ -624,6 +624,13 @@
       "when": 1796191742751,
       "tag": "0088_lovely_stone_men",
       "breakpoints": true
+    },
+    {
+      "idx": 89,
+      "version": "7",
+      "when": 1796195356184,
+      "tag": "0089_bright_black_crow",
+      "breakpoints": true
     }
   ]
 }

@@ -23,6 +23,7 @@ import {
   authMessageClassName,
 } from "./auth-form-styles";
 import { PasswordInput } from "./password-input";
+import { TwoFactorStep } from "./two-factor-step";
 import type { AuthCaptcha as AuthCaptchaState } from "./use-auth-captcha";
 
 type PasswordSignInValues = { email: string; password: string };
@@ -44,6 +45,7 @@ export function PasswordSignInForm({
 }: PasswordSignInFormProps) {
   const { t } = useTranslation();
   const [isPending, setIsPending] = useState(false);
+  const [challenge, setChallenge] = useState(false);
   const schema = useMemo(
     () =>
       z.object({
@@ -75,6 +77,11 @@ export function PasswordSignInForm({
         captcha.reset();
         return;
       }
+      if (result.data && "twoFactorRedirect" in result.data) {
+        setChallenge(true);
+        setIsPending(false);
+        return;
+      }
       onSuccess();
     } catch (error) {
       toast.error(
@@ -86,6 +93,17 @@ export function PasswordSignInForm({
       captcha.reset();
     }
   };
+
+  if (challenge)
+    return (
+      <TwoFactorStep
+        onSuccess={onSuccess}
+        onCancel={() => {
+          setChallenge(false);
+          captcha.reset();
+        }}
+      />
+    );
 
   return (
     <Form {...form}>

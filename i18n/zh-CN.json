@@ -714,6 +714,17 @@
 				"description": "登录后会立即返回此处进行审核。",
 				"submit": "登录"
 			}
+		},
+		"twoFactor": {
+			"back": "Back to sign in",
+			"backupDescription": "Enter one of your backup codes. Each code works once.",
+			"backupLabel": "Backup code",
+			"description": "Enter the 6-digit code from your authenticator app.",
+			"invalidCode": "That code didn't work. Try again.",
+			"label": "Authentication code",
+			"useAuthenticator": "Use your authenticator app",
+			"useBackup": "Use a backup code",
+			"verify": "Verify"
 		}
 	},
 	"settings": {
@@ -759,7 +770,28 @@
 				"error": "删除账户失败",
 				"sessionTooOld": "为安全起见，请先退出并重新登录，之后才能删除账户。"
 			},
-			"emailHint": "你使用此地址登录。"
+			"emailHint": "你使用此地址登录。",
+			"twoFactor": {
+				"backupCodes": "Backup codes",
+				"backupHint": "Save these somewhere safe. Each one works once if you lose your device.",
+				"continue": "Continue",
+				"description": "Ask for a code from an authenticator app when you sign in with your password.",
+				"disable": "Disable",
+				"disableDescription": "Enter your password to confirm. Your account will be protected by your password alone.",
+				"disabledToast": "Two-factor authentication is off",
+				"disableTitle": "Turn off two-factor authentication?",
+				"enable": "Enable",
+				"enabledDescription": "On. You'll need a code from your authenticator app to sign in with your password.",
+				"enabledToast": "Two-factor authentication is on",
+				"enterCode": "Authentication code",
+				"error": "Couldn't update two-factor authentication.",
+				"passwordDescription": "Enter your password to continue.",
+				"qrAlt": "QR code for your authenticator app",
+				"scanDescription": "Scan the QR code with an authenticator app, then enter the code it shows.",
+				"sectionTitle": "Security",
+				"setupTitle": "Set up two-factor authentication",
+				"title": "Two-factor authentication"
+			}
 		},
 		"notificationsPage": {
 			"pageTitle": "通知",
@@ -5143,6 +5175,16 @@
 				"restore": "恢复购买",
 				"title": "连接你自己的服务器",
 				"unavailable": "当前无法购买，请稍后再试。"
+			},
+			"twoFactor": {
+				"backupLabel": "Backup code",
+				"backupMessage": "Enter one of your backup codes. Each code works once.",
+				"label": "Authentication code",
+				"message": "Enter the 6-digit code from your authenticator app.",
+				"title": "Two-factor authentication",
+				"useAuthenticator": "Use your authenticator app",
+				"useBackup": "Use a backup code",
+				"verify": "Verify"
 			}
 		},
 		"taskDetail": {
