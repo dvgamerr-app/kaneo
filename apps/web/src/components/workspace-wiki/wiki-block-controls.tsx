@@ -1,6 +1,6 @@
 import type { Editor } from "@tiptap/core";
-import { Fragment } from "@tiptap/pm/model";
-import { TextSelection } from "@tiptap/pm/state";
+import { Fragment, type Node as ProseMirrorNode } from "@tiptap/pm/model";
+import { TextSelection, type Transaction } from "@tiptap/pm/state";
 import { GripVertical, Plus } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -14,6 +14,10 @@ type Target = {
   rect: DOMRect;
 };
 const dragType = "application/x-kaneo-wiki-block";
+
+function nodeAtSafe(doc: ProseMirrorNode, pos: number) {
+  return pos >= 0 && pos <= doc.content.size ? doc.nodeAt(pos) : null;
+}
 
 export function WikiBlockControls({ editor }: { editor: Editor }) {
   const { t } = useTranslation();
@@ -29,6 +33,8 @@ export function WikiBlockControls({ editor }: { editor: Editor }) {
       const el = event.target instanceof Element ? event.target : null;
       const block = el?.closest(".ProseMirror > *");
       if (!block || block.parentElement !== dom) return null;
+      // Plugin previews under code blocks are widgets, not blocks.
+      if (block.classList.contains("kaneo-code-block-widget")) return null;
       const pos = editor.view.posAtDOM(
         dom,
         Array.prototype.indexOf.call(dom.children, block),
@@ -97,13 +103,21 @@ export function WikiBlockControls({ editor }: { editor: Editor }) {
       setTarget(null);
       setMenu(false);
     };
-    editor.on("update", resetTarget);
+    // Any new document, saved or loaded with setContent, moves every position.
+    const resetOnDocChange = ({
+      transaction,
+    }: {
+      transaction: Transaction;
+    }) => {
+      if (transaction.docChanged) resetTarget();
+    };
+    editor.on("transaction", resetOnDocChange);
     document.addEventListener("mousemove", move);
     window.addEventListener("scroll", hide, true);
     dom.addEventListener("dragover", over, true);
     dom.addEventListener("drop", drop, true);
     return () => {
-      editor.off("update", resetTarget);
+      editor.off("transaction", resetOnDocChange);
       document.removeEventListener("mousemove", move);
       window.removeEventListener("scroll", hide, true);
       dom.removeEventListener("dragover", over, true);
@@ -111,8 +125,9 @@ export function WikiBlockControls({ editor }: { editor: Editor }) {
     };
   }, [editor, menu]);
   if (!target) return null;
-  const block = editor.state.doc.nodeAt(target.pos);
-  const row = target.row !== null ? editor.state.doc.nodeAt(target.row) : null;
+  const block = nodeAtSafe(editor.state.doc, target.pos);
+  const row =
+    target.row !== null ? nodeAtSafe(editor.state.doc, target.row) : null;
   const rowPos = target.row;
   function rowAction(action: RowAction) {
     if (rowPos === null || !row || row.type.name !== "tableRow") return;
