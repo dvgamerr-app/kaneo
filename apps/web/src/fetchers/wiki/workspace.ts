@@ -44,7 +44,7 @@ export async function listWorkspaceWiki(workspaceId: string) {
 export async function setWikiPresentation(
   workspaceId: string,
   pageId: string,
-  json: { isPublic?: boolean; coverId?: string | null },
+  json: Parameters<(typeof page.appearance)["$patch"]>[0]["json"],
 ) {
   const response = await page.appearance.$patch({
     param: { workspaceId, pageId },

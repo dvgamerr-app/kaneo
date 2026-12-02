@@ -20,11 +20,11 @@ import {
 } from "./workspace-wiki-data";
 
 const valueButton =
-  "-mx-1.5 inline-flex min-h-8 max-w-72 items-center gap-2 rounded-md px-1.5 text-sm hover:bg-accent data-popup-open:bg-accent focus-visible:outline-2 focus-visible:outline-ring disabled:opacity-60";
+  "-mx-1.5 inline-flex min-h-8 max-w-64 items-center gap-2 rounded-md px-1.5 text-sm hover:bg-accent data-popup-open:bg-accent focus-visible:outline-2 focus-visible:outline-ring disabled:opacity-60";
 // Tags can wrap onto several lines; a person stays on one line.
 const wrapValue = "flex-wrap gap-1.5 py-1";
 const label =
-  "flex items-center gap-1.5 text-[13px] font-medium text-muted-foreground";
+  "flex shrink-0 items-center gap-1.5 text-[13px] font-medium text-muted-foreground";
 
 export function WikiProperties({
   page,
@@ -84,36 +84,34 @@ export function WikiProperties({
     <span className="text-muted-foreground">{t("common:wiki.noTags")}</span>
   );
   const icon = (
-    <WikiIcon
-      icon={page.icon}
-      kind={page.kind}
-      className="size-10 text-[2.5rem]"
-    />
+    <WikiIcon icon={page.icon} kind={page.kind} className="size-9 text-4xl" />
   );
 
   return (
     <div className="mt-6">
-      {canEdit ? (
-        <WikiIconPicker
-          value={page.icon}
-          onChange={(next) => save.mutate({ icon: next })}
-          trigger={
-            <button
-              type="button"
-              aria-label={t("common:wiki.icon")}
-              disabled={save.isPending}
-              className="inline-flex rounded-md p-1 -m-1 hover:bg-accent focus-visible:outline-2 focus-visible:outline-ring"
-            >
-              {icon}
-            </button>
-          }
-        />
-      ) : (
-        icon
-      )}
-      {children}
-      <div className="flex flex-wrap gap-x-12 gap-y-4 border-b border-border pb-5">
-        <div className="grid content-start gap-1.5">
+      <div className="flex items-center gap-3">
+        {canEdit ? (
+          <WikiIconPicker
+            value={page.icon}
+            onChange={(next) => save.mutate({ icon: next })}
+            trigger={
+              <button
+                type="button"
+                aria-label={t("common:wiki.icon")}
+                disabled={save.isPending}
+                className="inline-flex rounded-md p-1 -m-1 hover:bg-accent focus-visible:outline-2 focus-visible:outline-ring"
+              >
+                {icon}
+              </button>
+            }
+          />
+        ) : (
+          icon
+        )}
+        <div className="min-w-0 flex-1">{children}</div>
+      </div>
+      <div className="mt-2 flex flex-wrap items-center gap-x-6 gap-y-1 border-b border-border pb-3">
+        <div className="flex min-w-0 items-center gap-2">
           <span className={label}>
             <Users aria-hidden="true" className="size-4" />
             {t("common:wiki.owner")}
@@ -140,7 +138,7 @@ export function WikiProperties({
             </span>
           )}
         </div>
-        <div className="grid content-start gap-1.5">
+        <div className="flex min-w-0 items-center gap-2">
           <span className={label}>
             <List aria-hidden="true" className="size-4" />
             {t("common:wiki.tags")}

@@ -43,6 +43,7 @@ const page: WorkspaceWikiPage = {
   revision: 1,
   ownerId: null,
   coverId: null,
+  coverPosition: 50,
   isPublic: false,
   shareId: null,
 };

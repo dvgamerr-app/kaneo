@@ -39,6 +39,8 @@ const read = [membership, requireWorkspacePermission(canRead)];
 const write = [membership, requireWorkspacePermission(canWrite)];
 const id = z.string().min(1).max(128);
 const kind = z.enum(["page", "folder"]);
+const childrenPlacement = z.enum(["top", "bottom", "left", "right"]);
+const childrenSort = z.enum(["manual", "updated", "title"]);
 const params = workspaceIdParam.extend({ pageId: id });
 const entry = z.object({
   id,
@@ -53,6 +55,10 @@ const page = entry.extend({
   isPublic: z.boolean(),
   shareId: id.nullable(),
   coverId: id.nullable(),
+  coverPosition: z.number().int().min(0).max(100),
+  childrenLabel: z.string().nullable(),
+  childrenPlacement,
+  childrenSort,
   workspaceId: id,
   content: z.string(),
   ownerId: id.nullable(),
@@ -326,7 +332,8 @@ export default apiRouter<BaseVariables & { workspaceId: string }>()
       path: "/pages/{pageId}/appearance",
       tags: ["Wiki"],
       operationId: "updateWikiPagePresentation",
-      summary: "Set the cover image or public visibility for one Wiki page",
+      summary:
+        "Set the cover, public visibility or child list layout for one Wiki page",
       middleware: write,
       request: {
         params,
@@ -336,6 +343,10 @@ export default apiRouter<BaseVariables & { workspaceId: string }>()
             "application/json": {
               schema: z.object({
                 coverId: id.nullable().optional(),
+                coverPosition: z.number().int().min(0).max(100).optional(),
+                childrenLabel: z.string().trim().max(80).nullable().optional(),
+                childrenPlacement: childrenPlacement.optional(),
+                childrenSort: childrenSort.optional(),
                 isPublic: z.boolean().optional(),
               }),
             },

@@ -66,6 +66,7 @@ export const sharedWikiRoutes = apiRouter()
             content: z.string(),
             icon: z.string().nullable(),
             coverId: id.nullable(),
+            coverPosition: z.number().int().min(0).max(100),
             workspaceId: id,
           }),
         ),

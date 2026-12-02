@@ -27,6 +27,7 @@ import { WikiProperties } from "./wiki-properties";
 import { WikiCover, WikiCoverImage } from "./wiki-cover";
 import { WikiPresentationItems } from "./wiki-presentation-items";
 import { wikiAncestors } from "./wiki-ancestors";
+import { WikiChildrenSection } from "./wiki-children-section";
 import { WorkspaceWikiActions } from "./workspace-wiki-actions";
 import {
   useCreateWorkspaceWikiPage,
@@ -155,25 +156,20 @@ export function WorkspaceWiki({
                         aria-label={t("common:wiki.title")}
                         className="flex min-w-0 flex-wrap items-center gap-1 text-xs text-muted-foreground"
                       >
-                        <Link
-                          to={workspaceWikiPath}
-                          params={{ workspaceId }}
-                          className="hover:underline"
-                        >
-                          {t("common:wiki.title")}
-                        </Link>
                         {wikiAncestors(
                           chosen,
                           new Map(tree.map((entry) => [entry.id, entry])),
-                        ).map((ancestor) => (
+                        ).map((ancestor, index) => (
                           <span
                             key={ancestor.id}
                             className="inline-flex items-center gap-1"
                           >
-                            <ChevronRight
-                              aria-hidden="true"
-                              className="size-3"
-                            />
+                            {index > 0 && (
+                              <ChevronRight
+                                aria-hidden="true"
+                                className="size-3"
+                              />
+                            )}
                             <Link
                               {...wikiPageLink(workspaceId, ancestor.id)}
                               className="break-all hover:underline"
@@ -183,7 +179,7 @@ export function WorkspaceWiki({
                           </span>
                         ))}
                       </nav>
-                      <div className="flex items-center gap-2">
+                      <div className="ml-auto flex items-center gap-2">
                         {canEdit && newEntry(chosen.id)}
                         <WorkspaceWikiActions
                           key={chosen.id}
@@ -210,6 +206,15 @@ export function WorkspaceWiki({
                     </>
                   )}
                   focusTitle={!chosen.content && chosen.revision === 1}
+                  renderBody={(body) => (
+                    <WikiChildrenSection
+                      page={chosen}
+                      entries={children}
+                      canEdit={canEdit}
+                    >
+                      {body}
+                    </WikiChildrenSection>
+                  )}
                   className="max-w-none px-0 py-3 sm:px-0 sm:py-3"
                   save={async (draft) => {
                     const saved = await saveWorkspaceWikiPage(
@@ -226,17 +231,6 @@ export function WorkspaceWiki({
                   }}
                   reload={() => page.refetch({ throwOnError: true })}
                 />
-                {(chosen.kind === "folder" || children.length > 0) && (
-                  <section className="mt-6">
-                    <h2 className="border-b border-border pb-2 text-sm font-semibold">
-                      {t("common:wiki.pagesAndFolders")}
-                    </h2>
-                    <WorkspaceWikiRows
-                      workspaceId={workspaceId}
-                      pages={children}
-                    />
-                  </section>
-                )}
               </div>
             </>
           ) : (

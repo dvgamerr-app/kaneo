@@ -45,6 +45,7 @@ const page = {
   id: "page-1",
   workspaceId: "workspace-1",
   coverId: "cover-1",
+  coverPosition: 50,
 } as WorkspaceWikiPage;
 
 function renderCover(unsplashEnabled: boolean) {
@@ -101,6 +102,21 @@ it("hides the Unsplash tab when the server has no key", async () => {
   expect(
     screen.queryByRole("tab", { name: "common:wiki.coverPicker.unsplash" }),
   ).toBeNull();
+});
+
+it("enters and leaves reposition mode without saving when nothing moved", () => {
+  renderCover(false);
+  fireEvent.click(
+    screen.getByRole("button", { name: "common:wiki.coverPicker.reposition" }),
+  );
+  expect(screen.getByText("common:wiki.coverPicker.dragHint")).toBeVisible();
+  fireEvent.click(
+    screen.getByRole("button", {
+      name: "common:wiki.coverPicker.savePosition",
+    }),
+  );
+  expect(setPresentation).not.toHaveBeenCalled();
+  expect(screen.queryByText("common:wiki.coverPicker.dragHint")).toBeNull();
 });
 
 it("removes the cover from the picker", async () => {

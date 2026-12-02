@@ -301,7 +301,25 @@
 				"unsplashError": "Couldn't load photos from Unsplash. Try again later.",
 				"upload": "Upload",
 				"uploadFile": "Upload an image",
-				"uploadHint": "PNG, JPEG, WebP or GIF, up to 5 MiB. Wide images look best."
+				"uploadHint": "PNG, JPEG, WebP or GIF, up to 5 MiB. Wide images look best.",
+				"cancel": "Cancel",
+				"dragHint": "Drag the image to reposition",
+				"reposition": "Reposition",
+				"savePosition": "Save position"
+			},
+			"children": {
+				"bottom": "Below content",
+				"label": "List title",
+				"left": "Left of content",
+				"move": "Drag to move the list",
+				"options": "List options",
+				"position": "Position",
+				"right": "Right of content",
+				"sort": "Sort by",
+				"sortManual": "Manual order",
+				"sortTitle": "Title (A–Z)",
+				"sortUpdated": "Recently updated",
+				"top": "Above content"
 			}
 		}
 	},

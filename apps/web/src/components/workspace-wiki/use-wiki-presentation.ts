@@ -10,7 +10,12 @@ import { generateLink } from "@/lib/generate-link";
 import { toast } from "@/lib/toast";
 import { workspaceWikiPageOptions } from "./workspace-wiki-data";
 
-type Change = { coverId?: null; file?: File; isPublic?: boolean };
+type Change = {
+  coverId?: null;
+  coverPosition?: number;
+  file?: File;
+  isPublic?: boolean;
+};
 
 // Cover image and public-link changes for one Wiki page.
 export function useWikiPresentation(page: WorkspaceWikiPage) {
@@ -24,6 +29,7 @@ export function useWikiPresentation(page: WorkspaceWikiPage) {
           ? {
               ...latest,
               coverId: updated.coverId,
+              coverPosition: updated.coverPosition,
               isPublic: updated.isPublic,
               shareId: updated.shareId,
             }
@@ -47,7 +53,11 @@ export function useWikiPresentation(page: WorkspaceWikiPage) {
               )
             ).id,
           }
-        : { coverId: change.coverId, isPublic: change.isPublic };
+        : {
+            coverId: change.coverId,
+            coverPosition: change.coverPosition,
+            isPublic: change.isPublic,
+          };
       return setWikiPresentation(page.workspaceId, page.id, fields);
     },
     onSuccess: store,

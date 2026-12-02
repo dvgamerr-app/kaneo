@@ -109,7 +109,14 @@ export function readWorkspacePage(workspaceId: string, id: string) {
 export function setWikiPresentation(
   workspaceId: string,
   pageId: string,
-  input: { coverId?: string | null; isPublic?: boolean },
+  input: {
+    coverId?: string | null;
+    coverPosition?: number;
+    childrenLabel?: string | null;
+    childrenPlacement?: "top" | "bottom" | "left" | "right";
+    childrenSort?: "manual" | "updated" | "title";
+    isPublic?: boolean;
+  },
 ) {
   return withWiki(workspaceId, false, async (tx) => {
     if (input.coverId) {
@@ -128,9 +135,24 @@ export function setWikiPresentation(
         : input.isPublic
           ? { shareId: current.shareId ?? (await newShareId(tx)) }
           : { shareId: null };
+    // A different cover starts centered unless the caller picks a position.
+    const position =
+      input.coverPosition !== undefined
+        ? { coverPosition: input.coverPosition }
+        : input.coverId !== undefined && input.coverId !== current.coverId
+          ? { coverPosition: 50 }
+          : {};
     const [page] = await tx
       .update(pages)
-      .set({ ...input, ...share, updatedAt: new Date() })
+      .set({
+        ...input,
+        ...(input.childrenLabel !== undefined && {
+          childrenLabel: input.childrenLabel?.trim() || null,
+        }),
+        ...share,
+        ...position,
+        updatedAt: new Date(),
+      })
       .where(scope(workspaceId, pageId))
       .returning();
     if (!page) throw new HTTPException(404, { message: "Wiki page not found" });
@@ -163,6 +185,7 @@ export async function publicWikiPage(shareId: string) {
       content: pages.content,
       icon: pages.icon,
       coverId: pages.coverId,
+      coverPosition: pages.coverPosition,
       workspaceId: pages.workspaceId,
     })
     .from(pages)

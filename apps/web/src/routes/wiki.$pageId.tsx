@@ -48,6 +48,7 @@ function SharedWiki() {
         content: string;
         workspaceId: string;
         coverId: string | null;
+        coverPosition: number;
         icon: string | null;
       };
     },
@@ -76,6 +77,7 @@ function SharedWiki() {
           alt=""
           src={base + "/images/" + page.coverId}
           className="block h-48 w-full object-cover sm:h-64 lg:h-72"
+          style={{ objectPosition: `50% ${page.coverPosition}%` }}
         />
       )}
       <div className="mx-auto w-full max-w-6xl px-4 py-8 sm:px-12 sm:py-10 lg:px-20">

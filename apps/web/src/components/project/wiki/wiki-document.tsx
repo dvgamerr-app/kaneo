@@ -21,6 +21,7 @@ export function WikiDocument({
   uploadImage,
   renderHeader,
   renderToolbar,
+  renderBody,
 }: {
   page: WikiDraft;
   save: (draft: WikiDraft) => Promise<WikiDraft>;
@@ -32,6 +33,8 @@ export function WikiDocument({
   uploadImage?: (file: File) => ReturnType<typeof uploadWorkspaceWikiImage>;
   renderHeader?: (title: ReactNode) => ReactNode;
   renderToolbar?: (draft: WikiDraft) => ReactNode;
+  // Wraps everything under the title (save errors and the editor).
+  renderBody?: (body: ReactNode) => ReactNode;
 }) {
   const { t } = useTranslation();
   const [draft, setDraft] = useState<WikiDraft | null>(null);
@@ -113,7 +116,7 @@ export function WikiDocument({
       <input
         ref={titleRef}
         aria-label={t("common:wiki.pageTitle")}
-        className="mb-4 w-full border-0 bg-transparent py-1 text-4xl font-semibold tracking-tight focus:outline-none"
+        className="w-full border-0 bg-transparent py-1 text-4xl font-semibold tracking-tight focus:outline-none"
         maxLength={160}
         required
         value={current.title}
@@ -124,20 +127,13 @@ export function WikiDocument({
       />
     </form>
   ) : (
-    <h2 className="mb-4 break-words text-3xl font-semibold tracking-tight">
+    <h2 className="break-words text-3xl font-semibold tracking-tight">
       {current.title}
     </h2>
   );
 
-  return (
-    <article
-      className={cn(
-        "mx-auto w-full max-w-3xl px-4 py-8 sm:px-10 sm:py-12",
-        className,
-      )}
-    >
-      {renderToolbar?.(current)}
-      {renderHeader ? renderHeader(title) : title}
+  const body = (
+    <>
       {error && (
         <div className="mb-4 flex flex-wrap items-center gap-2 rounded-md border border-border p-3 text-sm">
           <p role="alert">
@@ -199,6 +195,19 @@ export function WikiDocument({
             : "[&_.ProseMirror]:min-h-64",
         )}
       />
+    </>
+  );
+
+  return (
+    <article
+      className={cn(
+        "mx-auto w-full max-w-3xl px-4 py-8 sm:px-10 sm:py-12",
+        className,
+      )}
+    >
+      {renderToolbar?.(current)}
+      {renderHeader ? renderHeader(title) : <div className="mb-4">{title}</div>}
+      {renderBody ? renderBody(body) : body}
     </article>
   );
 }

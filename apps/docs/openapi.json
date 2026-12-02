@@ -7412,6 +7412,11 @@
                       "minLength": 1,
                       "maxLength": 128
                     },
+                    "coverPosition": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 100
+                    },
                     "workspaceId": {
                       "type": "string",
                       "minLength": 1,
@@ -7424,6 +7429,7 @@
                     "content",
                     "icon",
                     "coverId",
+                    "coverPosition",
                     "workspaceId"
                   ]
                 }
@@ -26673,6 +26679,34 @@
                       "minLength": 1,
                       "maxLength": 128
                     },
+                    "coverPosition": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 100
+                    },
+                    "childrenLabel": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "childrenPlacement": {
+                      "type": "string",
+                      "enum": [
+                        "top",
+                        "bottom",
+                        "left",
+                        "right"
+                      ]
+                    },
+                    "childrenSort": {
+                      "type": "string",
+                      "enum": [
+                        "manual",
+                        "updated",
+                        "created"
+                      ]
+                    },
                     "workspaceId": {
                       "type": "string",
                       "minLength": 1,
@@ -26708,6 +26742,10 @@
                     "isPublic",
                     "shareId",
                     "coverId",
+                    "coverPosition",
+                    "childrenLabel",
+                    "childrenPlacement",
+                    "childrenSort",
                     "workspaceId",
                     "content",
                     "ownerId",
@@ -26780,7 +26818,7 @@
           "Wiki"
         ],
         "operationId": "updateWikiPagePresentation",
-        "summary": "Set the cover image or public visibility for one Wiki page",
+        "summary": "Set the cover, public visibility or child list layout for one Wiki page",
         "parameters": [
           {
             "schema": {
@@ -26815,6 +26853,35 @@
                     ],
                     "minLength": 1,
                     "maxLength": 128
+                  },
+                  "coverPosition": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 100
+                  },
+                  "childrenLabel": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "maxLength": 80
+                  },
+                  "childrenPlacement": {
+                    "type": "string",
+                    "enum": [
+                      "top",
+                      "bottom",
+                      "left",
+                      "right"
+                    ]
+                  },
+                  "childrenSort": {
+                    "type": "string",
+                    "enum": [
+                      "manual",
+                      "updated",
+                      "created"
+                    ]
                   },
                   "isPublic": {
                     "type": "boolean"
@@ -26890,6 +26957,34 @@
                       "minLength": 1,
                       "maxLength": 128
                     },
+                    "coverPosition": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 100
+                    },
+                    "childrenLabel": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "childrenPlacement": {
+                      "type": "string",
+                      "enum": [
+                        "top",
+                        "bottom",
+                        "left",
+                        "right"
+                      ]
+                    },
+                    "childrenSort": {
+                      "type": "string",
+                      "enum": [
+                        "manual",
+                        "updated",
+                        "created"
+                      ]
+                    },
                     "workspaceId": {
                       "type": "string",
                       "minLength": 1,
@@ -26925,6 +27020,10 @@
                     "isPublic",
                     "shareId",
                     "coverId",
+                    "coverPosition",
+                    "childrenLabel",
+                    "childrenPlacement",
+                    "childrenSort",
                     "workspaceId",
                     "content",
                     "ownerId",
@@ -27418,6 +27517,34 @@
                       "minLength": 1,
                       "maxLength": 128
                     },
+                    "coverPosition": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 100
+                    },
+                    "childrenLabel": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "childrenPlacement": {
+                      "type": "string",
+                      "enum": [
+                        "top",
+                        "bottom",
+                        "left",
+                        "right"
+                      ]
+                    },
+                    "childrenSort": {
+                      "type": "string",
+                      "enum": [
+                        "manual",
+                        "updated",
+                        "created"
+                      ]
+                    },
                     "workspaceId": {
                       "type": "string",
                       "minLength": 1,
@@ -27453,6 +27580,10 @@
                     "isPublic",
                     "shareId",
                     "coverId",
+                    "coverPosition",
+                    "childrenLabel",
+                    "childrenPlacement",
+                    "childrenSort",
                     "workspaceId",
                     "content",
                     "ownerId",
@@ -27602,6 +27733,34 @@
                       "minLength": 1,
                       "maxLength": 128
                     },
+                    "coverPosition": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 100
+                    },
+                    "childrenLabel": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "childrenPlacement": {
+                      "type": "string",
+                      "enum": [
+                        "top",
+                        "bottom",
+                        "left",
+                        "right"
+                      ]
+                    },
+                    "childrenSort": {
+                      "type": "string",
+                      "enum": [
+                        "manual",
+                        "updated",
+                        "created"
+                      ]
+                    },
                     "workspaceId": {
                       "type": "string",
                       "minLength": 1,
@@ -27637,6 +27796,10 @@
                     "isPublic",
                     "shareId",
                     "coverId",
+                    "coverPosition",
+                    "childrenLabel",
+                    "childrenPlacement",
+                    "childrenSort",
                     "workspaceId",
                     "content",
                     "ownerId",
@@ -27808,6 +27971,34 @@
                       "minLength": 1,
                       "maxLength": 128
                     },
+                    "coverPosition": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 100
+                    },
+                    "childrenLabel": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "childrenPlacement": {
+                      "type": "string",
+                      "enum": [
+                        "top",
+                        "bottom",
+                        "left",
+                        "right"
+                      ]
+                    },
+                    "childrenSort": {
+                      "type": "string",
+                      "enum": [
+                        "manual",
+                        "updated",
+                        "created"
+                      ]
+                    },
                     "workspaceId": {
                       "type": "string",
                       "minLength": 1,
@@ -27843,6 +28034,10 @@
                     "isPublic",
                     "shareId",
                     "coverId",
+                    "coverPosition",
+                    "childrenLabel",
+                    "childrenPlacement",
+                    "childrenSort",
                     "workspaceId",
                     "content",
                     "ownerId",
@@ -28032,6 +28227,34 @@
                       "minLength": 1,
                       "maxLength": 128
                     },
+                    "coverPosition": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 100
+                    },
+                    "childrenLabel": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "childrenPlacement": {
+                      "type": "string",
+                      "enum": [
+                        "top",
+                        "bottom",
+                        "left",
+                        "right"
+                      ]
+                    },
+                    "childrenSort": {
+                      "type": "string",
+                      "enum": [
+                        "manual",
+                        "updated",
+                        "created"
+                      ]
+                    },
                     "workspaceId": {
                       "type": "string",
                       "minLength": 1,
@@ -28067,6 +28290,10 @@
                     "isPublic",
                     "shareId",
                     "coverId",
+                    "coverPosition",
+                    "childrenLabel",
+                    "childrenPlacement",
+                    "childrenSort",
                     "workspaceId",
                     "content",
                     "ownerId",
@@ -28346,6 +28573,34 @@
                       "minLength": 1,
                       "maxLength": 128
                     },
+                    "coverPosition": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 100
+                    },
+                    "childrenLabel": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "childrenPlacement": {
+                      "type": "string",
+                      "enum": [
+                        "top",
+                        "bottom",
+                        "left",
+                        "right"
+                      ]
+                    },
+                    "childrenSort": {
+                      "type": "string",
+                      "enum": [
+                        "manual",
+                        "updated",
+                        "created"
+                      ]
+                    },
                     "workspaceId": {
                       "type": "string",
                       "minLength": 1,
@@ -28381,6 +28636,10 @@
                     "isPublic",
                     "shareId",
                     "coverId",
+                    "coverPosition",
+                    "childrenLabel",
+                    "childrenPlacement",
+                    "childrenSort",
                     "workspaceId",
                     "content",
                     "ownerId",

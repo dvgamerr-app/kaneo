@@ -586,6 +586,20 @@ export const workspaceWikiPageTable = pgTable(
     isPublic: boolean("is_public").notNull().default(false),
     shareId: text("share_id"),
     coverId: text("cover_id"),
+    // Vertical focus of the cover crop, 0 (top) to 100 (bottom).
+    coverPosition: integer("cover_position").notNull().default(50),
+    // How the list of child pages is shown on this page; a null label means the default.
+    childrenLabel: text("children_label"),
+    childrenPlacement: text("children_placement", {
+      enum: ["top", "bottom", "left", "right"],
+    })
+      .notNull()
+      .default("bottom"),
+    childrenSort: text("children_sort", {
+      enum: ["manual", "updated", "title"],
+    })
+      .notNull()
+      .default("manual"),
     kind: text("kind", { enum: ["page", "folder"] })
       .notNull()
       .default("page"),
