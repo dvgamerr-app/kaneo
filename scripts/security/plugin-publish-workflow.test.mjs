@@ -42,7 +42,7 @@ fi
 `,
       { mode: 0o755 },
     );
-    writeFileSync(join(fixture, "pnpm"), '#!/bin/sh\nprintf "%s\\n" "$*"\n', {
+    writeFileSync(join(fixture, "bun"), '#!/bin/sh\nprintf "%s\\n" "$*"\n', {
       mode: 0o755,
     });
     return spawnSync("bash", ["-c", publish], {

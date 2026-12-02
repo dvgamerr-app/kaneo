@@ -53,13 +53,13 @@ dist/web/index.css   styles for the web entry
 From the repository root:
 
 ```bash
-pnpm install
-pnpm --filter @kaneo/plugin-sdk --filter @kaneo/config build
-pnpm --filter kaneo-plugin-task-progress build
-KANEO_CONFIG="$PWD/examples/instance/kaneo.config.ts" pnpm dev
+bun install
+bun run --filter @kaneo/plugin-sdk --filter @kaneo/config build
+bun run --filter kaneo-plugin-task-progress build
+KANEO_CONFIG="$PWD/examples/instance/kaneo.config.ts" bun run dev
 ```
 
-If `kaneo-plugin` is not found on a fresh clone, run `pnpm install` once more after building the SDK so pnpm links its binary.
+If `kaneo-plugin` is not found on a fresh clone, run `bun install` once more after building the SDK so Bun links its binary.
 
 Then, in Kaneo:
 
@@ -70,7 +70,7 @@ Then, in Kaneo:
 Rebuild on every change with:
 
 ```bash
-pnpm --filter kaneo-plugin-task-progress exec kaneo-plugin build --watch
+bun run --filter kaneo-plugin-task-progress kaneo-plugin build --watch
 ```
 
 Restart the API after a server change. The web entry is picked up on the next page load.

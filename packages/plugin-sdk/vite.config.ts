@@ -25,7 +25,7 @@ export default defineConfig({
               base: "workspace",
             },
             "package.json",
-            { pattern: "pnpm-lock.yaml", base: "workspace" },
+            { pattern: "bun.lock", base: "workspace" },
           ],
           output: ["dist/**", "!dist/cli/**"],
         },

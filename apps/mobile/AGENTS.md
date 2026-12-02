@@ -8,15 +8,15 @@ Expo ships breaking changes every SDK release. Before writing code that touches 
 
 ## Commands
 
-Run from the repository root. Add native libraries with `pnpm --filter @kaneo/mobile exec expo install <package>`, never with `pnpm add`, so versions match the SDK.
+Run from the repository root. Add native libraries with `bun run --filter @kaneo/mobile expo install <package>`, never with `bun add`, so versions match the SDK.
 
 ```bash
-pnpm --filter @kaneo/mobile android     # build and run a development build
-pnpm --filter @kaneo/mobile ios
-pnpm --filter @kaneo/mobile lint
-pnpm --filter @kaneo/mobile typecheck
-pnpm --filter @kaneo/mobile test
-pnpm --filter @kaneo/mobile exec expo-doctor
+bun run --filter @kaneo/mobile android     # build and run a development build
+bun run --filter @kaneo/mobile ios
+bun run --filter @kaneo/mobile lint
+bun run --filter @kaneo/mobile typecheck
+bun run --filter @kaneo/mobile test
+bun run --filter @kaneo/mobile expo-doctor
 ```
 
 ## Rules

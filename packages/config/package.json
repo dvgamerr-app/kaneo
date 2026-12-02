@@ -28,7 +28,7 @@
 	},
 	"scripts": {
 		"build": "vp run compile",
-		"prepublishOnly": "pnpm run build",
+		"prepublishOnly": "bun run build",
 		"lint": "vp check ."
 	},
 	"dependencies": {

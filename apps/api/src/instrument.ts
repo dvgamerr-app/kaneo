@@ -1,5 +1,4 @@
 import * as Sentry from "@sentry/node";
-import { nodeProfilingIntegration } from "@sentry/profiling-node";
 import { readAppVersion } from "./app-version";
 import { isSensitiveOutboundRequest } from "./utils/sensitive-outbound";
 
@@ -15,6 +14,11 @@ const profilesSampleRate = parseSampleRate(
 );
 
 if (process.env.SENTRY_DSN) {
+  // The native CPU profiler relies on Node's V8 APIs.
+  const profiling = process.versions.bun
+    ? []
+    : [(await import("@sentry/profiling-node")).nodeProfilingIntegration()];
+
   Sentry.init({
     dsn: process.env.SENTRY_DSN,
     environment:
@@ -35,7 +39,7 @@ if (process.env.SENTRY_DSN) {
     profileSessionSampleRate: profilesSampleRate,
     profileLifecycle: "trace",
     integrations: [
-      nodeProfilingIntegration(),
+      ...profiling,
       Sentry.httpIntegration({
         ignoreOutgoingRequests: isSensitiveOutboundRequest,
       }),

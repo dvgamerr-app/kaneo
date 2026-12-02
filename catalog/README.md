@@ -30,9 +30,9 @@ You should also publish it with [npm provenance](https://docs.npmjs.com/generati
 3. Install the repository's dependencies, then run the checks from the repository root:
 
    ```bash
-   pnpm install
-   pnpm catalog:check
-   pnpm catalog:check:remote
+   bun install
+   bun run catalog:check
+   bun run catalog:check:remote
    ```
 
    The first command checks the file. The second also checks every listed package on npm.

@@ -49,19 +49,19 @@ jobs:
       - uses: useblacksmith/checkout@2b9fe87d796feea153b455ec2f3125b471a7b0e7 # v1
         with:
           persist-credentials: false
-      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
         with:
-          version: 12.18.0
+          bun-version: 1.4.4
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
         with:
           node-version: 24.22.2
           package-manager-cache: false
-      - run: pnpm --dir tests/e2e install --frozen-lockfile --ignore-scripts
+      - run: bun install --cwd tests/e2e --frozen-lockfile --ignore-scripts
 
       - name: Check browser-test dependency security regressions
-        run: pnpm --dir tests/e2e test:security
+        run: bun --cwd tests/e2e run test:security
 
-      - run: pnpm --dir tests/e2e exec playwright install --with-deps chromium
+      - run: bun --cwd tests/e2e x playwright install --with-deps chromium
 
       - name: Setup Blacksmith Builder
         uses: useblacksmith/setup-docker-builder@06dd9c83a5d541274d2e3ac67625560979275267 # v2.3.0
@@ -80,7 +80,7 @@ jobs:
       - name: Start disposable test instance
         run: docker compose -f tests/e2e/compose.yml up --no-build --wait --wait-timeout 180
       - name: Run browser smoke tests
-        run: pnpm test:e2e
+        run: bun run test:e2e
 
       - name: Collect instance logs
         if: failure()
@@ -139,41 +139,40 @@ jobs:
         with:
           persist-credentials: false
 
-      - name: Setup pnpm
-        uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
         with:
-          version: 12.18.0
+          bun-version: 1.4.4
 
       - name: Setup Node.js
         uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
         with:
           node-version: 24.22.2
-          cache: pnpm
 
       - id: install
         name: Install dependencies
         timeout-minutes: 15
-        run: pnpm install --frozen-lockfile
+        run: bun install --frozen-lockfile
 
       - name: Run Vite+ checks
         timeout-minutes: 15
         if: ${{ !cancelled() && steps.install.outcome == 'success' }}
-        run: pnpm lint
+        run: bun run lint
 
       - name: Check locale files against en-US
         timeout-minutes: 15
         if: ${{ !cancelled() && steps.install.outcome == 'success' }}
-        run: pnpm i18n:check
+        run: bun run i18n:check
 
       - name: Check the API reference against the routes
         timeout-minutes: 15
         if: ${{ !cancelled() && steps.install.outcome == 'success' }}
-        run: pnpm openapi:check
+        run: bun run openapi:check
 
       - name: Run typecheck
         timeout-minutes: 15
         if: ${{ !cancelled() && steps.install.outcome == 'success' }}
-        run: pnpm typecheck
+        run: bun run typecheck
 
   unit:
     runs-on: blacksmith-4vcpu-ubuntu-2404
@@ -182,19 +181,18 @@ jobs:
       - name: Checkout repository
         uses: useblacksmith/checkout@2b9fe87d796feea153b455ec2f3125b471a7b0e7 # v1
 
-      - name: Setup pnpm
-        uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
         with:
-          version: 12.18.0
+          bun-version: 1.4.4
 
       - name: Setup Node.js
         uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
         with:
           node-version: 24.22.2
-          cache: pnpm
 
       - name: Install dependencies
-        run: pnpm install --frozen-lockfile
+        run: bun install --frozen-lockfile
 
       - name: Test release security controls
         run: |
@@ -205,7 +203,7 @@ jobs:
         env:
           # Let jsdom supply browser storage instead of Node's native storage.
           NODE_OPTIONS: --no-experimental-webstorage
-        run: pnpm test
+        run: bun run test
 
   build:
     runs-on: blacksmith-4vcpu-ubuntu-2404
@@ -214,25 +212,24 @@ jobs:
       - name: Checkout repository
         uses: useblacksmith/checkout@2b9fe87d796feea153b455ec2f3125b471a7b0e7 # v1
 
-      - name: Setup pnpm
-        uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
         with:
-          version: 12.18.0
+          bun-version: 1.4.4
 
       - name: Setup Node.js
         uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
         with:
           node-version: 24.22.2
-          cache: pnpm
 
       - name: Install dependencies
-        run: pnpm install --frozen-lockfile
+        run: bun install --frozen-lockfile
 
       - name: Build monorepo
-        run: pnpm build
+        run: bun run build
 
       - name: Check site metadata and internal links
-        run: pnpm --filter @kaneo/site seo:check
+        run: bun run --filter @kaneo/site seo:check
 
   integration:
     needs: detect-pr-changes
@@ -268,23 +265,22 @@ jobs:
       - name: Checkout repository
         uses: useblacksmith/checkout@2b9fe87d796feea153b455ec2f3125b471a7b0e7 # v1
 
-      - name: Setup pnpm
-        uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
         with:
-          version: 12.18.0
+          bun-version: 1.4.4
 
       - name: Setup Node.js
         uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
         with:
           node-version: 24.22.2
-          cache: pnpm
 
       - name: Install dependencies
-        run: pnpm install --frozen-lockfile
+        run: bun install --frozen-lockfile
 
       - name: Run API integration tests
         # Each shard has its own Postgres service; files within a shard stay serial.
-        run: pnpm --filter @kaneo/api exec vp run test:integration:run --shard=${{ matrix.shard }}/${{ strategy.job-total }}
+        run: bun run --filter @kaneo/api vp run test:integration:run --shard=${{ matrix.shard }}/${{ strategy.job-total }}
 
   docker-build:
     needs: detect-pr-changes
@@ -310,14 +306,13 @@ jobs:
           load: true
           tags: kaneo:ci
 
-      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
         with:
-          version: 12.18.0
+          bun-version: 1.4.4
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
         with:
           node-version: 24.22.2
-          cache: pnpm
-      - run: pnpm install --frozen-lockfile --ignore-scripts --filter @kaneo/api...
+      - run: bun install --frozen-lockfile --ignore-scripts --filter @kaneo/api...
       - run: npm ci --ignore-scripts
         working-directory: scripts/ui-review-bot
       - run: scripts/ui-review-bot/node_modules/.bin/playwright install --with-deps chromium
@@ -405,14 +400,13 @@ jobs:
       - uses: useblacksmith/checkout@2b9fe87d796feea153b455ec2f3125b471a7b0e7 # v1
         with:
           persist-credentials: false
-      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
         with:
-          version: 12.18.0
+          bun-version: 1.4.4
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
         with:
           node-version: 24.22.2
-          cache: pnpm
-      - run: pnpm install --frozen-lockfile
+      - run: bun install --frozen-lockfile
       - name: Start disposable S3 storage
         run: |
           docker run -d --name kaneo-storage-ci \
@@ -428,7 +422,7 @@ jobs:
       - name: Verify signed uploads against real storage
         env:
           KANEO_STORAGE_TEST_ENDPOINT: http://127.0.0.1:59039
-        run: pnpm --filter @kaneo/api exec vp test run --config vitest.storage.config.ts
+        run: bun run --filter @kaneo/api vp test run --config vitest.storage.config.ts
       - name: Storage logs
         if: failure()
         run: docker logs kaneo-storage-ci

@@ -531,8 +531,8 @@ The Kaneo repository contains the task progress plugin in `examples/plugins/task
 2. Build the example plugin:
 
    ```bash
-   pnpm install
-   pnpm --filter kaneo-plugin-task-progress build
+   bun install
+   bun run --filter kaneo-plugin-task-progress build
    ```
 
 3. Point Kaneo at the example instance. Add the absolute path to the repository's root `.env`:
@@ -541,11 +541,11 @@ The Kaneo repository contains the task progress plugin in `examples/plugins/task
    KANEO_CONFIG=/path/to/kaneo/examples/instance/kaneo.config.ts
    ```
 
-4. Start Kaneo with `pnpm dev`, open **Settings → Workspace → Plugins**, and turn on **Task progress**.
+4. Start Kaneo with `bun run dev`, open **Settings → Workspace → Plugins**, and turn on **Task progress**.
 
-Kaneo loads plugins at startup. After a change, rebuild the plugin and restart `pnpm dev`.
+Kaneo loads plugins at startup. After a change, rebuild the plugin and restart `bun run dev`.
 
-To work on your own plugin the same way, copy `examples/plugins/task-progress` to a new folder under `examples/plugins/`, rename the package, add it to `examples/instance/package.json` as `"workspace:*"`, run `pnpm install`, and import it in `examples/instance/kaneo.config.ts`.
+To work on your own plugin the same way, copy `examples/plugins/task-progress` to a new folder under `examples/plugins/`, rename the package, add it to `examples/instance/package.json` as `"workspace:*"`, run `bun install`, and import it in `examples/instance/kaneo.config.ts`.
 
 ## Publish
 

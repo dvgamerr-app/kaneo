@@ -20,10 +20,10 @@ See [the screenshot guide](images/product/README.md) for reproduction. Verify th
 
 ## Check your change
 
-From `apps/docs`, run `pnpm dlx mint validate` and `pnpm dlx mint broken-links`. Preview with `pnpm dlx mint dev` and follow the updated navigation and instructions in a browser.
+From `apps/docs`, run `bunx mint validate` and `bunx mint broken-links`. Preview with `bunx mint dev` and follow the updated navigation and instructions in a browser.
 
 Keep existing page URLs where possible. When a URL must change, add a redirect in `docs.json` and update internal links. Add new guide pages to the appropriate navigation group.
 
-API route and schema changes require `pnpm openapi:check:fix` from the repository root. Do not hand-edit generated endpoint contracts to conceal a mismatch. Older links under `api-reference/endpoints/` are kept as thin pages pointing at the same schema; update their method and path when a route moves, and let OpenAPI supply their descriptions.
+API route and schema changes require `bun run openapi:check:fix` from the repository root. Do not hand-edit generated endpoint contracts to conceal a mismatch. Older links under `api-reference/endpoints/` are kept as thin pages pointing at the same schema; update their method and path when a route moves, and let OpenAPI supply their descriptions.
 
 In your pull request, say which instructions you executed and which you only reviewed. A successful docs build does not prove an installation or restore works.

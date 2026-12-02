@@ -54,15 +54,7 @@ Docker updates stay on the maintained Node 24 and stable Nginx 1.30 lines.
 Check upstream security floors before approving a change of release line.
 Keep GitHub's dependency graph and Dependabot alerts enabled: Renovate reads that
 alert feed for security updates; replacing the updater does not replace detection.
-The **Dependency graph** workflow submits both resolved pnpm graphs on trusted
-main-branch updates. pnpm 12 writes multiple YAML documents, which GitHub's
-static lockfile parser currently misses
-([upstream issue](https://github.com/pnpm/pnpm/issues/13805)).
-Manifest-only detection omits transitive dependencies and the isolated browser
-runner. The submission reads the actual application graph in each lockfile,
-keeps their manifests separate, and refuses invalid or empty graphs. Submission
-permissions are confined to the trusted-main workflow; PR checks validate the
-payload builder without writing to GitHub.
+GitHub reads `bun.lock` natively, so the dependency graph needs no custom submission workflow.
 Routine PR creation is allowed Monday 00:00–06:00 UTC, subject to hosted App availability.
 Routine npm updates wait seven days and group related package families, with patches and minors on separate branches.
 Unrelated npm updates stay separate; at most three routine dependency PRs remain open at once.
@@ -70,7 +62,7 @@ Majors and replacements require Dependency Dashboard approval before PR creation
 Actions non-major updates remain grouped, including digest pinning, and retain full SHA pins.
 All updates require manual merge.
 PRs generated from GitHub vulnerability alerts bypass the routine schedule, release-age delay, dashboard approval, and routine PR limit; detection and immediate creation of every security fix are not guaranteed.
-Root npm updates include the pnpm workspace/catalog and root lockfile; `tests/e2e`, `scripts/slop-labeler`, and `scripts/ui-review-bot` keep independent locks.
+Root npm updates include the root workspace/catalog and `bun.lock`; `tests/e2e`, `scripts/slop-labeler`, and `scripts/ui-review-bot` keep independent locks.
 CI frozen-lockfile checks catch inconsistencies.
 See the owner cutover steps in [the contribution guide](../../CONTRIBUTING.md#contribution-eligibility).
 
@@ -86,7 +78,7 @@ its tests with `node --test scripts/contribution-eligibility/*.test.mjs`.
 ## Releasing dependency security fixes
 
 Integrate dependency fixes together with their lockfiles. The application and
-the BrowserStack runner have separate pnpm workspaces; validate frozen installs
+the BrowserStack runner have separate Bun workspaces; validate frozen installs
 in both. Keep Vite+ and the aliased Vite core on the same release, and commit
 dependency patches with the lockfile that references them. Keep the root Vite
 alias explicit so automatically installed test-tool peers also use the patched
@@ -115,11 +107,11 @@ merging the source, including its CommonJS and browser entries. It leaves
 ordinary keys, symbols, array options, and custom merges intact.
 Forge 1.4.2 replaces our earlier signature-verification backport. Keep its
 DigestInfo regression cases and Buffer-PEM compatibility test when updating it.
-Run `pnpm test:security:dependencies` against the installed dependency graph.
+Run `bun run test:security:dependencies` against the installed dependency graph.
 Remove a backport only when its replacement passes the same regression cases.
 The BrowserStack cache-policy patch and its removal conditions are documented
 in [the test workspace](../../tests/e2e/patches/README.md); run its checks with
-`pnpm --dir tests/e2e test:security`.
+`bun --cwd tests/e2e run test:security`.
 
 Publication is a separate step:
 
@@ -146,7 +138,7 @@ Do not run release dispatches or change package versions just to validate a fix.
 
 Use disposable services only. The HTTP helpers refuse non-loopback origins.
 No root `.env`, production credentials or cloud storage are needed. You need
-Docker, Node, pnpm, the API workspace dependencies and the existing browser
+Docker, Node, Bun, the API workspace dependencies and the existing browser
 runner's dependencies (`npm ci --ignore-scripts --prefix scripts/ui-review-bot`).
 
 After building a candidate image tagged `kaneo:ci`:
@@ -174,11 +166,10 @@ docker compose --env-file /dev/null -p kaneo-ci -f scripts/ci/compose.yml --prof
 Docker assigns loopback ports to the gateway before the API instances start.
 The stack uses fixed synthetic credentials and test databases; do not expose it to the network.
 
-For a local worktree on a copy-on-write filesystem, reuse the pnpm store without
-copying dependency data:
+For a local worktree, reuse Bun's global cache without re-downloading:
 
 ```sh
-pnpm install --offline --frozen-lockfile --ignore-scripts --package-import-method=clone
+bun install --frozen-lockfile --ignore-scripts --backend=clonefile
 ```
 
 This preserves independent workspace links. The logical `node_modules` size

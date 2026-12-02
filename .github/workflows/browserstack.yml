@@ -49,16 +49,18 @@ jobs:
             exit 1
           fi
 
-      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+        with:
+          bun-version: 1.4.4
         if: steps.classify.outputs.skip_browserstack != 'true'
         with:
           version: 12.18.0
-      - run: pnpm --dir tests/e2e install --frozen-lockfile --ignore-scripts
+      - run: bun install --cwd tests/e2e --frozen-lockfile --ignore-scripts
         if: steps.classify.outputs.skip_browserstack != 'true'
 
       - name: Check browser-test dependency security regressions
         if: steps.classify.outputs.skip_browserstack != 'true'
-        run: pnpm --dir tests/e2e test:security
+        run: bun --cwd tests/e2e run test:security
 
       - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4
         if: steps.classify.outputs.skip_browserstack != 'true'
@@ -88,7 +90,7 @@ jobs:
         env:
           BROWSERSTACK_USERNAME: ${{ secrets.BROWSERSTACK_USERNAME }}
           BROWSERSTACK_ACCESS_KEY: ${{ secrets.BROWSERSTACK_ACCESS_KEY }}
-        run: pnpm test:browserstack
+        run: bun run test:browserstack
 
       - name: Collect instance logs
         if: failure() && steps.classify.outputs.skip_browserstack != 'true'

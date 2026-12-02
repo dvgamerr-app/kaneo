@@ -15,7 +15,7 @@ export default defineConfig({
             "package.json",
             "tsconfig.json",
             "vite.config.ts",
-            { pattern: "pnpm-lock.yaml", base: "workspace" },
+            { pattern: "bun.lock", base: "workspace" },
           ],
           output: ["dist/**"],
         },

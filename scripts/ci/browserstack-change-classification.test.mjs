@@ -145,7 +145,7 @@ test("runtime/config/lock/mixed/hidden changes and unsafe rename run full", asyn
   for (const filename of [
     "apps/api/main.ts",
     "package.json",
-    "pnpm-lock.yaml",
+    "bun.lock",
     "apps/site/.npmrc",
     "apps/site/constants/other.json",
   ]) {

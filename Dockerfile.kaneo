@@ -1,12 +1,12 @@
 FROM --platform=$BUILDPLATFORM node:24.22.2-alpine AS api-builder
 
-RUN apk add --no-cache python3 make g++ && \
-  corepack enable && \
-  corepack prepare pnpm@12.15.0 --activate
+COPY --from=oven/bun:1-alpine /usr/local/bin/bun /usr/local/bin/bun
+
+RUN apk add --no-cache python3 make g++
 
 WORKDIR /app
 
-COPY pnpm-workspace.yaml package.json pnpm-lock.yaml vite.config.ts ./
+COPY package.json bun.lock vite.config.ts ./
 COPY patches ./patches
 COPY packages/typescript-config/package.json ./packages/typescript-config/
 COPY packages/email/package.json ./packages/email/
@@ -21,7 +21,7 @@ COPY packages/cli/package.json ./packages/cli/
 COPY plugins/gantt/package.json ./plugins/gantt/
 COPY apps/api/package.json ./apps/api/
 
-RUN pnpm install --frozen-lockfile
+RUN bun install --frozen-lockfile
 
 COPY packages/typescript-config ./packages/typescript-config
 COPY packages/email ./packages/email
@@ -37,34 +37,36 @@ COPY i18n ./i18n
 COPY apps/api ./apps/api
 
 WORKDIR /app/packages/email
-RUN pnpm run build
+RUN bun run build
 
 WORKDIR /app/packages/permissions
-RUN pnpm run build
+RUN bun run build
 
 WORKDIR /app/packages/importers
-RUN pnpm run build
+RUN bun run build
 
 WORKDIR /app/packages/plugin-sdk
-RUN pnpm run build
+RUN bun run build
 
 WORKDIR /app/plugins/gantt
-RUN pnpm run build
+RUN bun run build
 
 WORKDIR /app/packages/cli
-RUN pnpm run build
+RUN bun run build
 
 WORKDIR /app/apps/api
-RUN pnpm run build
+RUN bun run build
 
 # Assembles the production node_modules on the BUILD platform (native, no QEMU emulation).
 # All API runtime deps are pure JavaScript (bcrypt was replaced with bcryptjs), so this
 # node_modules is architecture-independent and is copied into the runtime stage below.
 FROM --platform=$BUILDPLATFORM node:24.22.2-alpine AS api-runtime
 
+COPY --from=oven/bun:1-alpine /usr/local/bin/bun /usr/local/bin/bun
+
 WORKDIR /app
 
-COPY --from=api-builder /app/package.json /app/pnpm-lock.yaml /app/pnpm-workspace.yaml ./
+COPY --from=api-builder /app/package.json /app/bun.lock ./
 COPY --from=api-builder /app/patches ./patches
 COPY --from=api-builder /app/apps/api/package.json ./apps/api/
 COPY --from=api-builder /app/packages/typescript-config/package.json ./packages/typescript-config/
@@ -78,9 +80,7 @@ COPY --from=api-builder /app/packages/plugin-loader/package.json ./packages/plug
 COPY --from=api-builder /app/plugins/gantt/package.json ./plugins/gantt/
 
 RUN sed -i 's/"prepare": "husky"/"prepare": ""/g' package.json && \
-  corepack enable && \
-  corepack prepare pnpm@12.15.0 --activate && \
-  HUSKY=0 NODE_ENV=production pnpm install --prod --frozen-lockfile --no-optional
+  HUSKY=0 NODE_ENV=production bun install --production --frozen-lockfile --omit=optional
 
 COPY --from=api-builder /app/apps/api/dist ./apps/api/dist
 COPY --from=api-builder /app/apps/api/drizzle ./apps/api/drizzle
@@ -95,13 +95,13 @@ COPY --from=api-builder /app/packages/cli/dist ./packages/cli/dist
 
 FROM --platform=$BUILDPLATFORM node:24.22.2-alpine AS web-builder
 
-RUN apk add --no-cache python3 make g++ && \
-  corepack enable && \
-  corepack prepare pnpm@12.15.0 --activate
+COPY --from=oven/bun:1-alpine /usr/local/bin/bun /usr/local/bin/bun
+
+RUN apk add --no-cache python3 make g++
 
 WORKDIR /app
 
-COPY pnpm-workspace.yaml pnpm-lock.yaml package.json vite.config.ts ./
+COPY bun.lock package.json vite.config.ts ./
 COPY patches ./patches
 COPY apps/web/package.json ./apps/web/
 COPY packages/typescript-config/package.json ./packages/typescript-config/
@@ -114,19 +114,19 @@ COPY packages/plugin-sdk ./packages/plugin-sdk
 COPY i18n ./i18n
 COPY apps/web ./apps/web
 
-RUN pnpm install --frozen-lockfile
+RUN bun install --frozen-lockfile
 
 WORKDIR /app/packages/permissions
-RUN pnpm run build
+RUN bun run build
 
 WORKDIR /app/packages/editor
-RUN pnpm run build
+RUN bun run build
 
 WORKDIR /app/packages/plugin-sdk
-RUN pnpm run build
+RUN bun run build
 
 WORKDIR /app/apps/web
-RUN pnpm run build && find dist -type f -name '*.map' -delete
+RUN bun run build && find dist -type f -name '*.map' -delete
 
 FROM node:24.22.2-alpine AS runtime
 

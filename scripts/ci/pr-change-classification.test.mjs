@@ -104,7 +104,7 @@ test("only complete docs-only PR changes skip the expensive suites", () => {
   );
   for (const path of [
     "package.json",
-    "pnpm-lock.yaml",
+    "bun.lock",
     "apps/site/package.json",
     "apps/docs/vite.config.ts",
     "Dockerfile.kaneo",

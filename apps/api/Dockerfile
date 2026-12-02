@@ -1,15 +1,15 @@
 # Build stage
 FROM --platform=$BUILDPLATFORM node:24.22.2-alpine AS builder
 
+COPY --from=oven/bun:1-alpine /usr/local/bin/bun /usr/local/bin/bun
+
 # Install build dependencies in a single layer
-RUN apk add --no-cache python3 make g++ && \
-  corepack enable && \
-  corepack prepare pnpm@12.15.0 --activate
+RUN apk add --no-cache python3 make g++
 
 WORKDIR /app
 
 # Copy only package files first for better caching
-COPY pnpm-workspace.yaml package.json pnpm-lock.yaml vite.config.ts ./
+COPY package.json bun.lock vite.config.ts ./
 COPY patches ./patches
 COPY packages/typescript-config/package.json ./packages/typescript-config/
 COPY packages/email/package.json ./packages/email/
@@ -25,7 +25,7 @@ COPY plugins/gantt/package.json ./plugins/gantt/
 COPY apps/api/package.json ./apps/api/
 
 # Install dependencies
-RUN pnpm install --frozen-lockfile
+RUN bun install --frozen-lockfile
 
 # Copy source files
 COPY packages/typescript-config ./packages/typescript-config
@@ -43,40 +43,40 @@ COPY apps/api ./apps/api
 
 # Build email package first
 WORKDIR /app/packages/email
-RUN pnpm run build
+RUN bun run build
 
 # Build permissions package
 WORKDIR /app/packages/permissions
-RUN pnpm run build
+RUN bun run build
 
 # Build importers package
 WORKDIR /app/packages/importers
-RUN pnpm run build
+RUN bun run build
 
 WORKDIR /app/packages/plugin-sdk
-RUN pnpm run build
+RUN bun run build
 
 WORKDIR /app/plugins/gantt
-RUN pnpm run build
+RUN bun run build
 
 WORKDIR /app/packages/cli
-RUN pnpm run build
+RUN bun run build
 
 # Fix TypeScript config and build API
 WORKDIR /app/apps/api
 RUN sed -i 's/"extends": "@kaneo\/typescript-config\/base.json"/"extends": "..\/..\/packages\/typescript-config\/base.json"/g' /app/apps/api/tsconfig.json && \
-  pnpm run build
+  bun run build
 
 # Production dependencies stage - runs on the BUILD platform (native, no QEMU emulation).
 # All API runtime deps are pure JavaScript (bcrypt was replaced with bcryptjs), so the
 # resulting node_modules is architecture-independent and safe to copy into the arm64 runtime.
 FROM --platform=$BUILDPLATFORM node:24.22.2-alpine AS prod-deps
 
-RUN corepack enable && corepack prepare pnpm@12.15.0 --activate
+COPY --from=oven/bun:1-alpine /usr/local/bin/bun /usr/local/bin/bun
 
 WORKDIR /app
 
-COPY pnpm-workspace.yaml package.json pnpm-lock.yaml vite.config.ts ./
+COPY package.json bun.lock vite.config.ts ./
 COPY patches ./patches
 COPY packages/typescript-config/package.json ./packages/typescript-config/
 COPY packages/libs/package.json ./packages/libs/
@@ -90,7 +90,7 @@ COPY plugins/gantt/package.json ./plugins/gantt/
 COPY apps/api/package.json ./apps/api/
 
 RUN sed -i 's/"prepare": "husky"/"prepare": ""/g' package.json && \
-  HUSKY=0 NODE_ENV=production pnpm install --prod --frozen-lockfile --no-optional
+  HUSKY=0 NODE_ENV=production bun install --production --frozen-lockfile --omit=optional
 
 # Production stage - use specific version tag without SHA256
 FROM node:24.22.2-alpine AS runtime

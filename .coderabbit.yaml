@@ -12,7 +12,7 @@ reviews:
     drafts: false
   path_filters:
     - "!apps/api/drizzle/**"
-    - "!pnpm-lock.yaml"
+    - "!bun.lock.yaml"
     - "!charts/**"
     - "!**/*.md"
 

@@ -37,7 +37,7 @@ export default defineConfig({
             { pattern: "packages/importers/dist/**", base: "workspace" },
             ".env*",
             { pattern: ".env*", base: "workspace" },
-            { pattern: "pnpm-lock.yaml", base: "workspace" },
+            { pattern: "bun.lock", base: "workspace" },
           ],
           output: ["dist/**"],
         },

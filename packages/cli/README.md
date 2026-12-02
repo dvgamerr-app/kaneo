@@ -164,11 +164,11 @@ The workspace comes from `-w`, then `KANEO_WORKSPACE`, then `.kaneo.json`, then 
 ## Develop
 
 ```bash
-pnpm install
-pnpm --filter @kaneo/cli build     # bundles to dist/kaneo.mjs
+bun install
+bun run --filter @kaneo/cli build     # bundles to dist/kaneo.mjs
 node packages/cli/dist/kaneo.mjs --help
-pnpm --filter @kaneo/cli test
-pnpm --filter @kaneo/cli typecheck
+bun run --filter @kaneo/cli test
+bun run --filter @kaneo/cli typecheck
 ```
 
 The CLI is written with [Effect](https://effect.website) 4 (`effect/cli`, `effect/http`, `effect/schema`) and bundled into one file with no runtime dependencies, so `kaneo --version` starts in about 50 ms. Commands are `Effect.fn` functions, failures are tagged errors mapped in one place (`src/errors/describe.ts`), and the API client, config store and terminal are services that tests replace with layers.

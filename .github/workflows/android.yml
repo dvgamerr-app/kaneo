@@ -10,8 +10,8 @@ on:
       - "packages/editor/**"
       - "packages/typescript-config/**"
       - "package.json"
-      - "pnpm-lock.yaml"
-      - "pnpm-workspace.yaml"
+      - "bun.lock"
+      - "package.json"
       - "patches/**"
       - ".github/workflows/android.yml"
   workflow_dispatch:
@@ -37,11 +37,11 @@ jobs:
         with:
           persist-credentials: false
 
-      - &setup_pnpm
-        name: Setup pnpm
-        uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - &setup_bun
+        name: Setup Bun
+        uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
         with:
-          version: 12.18.0
+          bun-version: 1.4.4
 
       - &setup_node
         name: Setup Node.js
@@ -50,19 +50,18 @@ jobs:
           node-version: 24.22.2
           # Only PR builds use the shared dependency and Gradle caches.
           package-manager-cache: false
-          cache: ${{ github.event_name == 'pull_request' && 'pnpm' || '' }}
 
       - &install
         name: Install dependencies
-        run: pnpm install --frozen-lockfile
+        run: bun install --frozen-lockfile
 
       - &build_editor
         name: Build the shared editor
-        run: pnpm --filter @kaneo/editor build
+        run: bun run --filter @kaneo/editor build
 
       - &prebuild
         name: Generate the Android project
-        run: pnpm --filter @kaneo/mobile exec expo prebuild --platform android --clean --no-install
+        run: bun run --filter @kaneo/mobile expo prebuild --platform android --clean --no-install
 
       # After prebuild, so the Gradle cache can key on the generated build files.
       - &setup_java
@@ -123,7 +122,7 @@ jobs:
           fi
 
       - *checkout
-      - *setup_pnpm
+      - *setup_bun
       - *setup_node
       - *install
       - *build_editor

@@ -12,13 +12,6 @@ import { join, resolve } from "node:path";
 
 const COMMITTED = resolve("apps/docs/openapi.json");
 const FIX = process.argv.includes("--fix");
-// Invoke pnpm through Node so Windows paths and arguments never pass through cmd.exe.
-const packageManager = process.env.npm_execpath;
-if (!packageManager) {
-  throw new Error(
-    "Run this check with pnpm openapi:check or pnpm openapi:check:fix",
-  );
-}
 const RUN = {
   stdio: ["ignore", "ignore", "inherit"],
   env: {
@@ -27,22 +20,16 @@ const RUN = {
   },
 };
 
-// Standalone pnpm (@pnpm/exe) exposes a native binary as npm_execpath, which Node cannot load.
-const runsViaNode = /\.[cm]?js$/.test(packageManager);
-function pnpm(args) {
-  if (runsViaNode) {
-    execFileSync(process.execPath, [packageManager, ...args], RUN);
-  } else {
-    execFileSync(packageManager, args, RUN);
-  }
+function bun(args) {
+  execFileSync("bun", args, RUN);
 }
 
 function generate(into) {
-  pnpm(["exec", "vp", "run", "--filter", "@kaneo/api^...", "build"]);
-  pnpm([
+  bun(["x", "vp", "run", "--filter", "@kaneo/api^...", "build"]);
+  bun([
+    "run",
     "--filter",
     "@kaneo/api",
-    "exec",
     "tsx",
     "scripts/export-openapi.ts",
     into,
@@ -73,7 +60,7 @@ function run() {
       `apps/docs/openapi.json is ${committed === null ? "missing" : "out of date"}.\n` +
         "The docs site serves this file, so it has to be regenerated and committed\n" +
         "whenever a route, request schema, or response schema changes.\n\n" +
-        "  pnpm openapi:check:fix\n",
+        "  bun run openapi:check:fix\n",
     );
     return 1;
   } finally {
