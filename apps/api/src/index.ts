@@ -1,6 +1,7 @@
 import { startWebhookWorker } from "./admin/webhooks/start-webhook-worker";
 import { drainPasswordResetDeliveries } from "./utils/password-reset-delivery";
 import "./instrument";
+import { routeConsoleToLogger } from "./logger";
 import { dirname } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { serve } from "@hono/node-server";
@@ -519,6 +520,7 @@ const isMainModule =
   import.meta.url === pathToFileURL(entrypoint).href;
 
 if (isMainModule) {
+  routeConsoleToLogger();
   void startServer(injectWebSocket);
 }
 

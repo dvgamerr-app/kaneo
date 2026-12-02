@@ -1,4 +1,5 @@
 import { readClientIp } from "./utils/client-ip";
+import { logger } from "./logger";
 import { deleteNativeWorkspace } from "./workspace/lifecycle/delete-native-workspace";
 import {
   revokeApiKeyConnections,
@@ -320,6 +321,13 @@ export const auth = betterAuth({
   baseURL: baseURLWithoutPath,
   trustedOrigins,
   secret: authSecret,
+  // Better Auth prints its own timestamp and colors; route through pino instead.
+  logger: {
+    log: (level, message, ...args) =>
+      logger[level](
+        [`[Better Auth] ${message}`, ...args.map(String)].join(" "),
+      ),
+  },
   basePath: "/api/auth",
   database: authDatabaseAdapter({
     provider: "pg",
