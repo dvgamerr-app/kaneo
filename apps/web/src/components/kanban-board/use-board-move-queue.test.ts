@@ -2,6 +2,8 @@ import { act, renderHook } from "@testing-library/react";
 import { expect, it, vi } from "vite-plus/test";
 import { type BoardMove, useBoardMoveQueue } from "./use-board-move-queue";
 
+const BOARD = {};
+
 it("preserves the order and exact placement of quick follow-up drops", () => {
   const onMove = vi.fn((_move: BoardMove, onSettled: () => void) =>
     onSettled(),
@@ -11,6 +13,7 @@ it("preserves the order and exact placement of quick follow-up drops", () => {
     ({ waiting }) =>
       useBoardMoveQueue({
         projectId: "p",
+        board: BOARD,
         waiting,
         disabled: false,
         onMove,
@@ -39,6 +42,7 @@ it("waits for each save even before the mutation's pending state renders", () =>
   const { result } = renderHook(() =>
     useBoardMoveQueue({
       projectId: "p",
+      board: BOARD,
       waiting: false,
       disabled: false,
       onMove,
@@ -59,6 +63,7 @@ it("drops queued moves when a save fails", () => {
   const { result } = renderHook(() =>
     useBoardMoveQueue({
       projectId: "p",
+      board: BOARD,
       waiting: false,
       disabled: false,
       onMove,
@@ -79,6 +84,7 @@ it("applies an idle drop synchronously before the drag preview is cleared", () =
   const { result } = renderHook(() =>
     useBoardMoveQueue({
       projectId: "p",
+      board: BOARD,
       waiting: false,
       disabled: false,
       onMove,
@@ -100,6 +106,7 @@ it.each(["disabled", "project"] as const)(
       ({ projectId, disabled, waiting }) =>
         useBoardMoveQueue({
           projectId,
+          board: BOARD,
           disabled,
           waiting,
           onMove,
@@ -124,3 +131,27 @@ it.each(["disabled", "project"] as const)(
     expect(onMove).not.toHaveBeenCalled();
   },
 );
+
+it("keeps a started move visible until the board it was dropped on changes", () => {
+  const onMove = vi.fn();
+  const first = { id: "first" };
+  const { result, rerender } = renderHook(
+    ({ board }) =>
+      useBoardMoveQueue({
+        projectId: "p",
+        board,
+        waiting: false,
+        disabled: false,
+        onMove,
+        onCancel: vi.fn(),
+      }),
+    { initialProps: { board: first } },
+  );
+  const move = { activeId: "a", overId: "b", insertAfterTarget: false };
+  act(() => result.current.queueMove(move));
+
+  expect(onMove).toHaveBeenCalledOnce();
+  expect(result.current.pendingMoves).toEqual([move]);
+  rerender({ board: { id: "saved" } });
+  expect(result.current.pendingMoves).toEqual([]);
+});

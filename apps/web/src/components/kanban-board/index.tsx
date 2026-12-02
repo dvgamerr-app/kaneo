@@ -191,6 +191,7 @@ function KanbanBoard({
 
   const { queueMove, pendingMoves } = useBoardMoveQueue({
     projectId: project.id,
+    board: project,
     waiting: isReordering || isFetching,
     disabled: disableDragDrop,
     onMove: ({ activeId, overId, insertAfterTarget }, onSettled) =>
