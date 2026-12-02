@@ -1,6 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import { Search, Shuffle } from "lucide-react";
-import { type ReactElement, useState } from "react";
+import { type ReactElement, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Button } from "@/components/ui/button";
 import {
@@ -11,6 +11,7 @@ import {
 import { Tabs, TabsList, TabsPanel, TabsTab } from "@/components/ui/tabs";
 import { cn } from "@/lib/cn";
 import { wikiEmojiOptions } from "./wiki-emoji-data";
+import { WikiIconGrid } from "./wiki-icon-grid";
 import { wikiIconSet } from "./wiki-icon-set";
 import {
   lucideIconValue,
@@ -61,17 +62,27 @@ export function WikiIconPicker({
     const entry = all[Math.floor(Math.random() * all.length)];
     if (entry) pick(entry.emoji);
   };
-  const emojiGroups = (emojis.data ?? [])
-    .map((group) => ({
-      ...group,
-      emojis: needle
-        ? group.emojis.filter((entry) => entry.search.includes(needle))
-        : group.emojis,
-    }))
-    .filter((group) => group.emojis.length);
-  const icons = iconNames.filter((name) =>
-    name.replaceAll("-", " ").includes(needle),
+  const emojiSections = useMemo(
+    () =>
+      (emojis.data ?? [])
+        .map((group) => ({
+          key: group.key,
+          label: group.label,
+          items: needle
+            ? group.emojis.filter((entry) => entry.search.includes(needle))
+            : group.emojis,
+        }))
+        .filter((section) => section.items.length),
+    [emojis.data, needle],
   );
+  const iconSections = useMemo(() => {
+    const items = iconNames.filter((name) =>
+      name.replaceAll("-", " ").includes(needle),
+    );
+    return items.length
+      ? [{ key: "icons", label: t("common:wiki.iconPicker.icons"), items }]
+      : [];
+  }, [needle, t]);
 
   return (
     <Popover
@@ -192,7 +203,7 @@ export function WikiIconPicker({
               ))}
             </div>
           )}
-          <TabsPanel value="emoji" className="h-72 overflow-y-auto px-2 pb-2">
+          <TabsPanel value="emoji">
             {emojis.isPending ? (
               <p role="status" className="p-2 text-xs text-muted-foreground">
                 {t("common:wiki.loading")}
@@ -201,60 +212,50 @@ export function WikiIconPicker({
               <p role="alert" className="p-2 text-xs text-muted-foreground">
                 {t("common:wiki.loadError")}
               </p>
-            ) : !emojiGroups.length ? (
+            ) : !emojiSections.length ? (
               <p className="p-2 text-xs text-muted-foreground">
                 {t("common:wiki.iconPicker.noResults")}
               </p>
             ) : (
-              emojiGroups.map((group) => (
-                <section key={group.key} aria-label={group.label}>
-                  <h3 className="px-1 pt-2 pb-1 text-xs font-medium text-muted-foreground capitalize">
-                    {group.label}
-                  </h3>
-                  <div className="grid grid-cols-12">
-                    {group.emojis.map((entry) => (
-                      <button
-                        key={entry.emoji}
-                        type="button"
-                        aria-label={entry.label}
-                        title={entry.label}
-                        className={cn(cell, "text-xl")}
-                        onClick={() => pick(entry.emoji)}
-                      >
-                        {entry.emoji}
-                      </button>
-                    ))}
-                  </div>
-                </section>
-              ))
+              <WikiIconGrid
+                sections={emojiSections}
+                getKey={(entry) => entry.emoji}
+                renderCell={(entry) => (
+                  <button
+                    type="button"
+                    aria-label={entry.label}
+                    title={entry.label}
+                    className={cn(cell, "text-xl")}
+                    onClick={() => pick(entry.emoji)}
+                  >
+                    {entry.emoji}
+                  </button>
+                )}
+              />
             )}
           </TabsPanel>
-          <TabsPanel value="icons" className="h-72 overflow-y-auto px-2 pb-2">
-            {icons.length ? (
-              <section aria-label={t("common:wiki.iconPicker.icons")}>
-                <h3 className="px-1 pt-2 pb-1 text-xs font-medium text-muted-foreground">
-                  {t("common:wiki.iconPicker.icons")}
-                </h3>
-                <div className="grid grid-cols-12">
-                  {icons.map((name) => {
-                    const Icon = wikiIconSet[name];
-                    if (!Icon) return null;
-                    const label = name.replaceAll("-", " ");
-                    return (
-                      <button
-                        key={name}
-                        type="button"
-                        aria-label={label}
-                        title={label}
-                        className={cn(cell, wikiIconColorClass[color])}
-                        onClick={() => pick(lucideIconValue(name, color))}
-                      >
-                        <Icon aria-hidden="true" className="size-5" />
-                      </button>
-                    );
-                  })}
-                </div>
-              </section>
+          <TabsPanel value="icons">
+            {iconSections.length ? (
+              <WikiIconGrid
+                sections={iconSections}
+                getKey={(name) => name}
+                renderCell={(name) => {
+                  const Icon = wikiIconSet[name];
+                  if (!Icon) return null;
+                  const label = name.replaceAll("-", " ");
+                  return (
+                    <button
+                      type="button"
+                      aria-label={label}
+                      title={label}
+                      className={cn(cell, wikiIconColorClass[color])}
+                      onClick={() => pick(lucideIconValue(name, color))}
+                    >
+                      <Icon aria-hidden="true" className="size-5" />
+                    </button>
+                  );
+                }}
+              />
             ) : (
               <p className="p-2 text-xs text-muted-foreground">
                 {t("common:wiki.iconPicker.noResults")}
