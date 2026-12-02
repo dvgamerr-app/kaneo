@@ -94,7 +94,103 @@ beforeEach(() => {
   mocks.editors.length = 0;
 });
 
+it("hydrates existing Markdown without reporting a content change", async () => {
+  const onChange = vi.fn();
+  render(<CommentEditor value="## Existing heading" onChange={onChange} />);
+
+  await waitFor(() => {
+    expect(latestEditor().getHTML()).toContain("<h2>Existing heading</h2>");
+  });
+  expect(onChange).not.toHaveBeenCalled();
+});
+
 describe("CommentEditor Markdown paste", () => {
+  const wikiMarkdown =
+    "## Deploy\n\n- **Check**\n\n| Env | Host |\n| --- | --- |\n| dev | local |\n\n> Note\n\n```sh\necho ok\n```";
+
+  it.each([false, true])(
+    "copies the selected Wiki text as Markdown (readOnly=%s)",
+    async (readOnly) => {
+      render(
+        <CommentEditor
+          value={"## Intro\n\nStart **bold** end"}
+          markdownClipboard
+          readOnly={readOnly}
+        />,
+      );
+      await waitFor(() =>
+        expect(latestEditor()?.view.dom.querySelector("strong")).toBeTruthy(),
+      );
+      const editor = latestEditor();
+      const selected = editor.view.dom.querySelector("strong")!.firstChild!;
+      const range = document.createRange();
+      range.setStart(selected, 1);
+      range.setEnd(selected, 3);
+      const selection = document.getSelection()!;
+      selection.removeAllRanges();
+      selection.addRange(range);
+      const setData = vi.fn();
+      fireEvent.copy(selected, { clipboardData: { setData } });
+      expect(setData).toHaveBeenCalledWith("text/plain", "**ol**");
+      expect(setData).toHaveBeenCalledWith("text/markdown", "**ol**");
+      selection.removeAllRanges();
+    },
+  );
+
+  it.each([
+    [
+      "Markdown MIME",
+      {
+        "text/markdown": wikiMarkdown,
+        "text/plain": "Preview",
+        "text/html": "<p>Preview</p>",
+      },
+    ],
+    [
+      "source copied with HTML",
+      {
+        "text/plain": wikiMarkdown,
+        "text/html": "<pre>" + wikiMarkdown + "</pre>",
+      },
+    ],
+    [
+      "a Markdown fence",
+      { "text/plain": "````markdown\n" + wikiMarkdown + "\n````" },
+    ],
+  ] as const)(
+    "pastes %s directly into a Wiki and reopens the saved blocks",
+    async (_, formats) => {
+      const onChange = vi.fn();
+      render(<CommentEditor value="" markdownClipboard onChange={onChange} />);
+      await waitFor(() => expect(latestEditor()).toBeDefined());
+      const editor = latestEditor();
+      fireEvent.paste(editor.view.dom, {
+        clipboardData: {
+          files: [],
+          getData: (type: string) =>
+            (formats as Record<string, string>)[type] ?? "",
+        },
+      });
+      expect(editor.view.dom.querySelector("h2")?.textContent).toBe("Deploy");
+      expect(editor.view.dom.querySelector("li strong")?.textContent).toBe(
+        "Check",
+      );
+      expect(editor.view.dom.querySelector("td")?.textContent).toBe("dev");
+      expect(editor.view.dom.querySelector("blockquote")?.textContent).toBe(
+        "Note",
+      );
+      expect(editor.view.dom.querySelector("pre code")?.textContent).toBe(
+        "echo ok",
+      );
+      const saved = onChange.mock.lastCall?.[0];
+      expect(saved).toContain("## Deploy");
+      const blocks = editor.getJSON();
+      act(() => {
+        editor.commands.setContent(saved, { contentType: "markdown" });
+      });
+      expect(editor.getJSON()).toEqual(blocks);
+    },
+  );
   it.each([
     "Status\n---\n22/tcp ALLOW Anywhere",
     "Status\n\n    22/tcp ALLOW Anywhere",

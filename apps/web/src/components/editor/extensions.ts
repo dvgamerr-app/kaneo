@@ -15,6 +15,7 @@ export function createEditorExtensions({
   highlighter,
   resolveLanguage,
   image,
+  wikiTables,
   extra = [],
   mermaidErrorKey,
 }: {
@@ -22,11 +23,13 @@ export function createEditorExtensions({
   highlighter: () => Highlighter | null;
   resolveLanguage: (language: string) => string;
   image: AnyExtension;
+  wikiTables?: boolean;
   extra?: AnyExtension[];
   mermaidErrorKey?: string;
 }) {
   return createBaseExtensions({
     placeholder,
+    wikiTables,
     keymap: [EditorKeymap],
     decorations: [
       ShikiCodeBlock.configure({

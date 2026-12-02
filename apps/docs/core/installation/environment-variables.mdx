@@ -138,6 +138,12 @@ Name | Description | Default |
 | `NOTIFICATION_SECRET_ENCRYPTION_KEY` | Required to store personal notification tokens and webhook signing secrets. Generate a random value, keep it stable, and include it in protected configuration backups. Changing or losing it prevents decryption of existing secrets. | Unset |
 | `KANEO_ALLOW_PRIVATE_WEBHOOK_DESTINATIONS` | Allow outbound notification destinations (ntfy, Gotify, generic webhooks), self-managed Gitea or GitLab instances, custom Telegram Bot API servers, and [import sources](/core/migrations) that resolve to private or non-routable addresses. Off by default to prevent SSRF; the `http`/`https` requirement still applies. Also lets GitLab and Telegram use plain `http`. Only enable on a trusted, isolated deployment. | `false` |
 
+### Wiki
+
+Name | Description | Default |
+--- | --- | --- |
+| `UNSPLASH_ACCESS_KEY` | Access key of an [Unsplash](https://unsplash.com/developers) application. Adds an **Unsplash** tab to the Wiki cover picker. The key stays on the API server: the API searches Unsplash, downloads the chosen photo (up to 5 MiB), and stores it with the page, so the browser never sees the key. Without it the tab is hidden and covers can still be uploaded. | Unset |
+
 ### Imports
 
 The [in-app importer](/core/migrations) reads from the source on the API server. Sources on a private network, such as a PLANKA container in the same Docker network, also need `KANEO_ALLOW_PRIVATE_WEBHOOK_DESTINATIONS=true` (see [Notifications](#notifications)).

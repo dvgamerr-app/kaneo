@@ -617,6 +617,8 @@ input:-webkit-autofill:active {
     position: fixed;
     z-index: 50;
     min-width: 16rem;
+    overflow-y: auto;
+    overscroll-behavior: contain;
     border: 1px solid color-mix(in srgb, var(--border) 82%, transparent);
     border-radius: 0.5rem;
     background: var(--popover);
@@ -1056,6 +1058,15 @@ input:-webkit-autofill:active {
     z-index: 2;
     content: "";
     background: color-mix(in srgb, var(--primary) 16%, transparent);
+  }
+
+  [data-wiki-color="blue"] { --wiki-row-color: var(--color-blue-500); }
+  [data-wiki-color="green"] { --wiki-row-color: var(--color-green-500); }
+  [data-wiki-color="amber"] { --wiki-row-color: var(--color-amber-500); }
+  [data-wiki-color="rose"] { --wiki-row-color: var(--color-rose-500); }
+  .wiki-row-swatch { background: var(--wiki-row-color, var(--background)); }
+  .kaneo-tiptap-content tr[data-wiki-color] > :is(td, th) {
+    background: color-mix(in srgb, var(--wiki-row-color) 22%, var(--background));
   }
 
   .kaneo-tiptap-content .ProseMirror .tableWrapper {

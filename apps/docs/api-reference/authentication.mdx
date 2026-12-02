@@ -34,6 +34,21 @@ if (!response.ok) {
 const board = await response.json();
 ```
 
+### Use a key with the Wiki
+
+Every workspace and project Wiki endpoint accepts the key from **Settings → Account → API Keys** in either the `Authorization: Bearer` or `x-api-key` header. The account's current role and the key's permissions determine which pages it can read or edit.
+
+For a page at `/wiki/PAGE_ID`, request `GET /api/wiki-location/PAGE_ID` to find its `workspaceId`. To create a page, send the workspace ID in the URL and its title in the body.
+
+```bash
+curl --fail-with-body "https://kaneo.example.com/api/workspace/$WORKSPACE_ID/wiki/pages" \
+  -H "Authorization: Bearer $KANEO_API_KEY" \
+  -H 'Content-Type: application/json' \
+  -d '{"kind":"page","title":"Runbook"}'
+```
+
+The response contains the page ID and revision. To save Markdown, send `title`, `content`, and the current `revision` with `PUT /api/workspace/WORKSPACE_ID/wiki/pages/PAGE_ID`. On a revision conflict (`409`), fetch the latest page before editing again. The **Wiki** operations in your instance's `/api/openapi` include hierarchy, properties, images, covers, sharing, settings, and project pages.
+
 ### Revoke or rotate a key
 
 Return to **API Keys** to remove a credential you no longer use. To rotate one, create a replacement, update the service that uses it, check a request succeeds, then revoke the old key.

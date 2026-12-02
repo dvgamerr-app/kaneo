@@ -27,6 +27,7 @@ import {
   requireWorkspacePermission,
 } from "../utils/require-workspace-permission";
 import { validateWorkspaceAccess } from "../utils/validate-workspace-access";
+import projectWikiRoutes from "../wiki/project-routes";
 import { workspaceAccess } from "../utils/workspace-access-middleware";
 import archiveProjectCtrl from "./controllers/archive-project";
 import createProjectCtrl from "./controllers/create-project";
@@ -728,4 +729,4 @@ const project = apiRouter<BaseVariables & { workspaceId: string }>()
     return c.body(null, 204);
   });
 
-export default project;
+export default project.route("/:projectId/wiki", projectWikiRoutes);

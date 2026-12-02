@@ -59,6 +59,7 @@ import type { ApiEnvironment, AppEnvironment } from "./api-environment";
 import { registerAuthenticatedRoutes } from "./authenticated-routes";
 import { registerPublicAssetRoutes } from "./public-asset-routes";
 import { registerPublicRoutes } from "./public-routes";
+import { sharedWikiRoutes, wikiLocationRoutes } from "./wiki/shared-routes";
 import { authenticatedApiMiddleware } from "./utils/authenticated-api-middleware";
 import { registerWebSocketRoutes } from "./ws/routes";
 
@@ -189,6 +190,7 @@ export function createApp() {
     },
   );
 
+  api.route("/public/wiki", sharedWikiRoutes);
   const { publicProjectApi, invitationPublicApi, tangledWebhookApi } =
     registerPublicRoutes(api);
 
@@ -370,6 +372,7 @@ export function createApp() {
   api.route("/", mcpRoutes);
 
   api.use("*", authenticatedApiMiddleware);
+  api.route("/wiki-location", wikiLocationRoutes);
 
   const authenticatedRoutes = registerAuthenticatedRoutes(api);
 

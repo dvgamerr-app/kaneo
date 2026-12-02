@@ -13,6 +13,7 @@ import PageTitle from "@/components/page-title";
 import CreateProjectModal from "@/components/shared/modals/create-project-modal";
 import CreateTaskModal from "@/components/shared/modals/create-task-modal";
 import { Button } from "@/components/ui/button";
+import { HomeWiki } from "@/components/workspace-wiki/home-wiki";
 import useGetProjects from "@/hooks/queries/project/use-get-projects";
 import useGetAssignedTasks from "@/hooks/queries/task/use-get-assigned-tasks";
 import { useLocalDay } from "@/hooks/use-local-day";
@@ -111,6 +112,7 @@ function RouteComponent() {
                   workspaceId={workspaceId}
                   onCreateProject={openCreateProject}
                 />
+                <HomeWiki workspaceId={workspaceId} />
               </div>
               <ActivityFeed workspaceId={workspaceId} />
             </div>

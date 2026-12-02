@@ -5,6 +5,7 @@ import { useEffect } from "react";
 import { NavMain } from "@/components/nav-main";
 import { NavProjects } from "@/components/nav-projects";
 import { NavSecondary } from "@/components/nav-secondary";
+import { NavWiki } from "@/components/nav-wiki";
 import { ThemeToggleDropdown } from "@/components/theme-toggle-dropdown";
 import { TrialCard } from "@/components/trial-card";
 import {
@@ -37,9 +38,10 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
       <SidebarHeader className="pt-1 pb-1.5">
         <WorkspaceSwitcher />
       </SidebarHeader>
-      <SidebarContent className="overflow-hidden gap-1 py-1">
+      <SidebarContent className="overflow-x-hidden gap-1 py-1">
         <NavMain />
         <NavProjects />
+        <NavWiki />
       </SidebarContent>
       <SidebarFooter>
         <NavSecondary />

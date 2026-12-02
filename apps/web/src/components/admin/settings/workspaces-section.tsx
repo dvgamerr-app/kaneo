@@ -37,6 +37,13 @@ export function WorkspacesSection({
             onChange({ workspaceCreationRestricted })
           }
         />
+        <SettingSwitchRow
+          title={t("common:wiki.serverSetting")}
+          description={t("common:wiki.serverSettingDescription")}
+          checked={settings.wikiEnabled}
+          disabled={pending}
+          onCheckedChange={(wikiEnabled) => onChange({ wikiEnabled })}
+        />
       </SettingsCard>
     </SettingsSection>
   );

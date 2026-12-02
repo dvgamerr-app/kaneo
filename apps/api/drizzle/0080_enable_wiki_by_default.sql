@@ -1,0 +1,1 @@
+ALTER TABLE "workspace" ALTER COLUMN "wiki_enabled" SET DEFAULT true;

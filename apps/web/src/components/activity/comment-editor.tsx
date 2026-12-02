@@ -12,6 +12,8 @@ import { insertUploadedAsset as insertEditorAsset } from "@/components/editor/in
 import { useEditorHighlighter } from "@/components/editor/use-editor-highlighter";
 import type { Editor } from "@tiptap/core";
 import Image from "@tiptap/extension-image";
+import { ResizableImage } from "@/components/task/extensions/resizable-image";
+import { WikiBlockControls } from "@/components/workspace-wiki/wiki-block-controls";
 import { TextSelection } from "@tiptap/pm/state";
 import { EditorContent, useEditor } from "@tiptap/react";
 import { BubbleMenu } from "@tiptap/react/menus";
@@ -26,11 +28,19 @@ import {
   ListOrdered,
   ListTodo,
   Paperclip,
+  Plus,
   UnderlineIcon,
   ImageUpIcon,
 } from "lucide-react";
 import type { MouseEvent as ReactMouseEvent } from "react";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import {
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
 import { useTranslation } from "react-i18next";
 import { KaneoMention } from "@kaneo/editor";
 import type { MentionMember } from "@/components/task/extensions/mention-list";
@@ -55,6 +65,7 @@ import { isYouTubeUrl, normalizeUrl } from "@/lib/editor-url-utils";
 import { isInCodeBlockLanguagePicker } from "@/lib/is-in-codeblock-language-picker";
 import { normalizeCommentMarkdown } from "@/lib/normalize-comment-markdown";
 import { pasteEditorContent } from "@/components/editor/paste-editor-content";
+import { copyMarkdown } from "@/lib/copy-markdown";
 import { toast } from "@/lib/toast";
 import { uploadTaskImage } from "@/lib/upload-task-image";
 
@@ -80,6 +91,9 @@ type CommentEditorProps = {
     file: File,
   ) => Promise<Awaited<ReturnType<typeof uploadTaskImage>>>;
   showQuickAttachButton?: boolean;
+  fileAccept?: string;
+  showBlockInsertButton?: boolean;
+  markdownClipboard?: boolean;
   onAttachActionChange?: (attach: (() => void) | null) => void;
 };
 
@@ -156,6 +170,9 @@ export default function CommentEditor({
   ensureTaskId,
   uploadAsset,
   showQuickAttachButton = true,
+  fileAccept,
+  showBlockInsertButton = false,
+  markdownClipboard = false,
   onAttachActionChange,
 }: CommentEditorProps) {
   const { t } = useTranslation();
@@ -530,6 +547,12 @@ export default function CommentEditor({
 
   const slashMenuRef = useRef(slashMenu);
   slashMenuRef.current = slashMenu;
+  const slashMenuElementRef = useRef<HTMLDivElement>(null);
+  const [slashLayout, setSlashLayout] = useState<{
+    maxHeight: number;
+    translateY: number;
+  } | null>(null);
+
   const filteredSlashCommandsRef = useRef(filteredSlashCommands);
   filteredSlashCommandsRef.current = filteredSlashCommands;
   const disabledRef = useRef(disabled);
@@ -544,7 +567,8 @@ export default function CommentEditor({
         placeholder: resolvedPlaceholder,
         highlighter: () => shikiHighlighterRef.current,
         resolveLanguage: toShikiLanguage,
-        image: Image,
+        image: showBlockInsertButton ? ResizableImage : Image,
+        wikiTables: showBlockInsertButton,
         mermaidErrorKey: "activity:comment.editor.mermaid.renderFailed",
         extra: [
           KaneoMention,
@@ -554,6 +578,7 @@ export default function CommentEditor({
         ],
       }),
       editorProps: {
+        handleDOMEvents: markdownClipboard ? { copy: copyMarkdown } : undefined,
         attributes: {
           class: cn(
             proseClassName || "kaneo-comment-editor-prose",
@@ -580,6 +605,7 @@ export default function CommentEditor({
               });
               setEmbedComposerError(null);
             },
+            markdownClipboard,
           );
         },
         handleClick: (_view, _pos, event) => {
@@ -768,8 +794,56 @@ export default function CommentEditor({
         onChange(markdown);
       },
     },
-    [handleAssetFileUpload, resolvedPlaceholder, toShikiLanguage],
+    [
+      handleAssetFileUpload,
+      resolvedPlaceholder,
+      toShikiLanguage,
+      showBlockInsertButton,
+      markdownClipboard,
+      readOnly,
+    ],
   );
+
+  // Keep the menu on screen: cap its height, or open above the cursor when
+  // there is more room there than below.
+  useLayoutEffect(() => {
+    const menu = slashMenuElementRef.current;
+    if (!editor || !slashMenu || !menu) {
+      setSlashLayout((current) => (current ? null : current));
+      return;
+    }
+    const margin = 12;
+    // The stored position can outlive the text it pointed at (the slash was
+    // deleted, a command ran), and ProseMirror throws on a stale position.
+    if (slashMenu.from > editor.state.doc.content.size) return;
+    let caret: ReturnType<typeof editor.view.coordsAtPos>;
+    try {
+      caret = editor.view.coordsAtPos(slashMenu.from);
+    } catch {
+      return;
+    }
+    const below = window.innerHeight - caret.bottom - 8 - margin;
+    const above = caret.top - 8 - margin;
+    const natural = menu.scrollHeight + 2;
+    let next: { maxHeight: number; translateY: number } | null = null;
+    if (natural > below) {
+      if (above > below) {
+        const height = Math.min(natural, above);
+        next = {
+          maxHeight: height,
+          translateY: -(height + (caret.bottom - caret.top) + 16),
+        };
+      } else {
+        next = { maxHeight: Math.max(below, 120), translateY: 0 };
+      }
+    }
+    setSlashLayout((current) =>
+      current?.maxHeight === next?.maxHeight &&
+      current?.translateY === next?.translateY
+        ? current
+        : next,
+    );
+  }, [editor, slashMenu, filteredSlashCommands.length]);
   editorRef.current = editor;
 
   useEffect(() => {
@@ -907,7 +981,7 @@ export default function CommentEditor({
 
   useEffect(() => {
     if (!editor) return;
-    editor.setEditable(!readOnly && !disabled);
+    editor.setEditable(!readOnly && !disabled, false);
   }, [disabled, editor, readOnly]);
 
   useEffect(() => {
@@ -1327,6 +1401,7 @@ export default function CommentEditor({
         <input
           ref={imageInputRef}
           type="file"
+          accept={fileAccept}
           className="sr-only"
           onChange={(event) => {
             const file = event.target.files?.[0];
@@ -1583,11 +1658,16 @@ export default function CommentEditor({
       )}
       {slashMenu && !readOnly && !disabled && (
         <div
+          ref={slashMenuElementRef}
           className="kaneo-tiptap-slash-menu"
           style={{
             top: slashMenu.top,
             left: slashMenu.left,
             position: slashMenuPosition,
+            maxHeight: slashLayout?.maxHeight,
+            transform: slashLayout?.translateY
+              ? `translateY(${slashLayout.translateY}px)`
+              : undefined,
           }}
         >
           {filteredSlashCommands.length > 0 ? (
@@ -1749,6 +1829,35 @@ export default function CommentEditor({
         onMouseMove={handleEditorMouseMove}
         onMouseLeave={handleEditorMouseLeave}
       />
+      {editor && showBlockInsertButton && !readOnly && !disabled && (
+        <WikiBlockControls editor={editor} />
+      )}
+      {!readOnly && !disabled && showBlockInsertButton && (
+        <Button
+          type="button"
+          size="sm"
+          variant="ghost"
+          className="mt-2 text-muted-foreground"
+          disabled={!editor}
+          onClick={() => {
+            if (!editor) return;
+            if (editor.isEmpty)
+              editor.chain().focus("end").insertContent("/").run();
+            else
+              editor
+                .chain()
+                .insertContentAt(editor.state.doc.content.size, {
+                  type: "paragraph",
+                  content: [{ type: "text", text: "/" }],
+                })
+                .focus("end")
+                .run();
+          }}
+        >
+          <Plus aria-hidden="true" />
+          {t("common:wiki.addBlock")}
+        </Button>
+      )}
       {!readOnly && !disabled && showQuickAttachButton && (
         <button
           type="button"

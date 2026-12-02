@@ -12,7 +12,7 @@ function useUpdateAdminSettings() {
 
   return useMutation({
     mutationFn: updateAdminSettings,
-    onSuccess: (settings) => {
+    onSuccess: (settings, change) => {
       queryClient.setQueriesData(
         { queryKey: ADMIN_SETTINGS_QUERY_KEY },
         settings,
@@ -20,6 +20,19 @@ function useUpdateAdminSettings() {
       queryClient.invalidateQueries({
         queryKey: configQueryOptions().queryKey,
       });
+      if (change.wikiEnabled !== undefined) {
+        queryClient.setQueriesData<{
+          instanceEnabled: boolean;
+          workspaceEnabled: boolean;
+        }>(
+          { queryKey: ["wiki-settings"] },
+          (previous) =>
+            previous && { ...previous, instanceEnabled: settings.wikiEnabled },
+        );
+        queryClient.invalidateQueries({ queryKey: ["wiki-settings"] });
+        queryClient.invalidateQueries({ queryKey: ["project-wiki"] });
+        queryClient.invalidateQueries({ queryKey: ["workspace-wiki"] });
+      }
       queryClient.invalidateQueries({ queryKey: ["admin", "overview"] });
       queryClient.invalidateQueries({
         queryKey: ADMIN_SYSTEM_STATUS_QUERY_KEY,
