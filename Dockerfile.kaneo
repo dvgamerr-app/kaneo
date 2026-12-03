@@ -176,6 +176,10 @@ WORKDIR /app
 COPY --from=web-builder --chown=appuser:appuser /app/apps/web/dist /usr/share/nginx/html
 COPY apps/web/nginx.main.conf /etc/nginx/nginx.conf
 COPY --chown=appuser:appuser apps/web/nginx.kaneo.conf /etc/nginx/conf.d/default.conf
+# The CSP allows exactly the inline scripts of this build's index.html.
+COPY apps/web/render-csp.mjs /tmp/render-csp.mjs
+RUN node /tmp/render-csp.mjs /usr/share/nginx/html/index.html /etc/nginx/conf.d/default.conf && \
+  rm /tmp/render-csp.mjs
 COPY --chown=appuser:appuser apps/web/runtime-storage.sh /docker-entrypoint.d/05-kaneo-runtime-storage.sh
 COPY --chown=appuser:appuser apps/web/env.sh /docker-entrypoint.d/env.sh
 COPY --chown=appuser:appuser apps/web/env.awk /docker-entrypoint.d/env.awk
