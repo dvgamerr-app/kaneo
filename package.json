@@ -127,6 +127,7 @@
   ],
   "patchedDependencies": {
     "better-auth@1.7.27": "patches/better-auth@1.7.27.patch",
-    "deepmerge@4.3.1": "patches/deepmerge@4.3.1.patch"
+    "deepmerge@4.3.1": "patches/deepmerge@4.3.1.patch",
+    "expo-file-system@58.0.16": "patches/expo-file-system@58.0.16.patch"
   }
 }
