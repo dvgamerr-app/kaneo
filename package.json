@@ -78,9 +78,9 @@
     "hono": ">=4.13.14 <5",
     "lodash": "4.18.1",
     "markdown-it": "15.0.3",
-    "minimatch": "11.0.4",
-    "glob": "14.0.3",
-    "node-forge": "1.4.3",
+    "minimatch": "^11.0.8",
+    "glob": "^14.0.6",
+    "node-forge": "^1.4.4",
     "rollup": "4.65.1",
     "seroval": "1.6.11",
     "effect@<4.0.0-0": ">=3.20.0",
@@ -114,7 +114,11 @@
     "source-map-js": ">=1.2.2 <2",
     "katex": "0.19.1",
     "vite@*": "catalog:",
-    "vitest@*": "catalog:"
+    "vitest@*": "catalog:",
+    "cross-spawn@7": "^7.1.0",
+    "next": "^16.4.5",
+    "tar@7": "^8.0.2",
+    "terser": "^5.51.3"
   },
   "trustedDependencies": [
     "bcrypt",
@@ -123,7 +127,6 @@
   ],
   "patchedDependencies": {
     "better-auth@1.7.27": "patches/better-auth@1.7.27.patch",
-    "deepmerge@4.3.1": "patches/deepmerge@4.3.1.patch",
-    "zod@3.25.76": "patches/zod@3.25.76.patch"
+    "deepmerge@4.3.1": "patches/deepmerge@4.3.1.patch"
   }
 }

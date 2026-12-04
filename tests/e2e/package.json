@@ -9,9 +9,10 @@
   },
   "overrides": {
     "get-uri>basic-ftp": "6.2.4",
-    "minimatch": "11.0.4",
-    "glob": "14.0.3",
-    "follow-redirects": "1.16.2"
+    "minimatch": "^11.0.8",
+    "glob": "^14.0.6",
+    "follow-redirects": "1.16.2",
+    "ws": "^8.23.0"
   },
   "patchedDependencies": {
     "http-cache-semantics@4.3.0": "patches/http-cache-semantics@4.3.0.patch"
