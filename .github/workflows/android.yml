@@ -55,11 +55,13 @@ jobs:
 
       - &build_editor
         name: Build the shared editor
-        run: bun run --filter @kaneo/editor build
+        working-directory: packages/editor
+        run: bun run build
 
       - &prebuild
         name: Generate the Android project
-        run: bun run --filter @kaneo/mobile expo prebuild --platform android --clean --no-install
+        working-directory: apps/mobile
+        run: bun run expo prebuild --platform android --clean --no-install
 
       # After prebuild, so the Gradle cache can key on the generated build files.
       - &setup_java
