@@ -55,6 +55,30 @@ describe("Kaneo API OpenAPI spec", () => {
       scheme: "bearer",
     });
     expect(spec.security).toContainEqual({ bearerAuth: [] });
+    // Public entry points are intentional; new auth opt-outs require review.
+    expect(
+      operations(spec)
+        .filter(([, , operation]) => operation.security?.length === 0)
+        .map(([method, path]) => `${method.toUpperCase()} ${path}`)
+        .sort(),
+    ).toEqual([
+      "GET /asset/{id}",
+      "GET /auth/device",
+      "GET /auth/get-session",
+      "GET /calendar-feed/{token}/calendar.ics",
+      "GET /config",
+      "GET /instance/status",
+      "GET /mcp/authorize",
+      "GET /mcp/authorize/request/{requestId}",
+      "GET /public-project/{id}",
+      "GET /public-project/{id}/description",
+      "GET /public-project/{id}/task/{taskId}/description",
+      "GET /public/wiki/{shareId}",
+      "GET /public/wiki/{shareId}/images/{imageId}",
+      "GET /user/avatar/{id}",
+      "POST /mcp/register",
+      "POST /tangled-integration/webhook/{integrationId}",
+    ]);
   });
 
   it("documents the routes the clients depend on", () => {

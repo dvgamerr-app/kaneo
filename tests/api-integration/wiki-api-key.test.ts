@@ -73,9 +73,6 @@ it("manages the workspace Wiki with an account-issued key and no session cookie"
   const path = pages + "/" + page.id;
   expect(page.ownerId).toBe(userId);
   expect((await json(pages)).pages).toHaveLength(2);
-  expect(await json("/api/wiki-location/" + page.id)).toEqual({
-    workspaceId: workspace.id,
-  });
   expect(await json(path, "PATCH", { parentId: folder.id })).toMatchObject({
     parentId: folder.id,
   });
@@ -108,6 +105,10 @@ it("manages the workspace Wiki with an account-issued key and no session cookie"
   });
   expect(published).toMatchObject({ coverId: image.id, isPublic: true });
   expect(published.shareId).toMatch(/^[a-zA-Z0-9]{4}$/);
+  expect(await json("/api/wiki-location/" + published.shareId)).toEqual({
+    workspaceId: workspace.id,
+    pageId: page.id,
+  });
   const publicPath = "/api/public/wiki/" + published.shareId;
   expect(await json(publicPath)).toMatchObject({ content });
   for (const base of [path, publicPath]) {

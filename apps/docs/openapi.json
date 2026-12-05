@@ -7366,6 +7366,7 @@
           "Wiki"
         ],
         "operationId": "readSharedWikiPage",
+        "summary": "Read a published Wiki page",
         "security": [],
         "parameters": [
           {
@@ -7455,6 +7456,7 @@
           "Wiki"
         ],
         "operationId": "readSharedWikiImage",
+        "summary": "Read an image used on a published Wiki page",
         "security": [],
         "parameters": [
           {
@@ -11002,6 +11004,7 @@
           "Wiki"
         ],
         "operationId": "locateMemberWikiPage",
+        "summary": "Locate a published Wiki page for a workspace member",
         "parameters": [
           {
             "schema": {

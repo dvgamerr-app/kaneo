@@ -69,7 +69,7 @@ jobs:
       - run: bun install --cwd tests/e2e --frozen-lockfile --ignore-scripts
 
       - name: Check browser-test dependency security regressions
-        run: bun --cwd tests/e2e run test:security
+        run: bun run --cwd tests/e2e test:security
 
       - run: bunx playwright install --with-deps chromium
         working-directory: tests/e2e
@@ -258,7 +258,7 @@ jobs:
         run: bun run build
 
       - name: Check site metadata and internal links
-        run: bun run --filter @kaneo/site seo:check
+        run: bun run --cwd apps/site seo:check
 
   integration:
     needs: detect-pr-changes
@@ -311,7 +311,9 @@ jobs:
 
       - name: Run API integration tests
         # Each shard has its own Postgres service; files within a shard stay serial.
-        run: bun --cwd apps/api vp run test:integration:run --shard=${{ matrix.shard }}/${{ strategy.job-total }}
+        env:
+          TEST_SHARD: ${{ matrix.shard }}/${{ strategy.job-total }}
+        run: bun --cwd apps/api vp run test:integration:run --shard="$TEST_SHARD"
 
   docker-build:
     needs: detect-pr-changes

@@ -42,3 +42,18 @@ name = "prettier"
 [[plugin]]
 name = "ripgrep"
 mode = "comment"
+
+# Public endpoints explicitly opt out of global bearer auth; openapi.test.ts locks their allowlist.
+[[ignore]]
+file_patterns = ["apps/docs/openapi.json"]
+plugins = ["checkov"]
+rules = ["CKV_OPENAPI_5"]
+
+# These inputs select PR metadata; neither workflow builds or executes PR code.
+[[ignore]]
+file_patterns = [
+  ".github/workflows/pr-size.yml",
+  ".github/workflows/pr-comment-scan.yml",
+]
+plugins = ["checkov"]
+rules = ["CKV_GHA_7"]

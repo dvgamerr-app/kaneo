@@ -19,7 +19,8 @@ the previous image. It runs the MinIO binary directly with temporary test data.
 - `realtime.mjs`: authenticated clients receive the same mutation with no Redis,
   and when connected to separate API instances sharing Redis.
 - `upgrade.sh` / `upgrade.mjs`: resolve the latest stable GitHub release to an
-  image digest, seed it through public APIs, then replace it with the candidate
+  image digest (upstream for forks), seed it through public APIs, then replace
+  it with the candidate
   image on the same database. Verify account credentials, owner membership,
   project/task fields, comments, private image bytes and subsequent writes.
 - `require-ci.mjs`: release publication requires the latest CI run for the exact
@@ -111,7 +112,7 @@ Run `bun run test:security:dependencies` against the installed dependency graph.
 Remove a backport only when its replacement passes the same regression cases.
 The BrowserStack cache-policy patch and its removal conditions are documented
 in [the test workspace](../../tests/e2e/patches/README.md); run its checks with
-`bun --cwd tests/e2e run test:security`.
+`bun run --cwd tests/e2e test:security`.
 
 Publication is a separate step:
 

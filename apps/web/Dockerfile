@@ -98,5 +98,8 @@ ENV NGINX_ENVSUBST_OUTPUT_DIR=/var/lib/kaneo/nginx/conf.d
 USER 1001:0
 EXPOSE 5173
 
+HEALTHCHECK --interval=30s --timeout=5s --start-period=10s --retries=3 \
+  CMD wget -q -O /dev/null http://127.0.0.1:5173/ || exit 1
+
 # Use exec form of CMD for proper signal handling
 CMD ["nginx", "-g", "daemon off;"]
