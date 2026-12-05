@@ -38,6 +38,16 @@ jobs:
         run: node scripts/ci/pr-change-classification.mjs
 
   smoke:
+    permissions:
+      contents: read
+      checks: write
+    outputs:
+      test_conclusion: ${{ steps.test-report.outputs.conclusion }}
+      tests_passed: ${{ steps.test-report.outputs.passed }}
+      tests_failed: ${{ steps.test-report.outputs.failed }}
+      tests_skipped: ${{ steps.test-report.outputs.skipped }}
+      tests_url: ${{ steps.test-report.outputs.url_html }}
+
     needs: detect-pr-changes
     if: ${{ !cancelled() && github.event_name == 'pull_request' && (needs.detect-pr-changes.result != 'success' || needs.detect-pr-changes.outputs.skip_expensive != 'true') }}
     name: Chromium smoke tests
@@ -80,7 +90,9 @@ jobs:
       - name: Start disposable test instance
         run: docker compose -f tests/e2e/compose.yml up --no-build --wait --wait-timeout 180
       - name: Run browser smoke tests
-        run: bun run test:e2e
+        env:
+          PLAYWRIGHT_JUNIT_OUTPUT_FILE: ${{ github.workspace }}/browser-results.xml
+        run: bun run test:e2e --reporter=line,junit
 
       - name: Collect instance logs
         if: failure()
@@ -97,6 +109,20 @@ jobs:
       - name: Stop disposable test instance
         if: always()
         run: docker compose -f tests/e2e/compose.yml down --volumes
+
+      - name: Publish Browser Tests
+        id: test-report
+        if: ${{ !cancelled() && github.event.pull_request.head.repo.full_name == github.repository && github.actor != 'dependabot[bot]' }}
+        uses: dorny/test-reporter@d1b5dff021aa968b288b02285a8bf47471c5928a
+        with:
+          name: Browser Tests
+          path: browser-results.xml
+          reporter: java-junit
+          use-actions-summary: false
+          list-suites: failed
+          list-tests: failed
+          fail-on-error: true
+          fail-on-empty: true
 
   peekareq-tests:
     runs-on: blacksmith-4vcpu-ubuntu-2404
@@ -548,7 +574,22 @@ jobs:
 
   ci-result:
     if: ${{ always() }}
-    needs: [detect-pr-changes, smoke, peekareq-tests, slop-labeler-tests, quality, unit, build, integration, docker-build, workflows, storage, split-images, secret-scan]
+    needs:
+      [
+        detect-pr-changes,
+        smoke,
+        peekareq-tests,
+        slop-labeler-tests,
+        quality,
+        unit,
+        build,
+        integration,
+        docker-build,
+        workflows,
+        storage,
+        split-images,
+        secret-scan,
+      ]
     runs-on: blacksmith-4vcpu-ubuntu-2404
     steps:
       - uses: useblacksmith/checkout@2b9fe87d796feea153b455ec2f3125b471a7b0e7 # v1
@@ -563,3 +604,34 @@ jobs:
           CI_SKIP_EXPENSIVE: ${{ needs.detect-pr-changes.outputs.skip_expensive }}
           CI_GATE_JOBS: '{"detect-pr-changes":"${{ needs.detect-pr-changes.result }}","smoke":"${{ needs.smoke.result }}","peekareq-tests":"${{ needs.peekareq-tests.result }}","slop-labeler-tests":"${{ needs.slop-labeler-tests.result }}","quality":"${{ needs.quality.result }}","unit":"${{ needs.unit.result }}","build":"${{ needs.build.result }}","integration":"${{ needs.integration.result }}","docker-build":"${{ needs.docker-build.result }}","workflows":"${{ needs.workflows.result }}","storage":"${{ needs.storage.result }}","split-images":"${{ needs.split-images.result }}","secret-scan":"${{ needs.secret-scan.result }}"}'
         run: node scripts/ci/pr-change-classification.mjs
+
+  qlty:
+    name: Quality
+    permissions:
+      contents: read
+      security-events: write
+    uses: dvgamerr-app/workflow-pr-quality-gate/.github/workflows/pr-quality.yml@3c1a0cc07818b93ee387308ab12c5002028e2a25
+    with:
+      runtime: bun
+      runtime_version: 1.4.4
+      install_command: "true"
+      qlty_scan_scope: diff
+      sarif_upload: false
+
+  report:
+    name: PR Report
+    if: ${{ always() && github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && github.actor != 'dependabot[bot]' }}
+    needs:
+      - ci-result
+      - unit
+      - build
+      - quality
+      - qlty
+    permissions:
+      contents: read
+      pull-requests: write
+    uses: dvgamerr-app/workflow-pr-quality-gate/.github/workflows/pr-report.yml@3c1a0cc07818b93ee387308ab12c5002028e2a25
+    with:
+      title: kaneo / PR Quality Gate
+      quality_checks: ${{ needs.qlty.outputs.checks }}
+      tester_checks: ${{ format('[{{"name":"CI Gate","outcome":"{0}","result":"CI Gate job"}},{{"name":"Unit Tests","outcome":"{1}","result":"Unit Tests job"}},{{"name":"Build","outcome":"{2}","result":"Build job"}},{{"name":"Project checks","outcome":"{3}","result":"Project checks job"}}]', needs.ci-result.result, needs.unit.result, needs.build.result, needs.quality.result) }}
