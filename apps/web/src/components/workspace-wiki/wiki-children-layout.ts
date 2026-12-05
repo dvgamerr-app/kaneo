@@ -17,9 +17,9 @@ export function sortChildren(
   sort: ChildrenSort,
 ): WorkspaceWikiEntry[] {
   if (sort === "updated")
-    return entries.toSorted((a, b) => b.updatedAt.localeCompare(a.updatedAt));
+    return [...entries].sort((a, b) => b.updatedAt.localeCompare(a.updatedAt));
   if (sort === "title")
-    return entries.toSorted((a, b) =>
+    return [...entries].sort((a, b) =>
       a.title.localeCompare(b.title, undefined, { sensitivity: "base" }),
     );
   return entries;

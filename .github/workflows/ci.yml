@@ -71,7 +71,8 @@ jobs:
       - name: Check browser-test dependency security regressions
         run: bun --cwd tests/e2e run test:security
 
-      - run: bun --cwd tests/e2e x playwright install --with-deps chromium
+      - run: bunx playwright install --with-deps chromium
+        working-directory: tests/e2e
 
       - name: Set up Docker Buildx
         uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4
@@ -204,6 +205,8 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
       - name: Setup Bun
         uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
@@ -235,6 +238,8 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
       - name: Setup Bun
         uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
@@ -288,6 +293,8 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
       - name: Setup Bun
         uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
@@ -304,7 +311,7 @@ jobs:
 
       - name: Run API integration tests
         # Each shard has its own Postgres service; files within a shard stay serial.
-        run: bun run --filter @kaneo/api vp run test:integration:run --shard=${{ matrix.shard }}/${{ strategy.job-total }}
+        run: bun --cwd apps/api vp run test:integration:run --shard=${{ matrix.shard }}/${{ strategy.job-total }}
 
   docker-build:
     needs: detect-pr-changes
@@ -314,6 +321,8 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
       - name: Set up Docker Buildx
         uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4
@@ -444,7 +453,7 @@ jobs:
       - name: Verify signed uploads against real storage
         env:
           KANEO_STORAGE_TEST_ENDPOINT: http://127.0.0.1:59039
-        run: bun run --filter @kaneo/api vp test run --config vitest.storage.config.ts
+        run: bun --cwd apps/api vp test run --config vitest.storage.config.ts
       - name: Storage logs
         if: failure()
         run: docker logs kaneo-storage-ci

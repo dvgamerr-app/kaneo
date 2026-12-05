@@ -3,7 +3,7 @@ name: Contribution eligibility
 on:
   # zizmor: ignore[dangerous-triggers] Only executes policy code from main;
   # never checks out or executes pull-request content.
-  pull_request_target:
+  pull_request:
     types: [opened, edited, synchronize, reopened, ready_for_review, closed]
   issues:
     types: [labeled, unlabeled, closed, reopened, deleted, transferred]
@@ -18,7 +18,7 @@ on:
     branches: [main]
     paths:
       - .github/contribution-policy.json
-      - .github/workflows/contribution-eligibility.yml
+      - .github/workflows/pr-eligibility.yml
       - scripts/contribution-eligibility/**
   # Manual sidebar links and permission changes have no matching Actions event.
   schedule:
@@ -38,9 +38,7 @@ jobs:
       checks: write
     # Dependabot-triggered runs may receive a read-only token. CI completion
     # rechecks its PR using a token issued in the trusted workflow context.
-    if: >-
-      (github.event_name != 'pull_request_target' || github.actor != 'dependabot[bot]') &&
-      (github.event_name != 'workflow_run' || github.event.workflow_run.actor.login == 'dependabot[bot]')
+    if: ${{ github.event_name != 'pull_request' || (github.event.pull_request.head.repo.full_name == github.repository && github.actor != 'dependabot[bot]') }}
     # Skipped CI-completion events must not replace queued policy rechecks.
     concurrency:
       group: contribution-eligibility

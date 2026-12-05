@@ -110,9 +110,19 @@ WORKDIR /app
 
 COPY bun.lock package.json vite.config.ts ./
 COPY patches ./patches
-COPY apps/web/package.json ./apps/web/
 COPY packages/typescript-config/package.json ./packages/typescript-config/
+COPY packages/email/package.json ./packages/email/
 COPY packages/libs/package.json ./packages/libs/
+COPY packages/permissions/package.json ./packages/permissions/
+COPY packages/importers/package.json ./packages/importers/
+COPY packages/mcp/package.json ./packages/mcp/
+COPY packages/plugin-sdk/package.json ./packages/plugin-sdk/
+COPY packages/plugin-loader/package.json ./packages/plugin-loader/
+COPY packages/cli/package.json ./packages/cli/
+COPY plugins/gantt/package.json ./plugins/gantt/
+COPY plugins/mermaid/package.json ./plugins/mermaid/
+COPY apps/api/package.json ./apps/api/
+COPY apps/web/package.json ./apps/web/
 COPY packages/typescript-config ./packages/typescript-config
 COPY packages/libs ./packages/libs
 COPY packages/permissions ./packages/permissions

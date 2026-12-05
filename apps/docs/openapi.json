@@ -26704,7 +26704,7 @@
                       "enum": [
                         "manual",
                         "updated",
-                        "created"
+                        "title"
                       ]
                     },
                     "workspaceId": {
@@ -26880,7 +26880,7 @@
                     "enum": [
                       "manual",
                       "updated",
-                      "created"
+                      "title"
                     ]
                   },
                   "isPublic": {
@@ -26982,7 +26982,7 @@
                       "enum": [
                         "manual",
                         "updated",
-                        "created"
+                        "title"
                       ]
                     },
                     "workspaceId": {
@@ -27542,7 +27542,7 @@
                       "enum": [
                         "manual",
                         "updated",
-                        "created"
+                        "title"
                       ]
                     },
                     "workspaceId": {
@@ -27758,7 +27758,7 @@
                       "enum": [
                         "manual",
                         "updated",
-                        "created"
+                        "title"
                       ]
                     },
                     "workspaceId": {
@@ -27996,7 +27996,7 @@
                       "enum": [
                         "manual",
                         "updated",
-                        "created"
+                        "title"
                       ]
                     },
                     "workspaceId": {
@@ -28252,7 +28252,7 @@
                       "enum": [
                         "manual",
                         "updated",
-                        "created"
+                        "title"
                       ]
                     },
                     "workspaceId": {
@@ -28598,7 +28598,7 @@
                       "enum": [
                         "manual",
                         "updated",
-                        "created"
+                        "title"
                       ]
                     },
                     "workspaceId": {

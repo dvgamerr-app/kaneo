@@ -12,19 +12,24 @@ import {
   event,
 } from "./test-fixtures.mjs";
 
-test("manual runs validate the PR number and use the same author exclusion", async () => {
+test("manual and CI-completion runs validate the PR number and use the same author exclusion", async () => {
   const dispatch = { inputs: { pull_request_number: "42" } };
-  const contributor = fixture();
-  assert.equal(
-    await checkPullRequest(dispatch, env, contributor.fetcher, flagged),
-    "flagged",
-  );
-  const maintainer = fixture({ authorAccess: { permission: "write" } });
-  assert.equal(
-    await checkPullRequest(dispatch, env, maintainer.fetcher, flagged),
-    "maintainer",
-  );
-  assert.equal(writes(maintainer.state).length, 0);
+  for (const request of [
+    dispatch,
+    { workflow_run: { pull_requests: [{ number: 42 }] } },
+  ]) {
+    const contributor = fixture();
+    assert.equal(
+      await checkPullRequest(request, env, contributor.fetcher, flagged),
+      "flagged",
+    );
+    const maintainer = fixture({ authorAccess: { permission: "write" } });
+    assert.equal(
+      await checkPullRequest(request, env, maintainer.fetcher, flagged),
+      "maintainer",
+    );
+    assert.equal(writes(maintainer.state).length, 0);
+  }
   for (const number of [
     undefined,
     "",

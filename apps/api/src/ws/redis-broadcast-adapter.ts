@@ -28,16 +28,18 @@ const userBroadcastSchema = v.object({
   origin: v.optional(v.string()),
 });
 
+type PatternMessageHandler = (
+  pattern: string,
+  channel: string,
+  data: string,
+) => void;
+
 export class RedisBroadcastAdapter implements BroadcastAdapter {
   private recoveryHandler: (() => void) | null = null;
   private subscribed = false;
   private userSubscribed = false;
-  private _pmessageHandler:
-    | ((pattern: string, channel: string, data: string) => void)
-    | null = null;
-  private _userPmessageHandler:
-    | ((pattern: string, channel: string, data: string) => void)
-    | null = null;
+  private _pmessageHandler: PatternMessageHandler | null = null;
+  private _userPmessageHandler: PatternMessageHandler | null = null;
 
   async publish(msg: BroadcastMessage): Promise<void> {
     await getRedisPub().publish(
@@ -134,7 +136,7 @@ export class RedisBroadcastAdapter implements BroadcastAdapter {
             );
           });
       };
-      getRedisSub().on("ready", this.recoveryHandler);
+      (getRedisSub() as Redis).on("ready", this.recoveryHandler);
     }
     await getRedisSub().psubscribe(USER_CHANNEL_PATTERN);
   }

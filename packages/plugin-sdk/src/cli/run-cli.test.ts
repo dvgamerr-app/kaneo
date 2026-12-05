@@ -1,6 +1,7 @@
-import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
+import { mkdir, mkdtemp, rm, symlink, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { dirname, join } from "node:path";
+import { createRequire } from "node:module";
 import { Effect } from "effect";
 import { afterEach, describe, expect, it } from "vite-plus/test";
 import packageJson from "../../package.json" with { type: "json" };
@@ -11,6 +12,12 @@ const folders: string[] = [];
 async function tempFolder() {
   const folder = await mkdtemp(join(tmpdir(), "kaneo-plugin-cli-"));
   folders.push(folder);
+  await mkdir(join(folder, "node_modules"));
+  await symlink(
+    dirname(createRequire(import.meta.url).resolve("vite/package.json")),
+    join(folder, "node_modules/vite"),
+    "junction",
+  );
   return folder;
 }
 

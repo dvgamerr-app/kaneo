@@ -1,6 +1,12 @@
 config_version = "0"
 
-exclude_patterns = [".semgrep.yaml", "**/node_modules/**", "**/dist/**", "**/target/**", "coverage/**"]
+exclude_patterns = [
+  ".semgrep.yaml",
+  "**/node_modules/**",
+  "**/dist/**",
+  "**/target/**",
+  "coverage/**",
+]
 
 [[source]]
 name = "default"
