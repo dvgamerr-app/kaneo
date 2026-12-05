@@ -8,6 +8,7 @@ import WorkspaceCrumbSelect from "@/components/common/header/workspace-crumb-sel
 import Layout from "@/components/common/layout";
 import { ProjectScopeToggle } from "@/components/project/views/project-scope-toggle";
 import {
+  type BoardLayout,
   type ProjectRoute,
   resolveProjectView,
 } from "@/components/project/views/project-views";
@@ -31,7 +32,10 @@ import { usePluginViewShortcuts } from "@/lib/plugins/runtime/use-plugin-view-sh
 import { useProjectPluginViews } from "@/lib/plugins/runtime/use-project-plugin-views";
 import { getProjectUnavailableReason } from "@/lib/project-unavailable-reason";
 import { useBackgroundStore } from "@/store/background";
-import { useUserPreferencesStore } from "@/store/user-preferences";
+import {
+  type TaskLayout,
+  useUserPreferencesStore,
+} from "@/store/user-preferences";
 import ProjectUnavailable from "./project-unavailable";
 
 type ProjectLayoutProps = {
@@ -44,6 +48,8 @@ type ProjectLayoutProps = {
   showViewSwitcher?: boolean;
   activeView?: ProjectRoute;
   hideProjectToolbar?: boolean;
+  boardLayout?: BoardLayout;
+  tasksReturnTo?: TaskLayout;
 };
 
 export default function ProjectLayout({
@@ -56,6 +62,8 @@ export default function ProjectLayout({
   showViewSwitcher = true,
   activeView,
   hideProjectToolbar = false,
+  boardLayout,
+  tasksReturnTo,
 }: ProjectLayoutProps) {
   const { t } = useTranslation();
   const navigate = useNavigate();
@@ -70,7 +78,7 @@ export default function ProjectLayout({
   const { background } = useBackgroundStore();
   const viewMode = useUserPreferencesStore((state) => state.viewMode);
   const pluginViews = useProjectPluginViews(workspaceId, projectId);
-  const tasksView = useTasksView(pluginViews);
+  const backlogReturnView = useTasksView(pluginViews, tasksReturnTo);
 
   useProjectWebSocket(unavailableReason ? "" : projectId);
 
@@ -81,7 +89,11 @@ export default function ProjectLayout({
       : location.pathname.includes("/calendar")
         ? "calendar"
         : "board");
-  const currentView = resolveProjectView(resolvedRoute, viewMode);
+  const currentView = resolveProjectView(
+    resolvedRoute,
+    boardLayout ?? viewMode,
+  );
+  const tasksView = currentView === "backlog" ? backlogReturnView : currentView;
   const showViews = showViewSwitcher && !unavailableReason;
 
   const goToView = useGoToProjectView({
