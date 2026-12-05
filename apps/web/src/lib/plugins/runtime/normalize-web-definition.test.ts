@@ -69,4 +69,26 @@ describe("normalizeWebDefinition", () => {
       countsTask: undefined,
     });
   });
+
+  it("keeps code blocks with a language and lowercases it", () => {
+    const blocks =
+      normalizeWebDefinition({
+        kind: "kaneo-web",
+        apiVersion: 1,
+        codeBlocks: [
+          {
+            id: "diagram",
+            title: "Diagram",
+            language: " Mermaid ",
+            component: View,
+          },
+          { id: "blank", title: "Blank", language: " ", component: View },
+          { id: "none", title: "None", component: View },
+        ],
+      } as never).codeBlocks ?? [];
+
+    expect(blocks).toEqual([
+      { id: "diagram", title: "Diagram", language: "mermaid", component: View },
+    ]);
+  });
 });

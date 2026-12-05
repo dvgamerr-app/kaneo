@@ -12,25 +12,40 @@ import { insertUploadedAsset as insertEditorAsset } from "@/components/editor/in
 import { useEditorHighlighter } from "@/components/editor/use-editor-highlighter";
 import type { Editor } from "@tiptap/core";
 import Image from "@tiptap/extension-image";
+import { ResizableImage } from "@/components/task/extensions/resizable-image";
+import { WikiBlockControls } from "@/components/workspace-wiki/wiki-block-controls";
 import { TextSelection } from "@tiptap/pm/state";
 import { EditorContent, useEditor } from "@tiptap/react";
+import { createCodeBlockRegistry } from "@/components/editor/code-block-widgets/code-block-registry";
+import { PluginCodeBlockPortals } from "@/components/editor/code-block-widgets/plugin-code-block-portals";
+import { CodeBlockRenderButton } from "@/components/editor/code-block-widgets/code-block-render-button";
+import { CodeBlockIcon } from "@/components/editor/code-block-widgets/code-block-icon";
+import { CODE_BLOCK_TOOLBAR_INSET } from "@/components/editor/code-block-widgets/code-block-toolbar-inset";
+import { useRevealCodeBlockToolbar } from "@/components/editor/code-block-widgets/use-reveal-code-block-toolbar";
+import { CodeLanguagePicker } from "@/components/editor/code-block-widgets/code-language-picker";
+import { withPluginLanguages } from "@/components/editor/code-block-widgets/with-plugin-languages";
 import { BubbleMenu } from "@tiptap/react/menus";
 import {
   Bold,
-  Check,
-  ChevronDown,
-  Copy,
   Italic,
   Link2,
   List,
   ListOrdered,
   ListTodo,
   Paperclip,
+  Plus,
   UnderlineIcon,
   ImageUpIcon,
 } from "lucide-react";
 import type { MouseEvent as ReactMouseEvent } from "react";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import {
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
 import { useTranslation } from "react-i18next";
 import { KaneoMention } from "@kaneo/editor";
 import type { MentionMember } from "@/components/task/extensions/mention-list";
@@ -39,14 +54,6 @@ import { SHIKI_CODEBLOCK_REFRESH_META } from "@/components/task/extensions/shiki
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogPopup } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuRadioGroup,
-  DropdownMenuRadioItem,
-  DropdownMenuSeparator,
-  DropdownMenuTrigger,
-} from "@/components/ui/menu";
 import useActiveWorkspace from "@/hooks/queries/workspace/use-active-workspace";
 import { useGetActiveWorkspaceUsers } from "@/hooks/queries/workspace-users/use-get-active-workspace-users";
 import useGetProjectMembers from "@/hooks/queries/workspace-users/use-get-project-members";
@@ -55,6 +62,7 @@ import { isYouTubeUrl, normalizeUrl } from "@/lib/editor-url-utils";
 import { isInCodeBlockLanguagePicker } from "@/lib/is-in-codeblock-language-picker";
 import { normalizeCommentMarkdown } from "@/lib/normalize-comment-markdown";
 import { pasteEditorContent } from "@/components/editor/paste-editor-content";
+import { copyMarkdown } from "@/lib/copy-markdown";
 import { toast } from "@/lib/toast";
 import { uploadTaskImage } from "@/lib/upload-task-image";
 
@@ -80,6 +88,9 @@ type CommentEditorProps = {
     file: File,
   ) => Promise<Awaited<ReturnType<typeof uploadTaskImage>>>;
   showQuickAttachButton?: boolean;
+  fileAccept?: string;
+  showBlockInsertButton?: boolean;
+  markdownClipboard?: boolean;
   onAttachActionChange?: (attach: (() => void) | null) => void;
 };
 
@@ -156,6 +167,9 @@ export default function CommentEditor({
   ensureTaskId,
   uploadAsset,
   showQuickAttachButton = true,
+  fileAccept,
+  showBlockInsertButton = false,
+  markdownClipboard = false,
   onAttachActionChange,
 }: CommentEditorProps) {
   const { t } = useTranslation();
@@ -530,11 +544,18 @@ export default function CommentEditor({
 
   const slashMenuRef = useRef(slashMenu);
   slashMenuRef.current = slashMenu;
+  const slashMenuElementRef = useRef<HTMLDivElement>(null);
+  const [slashLayout, setSlashLayout] = useState<{
+    maxHeight: number;
+    translateY: number;
+  } | null>(null);
+
   const filteredSlashCommandsRef = useRef(filteredSlashCommands);
   filteredSlashCommandsRef.current = filteredSlashCommands;
   const disabledRef = useRef(disabled);
   disabledRef.current = disabled;
   const editorRef = useRef<Editor | null>(null);
+  const [codeBlocks] = useState(createCodeBlockRegistry);
   const editor = useEditor(
     {
       immediatelyRender: false,
@@ -544,8 +565,9 @@ export default function CommentEditor({
         placeholder: resolvedPlaceholder,
         highlighter: () => shikiHighlighterRef.current,
         resolveLanguage: toShikiLanguage,
-        image: Image,
-        mermaidErrorKey: "activity:comment.editor.mermaid.renderFailed",
+        image: showBlockInsertButton ? ResizableImage : Image,
+        wikiTables: showBlockInsertButton,
+        codeBlocks,
         extra: [
           KaneoMention,
           MentionSuggestion.configure({
@@ -554,6 +576,7 @@ export default function CommentEditor({
         ],
       }),
       editorProps: {
+        handleDOMEvents: markdownClipboard ? { copy: copyMarkdown } : undefined,
         attributes: {
           class: cn(
             proseClassName || "kaneo-comment-editor-prose",
@@ -580,6 +603,7 @@ export default function CommentEditor({
               });
               setEmbedComposerError(null);
             },
+            markdownClipboard,
           );
         },
         handleClick: (_view, _pos, event) => {
@@ -768,8 +792,56 @@ export default function CommentEditor({
         onChange(markdown);
       },
     },
-    [handleAssetFileUpload, resolvedPlaceholder, toShikiLanguage],
+    [
+      handleAssetFileUpload,
+      resolvedPlaceholder,
+      toShikiLanguage,
+      showBlockInsertButton,
+      markdownClipboard,
+      readOnly,
+    ],
   );
+
+  // Keep the menu on screen: cap its height, or open above the cursor when
+  // there is more room there than below.
+  useLayoutEffect(() => {
+    const menu = slashMenuElementRef.current;
+    if (!editor || !slashMenu || !menu) {
+      setSlashLayout((current) => (current ? null : current));
+      return;
+    }
+    const margin = 12;
+    // The stored position can outlive the text it pointed at (the slash was
+    // deleted, a command ran), and ProseMirror throws on a stale position.
+    if (slashMenu.from > editor.state.doc.content.size) return;
+    let caret: ReturnType<typeof editor.view.coordsAtPos>;
+    try {
+      caret = editor.view.coordsAtPos(slashMenu.from);
+    } catch {
+      return;
+    }
+    const below = window.innerHeight - caret.bottom - 8 - margin;
+    const above = caret.top - 8 - margin;
+    const natural = menu.scrollHeight + 2;
+    let next: { maxHeight: number; translateY: number } | null = null;
+    if (natural > below) {
+      if (above > below) {
+        const height = Math.min(natural, above);
+        next = {
+          maxHeight: height,
+          translateY: -(height + (caret.bottom - caret.top) + 16),
+        };
+      } else {
+        next = { maxHeight: Math.max(below, 120), translateY: 0 };
+      }
+    }
+    setSlashLayout((current) =>
+      current?.maxHeight === next?.maxHeight &&
+      current?.translateY === next?.translateY
+        ? current
+        : next,
+    );
+  }, [editor, slashMenu, filteredSlashCommands.length]);
   editorRef.current = editor;
 
   useEffect(() => {
@@ -907,7 +979,7 @@ export default function CommentEditor({
 
   useEffect(() => {
     if (!editor) return;
-    editor.setEditable(!readOnly && !disabled);
+    editor.setEditable(!readOnly && !disabled, false);
   }, [disabled, editor, readOnly]);
 
   useEffect(() => {
@@ -1003,12 +1075,12 @@ export default function CommentEditor({
       const shellRect = editorShellRef.current?.getBoundingClientRect();
       const top =
         slashMenuPosition === "fixed" || !shellRect
-          ? rect.top + 6
-          : rect.top - shellRect.top + 6;
+          ? rect.top + CODE_BLOCK_TOOLBAR_INSET
+          : rect.top - shellRect.top + CODE_BLOCK_TOOLBAR_INSET;
       const left =
         slashMenuPosition === "fixed" || !shellRect
-          ? rect.right - 12
-          : rect.right - shellRect.left - 12;
+          ? rect.right - CODE_BLOCK_TOOLBAR_INSET
+          : rect.right - shellRect.left - CODE_BLOCK_TOOLBAR_INSET;
       setHoveredCodeBlock((current) => {
         if (current?.nodePos !== nodeData.nodePos) {
           setIsCodeCopied(false);
@@ -1029,6 +1101,11 @@ export default function CommentEditor({
       resolveCodeBlockNodeData,
       slashMenuPosition,
     ],
+  );
+  useRevealCodeBlockToolbar(
+    editor,
+    codeBlocks,
+    updateHoveredCodeBlockFromElement,
   );
 
   const setCodeLanguage = useCallback(
@@ -1057,17 +1134,6 @@ export default function CommentEditor({
     },
     [editor, hoveredCodeBlock],
   );
-
-  const activeCodeLanguageLabel = useMemo(() => {
-    if (!hoveredCodeBlock) return t("activity:comment.editor.plaintext");
-    if (hoveredCodeBlock.language === "auto")
-      return t("activity:comment.editor.autoDetect");
-
-    const match = codeLanguages.find(
-      (option) => option.value === hoveredCodeBlock.language,
-    );
-    return match?.label || hoveredCodeBlock.language;
-  }, [codeLanguages, hoveredCodeBlock, t]);
 
   useEffect(() => {
     if (!hoveredCodeBlock || isCodeLanguageMenuOpen) return;
@@ -1327,6 +1393,7 @@ export default function CommentEditor({
         <input
           ref={imageInputRef}
           type="file"
+          accept={fileAccept}
           className="sr-only"
           onChange={(event) => {
             const file = event.target.files?.[0];
@@ -1353,10 +1420,28 @@ export default function CommentEditor({
             position: slashMenuPosition,
           }}
         >
+          {!readOnly && (
+            <CodeLanguagePicker
+              value={hoveredCodeBlock.language}
+              languages={withPluginLanguages(
+                codeLanguages,
+                codeBlocks.languages(),
+              )}
+              autoDetectLabel={t("activity:comment.editor.autoDetect")}
+              open={isCodeLanguageMenuOpen}
+              onOpenChange={setIsCodeLanguageMenuOpen}
+              onChange={setCodeLanguage}
+            />
+          )}
           <button
             type="button"
-            className="kaneo-codeblock-language-trigger kaneo-codeblock-copy-trigger"
+            className="kaneo-codeblock-language-trigger kaneo-codeblock-icon-button"
             aria-label={
+              isCodeCopied
+                ? t("activity:comment.editor.ariaCopied")
+                : t("activity:comment.editor.ariaCopyCode")
+            }
+            title={
               isCodeCopied
                 ? t("activity:comment.editor.ariaCopied")
                 : t("activity:comment.editor.ariaCopyCode")
@@ -1368,54 +1453,19 @@ export default function CommentEditor({
               void copyHoveredCodeBlock();
             }}
           >
-            {isCodeCopied ? (
-              <Check className="size-3.5" />
-            ) : (
-              <Copy className="size-3.5" />
-            )}
-            <span>
-              {isCodeCopied
-                ? t("activity:comment.editor.copied")
-                : t("activity:comment.editor.copy")}
-            </span>
+            <CodeBlockIcon name={isCodeCopied ? "check" : "copy"} />
           </button>
-          {!readOnly && (
-            <DropdownMenu
-              open={isCodeLanguageMenuOpen}
-              onOpenChange={setIsCodeLanguageMenuOpen}
-            >
-              <DropdownMenuTrigger asChild>
-                <button
-                  type="button"
-                  className="kaneo-codeblock-language-trigger"
-                >
-                  <span className="truncate">{activeCodeLanguageLabel}</span>
-                  <ChevronDown className="size-3.5 opacity-70" />
-                </button>
-              </DropdownMenuTrigger>
-              <DropdownMenuContent
-                align="end"
-                side="bottom"
-                sideOffset={6}
-                className="max-h-72 w-48 overflow-y-auto"
-              >
-                <DropdownMenuRadioGroup
-                  value={hoveredCodeBlock.language}
-                  onValueChange={setCodeLanguage}
-                >
-                  <DropdownMenuRadioItem value="auto">
-                    {t("activity:comment.editor.autoDetect")}
-                  </DropdownMenuRadioItem>
-                  <DropdownMenuSeparator />
-                  {codeLanguages.map(({ value, label }) => (
-                    <DropdownMenuRadioItem key={value} value={value}>
-                      {label}
-                    </DropdownMenuRadioItem>
-                  ))}
-                </DropdownMenuRadioGroup>
-              </DropdownMenuContent>
-            </DropdownMenu>
-          )}
+          <CodeBlockRenderButton
+            registry={codeBlocks}
+            nodePos={hoveredCodeBlock.nodePos}
+            onRender={() => {
+              // A caret left in the block would keep its source on screen.
+              editor.commands.blur();
+              hoveredCodeBlockElementRef.current = null;
+              setIsCodeLanguageMenuOpen(false);
+              setHoveredCodeBlock(null);
+            }}
+          />
         </div>
       )}
       {editor && !readOnly && !disabled && showBubbleMenu && (
@@ -1583,11 +1633,16 @@ export default function CommentEditor({
       )}
       {slashMenu && !readOnly && !disabled && (
         <div
+          ref={slashMenuElementRef}
           className="kaneo-tiptap-slash-menu"
           style={{
             top: slashMenu.top,
             left: slashMenu.left,
             position: slashMenuPosition,
+            maxHeight: slashLayout?.maxHeight,
+            transform: slashLayout?.translateY
+              ? `translateY(${slashLayout.translateY}px)`
+              : undefined,
           }}
         >
           {filteredSlashCommands.length > 0 ? (
@@ -1749,6 +1804,36 @@ export default function CommentEditor({
         onMouseMove={handleEditorMouseMove}
         onMouseLeave={handleEditorMouseLeave}
       />
+      <PluginCodeBlockPortals registry={codeBlocks} />
+      {editor && showBlockInsertButton && !readOnly && !disabled && (
+        <WikiBlockControls editor={editor} />
+      )}
+      {!readOnly && !disabled && showBlockInsertButton && (
+        <Button
+          type="button"
+          size="sm"
+          variant="ghost"
+          className="mt-2 text-muted-foreground"
+          disabled={!editor}
+          onClick={() => {
+            if (!editor) return;
+            if (editor.isEmpty)
+              editor.chain().focus("end").insertContent("/").run();
+            else
+              editor
+                .chain()
+                .insertContentAt(editor.state.doc.content.size, {
+                  type: "paragraph",
+                  content: [{ type: "text", text: "/" }],
+                })
+                .focus("end")
+                .run();
+          }}
+        >
+          <Plus aria-hidden="true" />
+          {t("common:wiki.addBlock")}
+        </Button>
+      )}
       {!readOnly && !disabled && showQuickAttachButton && (
         <button
           type="button"

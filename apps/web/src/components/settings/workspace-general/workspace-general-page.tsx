@@ -6,6 +6,7 @@ import { SettingsPage } from "@/components/settings/settings-page";
 import { OwnershipSection } from "@/components/settings/workspace-general/ownership-section";
 import { useWorkspaceAutosave } from "@/components/settings/workspace-general/use-workspace-autosave";
 import { WorkspaceDangerZone } from "@/components/settings/workspace-general/workspace-danger-zone";
+import { WorkspaceWikiSection } from "./workspace-wiki-section";
 import { WorkspaceDetailsSection } from "@/components/settings/workspace-general/workspace-details-section";
 import { getWorkspaceDescription } from "@/components/settings/workspace-general/workspace-form-values";
 import useActiveWorkspace from "@/hooks/queries/workspace/use-active-workspace";
@@ -44,6 +45,9 @@ export function WorkspaceGeneralPage() {
         actions={canEdit ? <AutosaveNote /> : undefined}
       >
         <WorkspaceDetailsSection form={form} canEdit={canEdit} />
+        {canEdit && workspace && (
+          <WorkspaceWikiSection workspaceId={workspace.id} />
+        )}
         {isOwner ? (
           <OwnershipSection
             workspaceId={workspace?.id}

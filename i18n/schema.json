@@ -9,6 +9,606 @@
 			"type": "object",
 			"additionalProperties": false,
 			"properties": {
+				"wiki": {
+					"type": "object",
+					"additionalProperties": false,
+					"properties": {
+						"addCover": {
+							"type": "string"
+						},
+						"publishCopy": {
+							"type": "string"
+						},
+						"copyPublic": {
+							"type": "string"
+						},
+						"stopSharing": {
+							"type": "string"
+						},
+						"dragBlock": {
+							"type": "string"
+						},
+						"rowActions": {
+							"type": "string"
+						},
+						"rowColor": {
+							"type": "string"
+						},
+						"rowColors": {
+							"type": "object",
+							"additionalProperties": false,
+							"properties": {
+								"default": {
+									"type": "string"
+								},
+								"blue": {
+									"type": "string"
+								},
+								"green": {
+									"type": "string"
+								},
+								"amber": {
+									"type": "string"
+								},
+								"rose": {
+									"type": "string"
+								}
+							},
+							"required": ["default", "blue", "green", "amber", "rose"]
+						},
+						"searchRowActions": {
+							"type": "string"
+						},
+						"duplicateRow": {
+							"type": "string"
+						},
+						"clearRow": {
+							"type": "string"
+						},
+						"title": {
+							"type": "string"
+						},
+						"pages": {
+							"type": "string"
+						},
+						"newPage": {
+							"type": "string"
+						},
+						"addChild": {
+							"type": "string"
+						},
+						"addChildTo": {
+							"type": "string"
+						},
+						"untitled": {
+							"type": "string"
+						},
+						"pageTitle": {
+							"type": "string"
+						},
+						"placeholder": {
+							"type": "string"
+						},
+						"noPages": {
+							"type": "string"
+						},
+						"emptyDescription": {
+							"type": "string"
+						},
+						"selectPage": {
+							"type": "string"
+						},
+						"loading": {
+							"type": "string"
+						},
+						"retry": {
+							"type": "string"
+						},
+						"disabled": {
+							"type": "string"
+						},
+						"noAccess": {
+							"type": "string"
+						},
+						"loadError": {
+							"type": "string"
+						},
+						"pageMissing": {
+							"type": "string"
+						},
+						"linkExpired": {
+							"type": "object",
+							"additionalProperties": false,
+							"properties": {
+								"title": {
+									"type": "string"
+								},
+								"description": {
+									"type": "string"
+								},
+								"home": {
+									"type": "string"
+								}
+							},
+							"required": ["title", "description", "home"]
+						},
+						"createError": {
+							"type": "string"
+						},
+						"saving": {
+							"type": "string"
+						},
+						"saved": {
+							"type": "string"
+						},
+						"unsaved": {
+							"type": "string"
+						},
+						"save": {
+							"type": "string"
+						},
+						"saveError": {
+							"type": "string"
+						},
+						"contentTooLong": {
+							"type": "string"
+						},
+						"conflict": {
+							"type": "string"
+						},
+						"reloadPage": {
+							"type": "string"
+						},
+						"discardDraft": {
+							"type": "string"
+						},
+						"leaveUnsaved": {
+							"type": "string"
+						},
+						"serverSetting": {
+							"type": "string"
+						},
+						"serverSettingDescription": {
+							"type": "string"
+						},
+						"workspaceSetting": {
+							"type": "string"
+						},
+						"workspaceSettingDescription": {
+							"type": "string"
+						},
+						"instanceDisabled": {
+							"type": "string"
+						},
+						"settingsError": {
+							"type": "string"
+						},
+						"new": {
+							"type": "string"
+						},
+						"newFolder": {
+							"type": "string"
+						},
+						"untitledFolder": {
+							"type": "string"
+						},
+						"toggleTree": {
+							"type": "string"
+						},
+						"wikiActions": {
+							"type": "string"
+						},
+						"pageActions": {
+							"type": "string"
+						},
+						"copyPageId": {
+							"type": "string"
+						},
+						"copyPageTitle": {
+							"type": "string"
+						},
+						"copied": {
+							"type": "string"
+						},
+						"copyFailed": {
+							"type": "string"
+						},
+						"expandPage": {
+							"type": "string"
+						},
+						"collapsePage": {
+							"type": "string"
+						},
+						"pagesAndFolders": {
+							"type": "string"
+						},
+						"children": {
+							"type": "object",
+							"additionalProperties": false,
+							"properties": {
+								"label": {
+									"type": "string"
+								},
+								"options": {
+									"type": "string"
+								},
+								"move": {
+									"type": "string"
+								},
+								"sort": {
+									"type": "string"
+								},
+								"sortManual": {
+									"type": "string"
+								},
+								"sortUpdated": {
+									"type": "string"
+								},
+								"sortTitle": {
+									"type": "string"
+								},
+								"position": {
+									"type": "string"
+								},
+								"top": {
+									"type": "string"
+								},
+								"bottom": {
+									"type": "string"
+								},
+								"left": {
+									"type": "string"
+								},
+								"right": {
+									"type": "string"
+								}
+							},
+							"required": [
+								"label",
+								"options",
+								"move",
+								"sort",
+								"sortManual",
+								"sortUpdated",
+								"sortTitle",
+								"position",
+								"top",
+								"bottom",
+								"left",
+								"right"
+							]
+						},
+						"addBlock": {
+							"type": "string"
+						},
+						"editProperties": {
+							"type": "string"
+						},
+						"icon": {
+							"type": "string"
+						},
+						"owner": {
+							"type": "string"
+						},
+						"unassigned": {
+							"type": "string"
+						},
+						"currentOwner": {
+							"type": "string"
+						},
+						"tags": {
+							"type": "string"
+						},
+						"noTags": {
+							"type": "string"
+						},
+						"projectTitle": {
+							"type": "string"
+						},
+						"recent": {
+							"type": "string"
+						},
+						"move": {
+							"type": "string"
+						},
+						"movePage": {
+							"type": "string"
+						},
+						"moveDescription": {
+							"type": "string"
+						},
+						"parentPage": {
+							"type": "string"
+						},
+						"deletePage": {
+							"type": "string"
+						},
+						"deletePageAction": {
+							"type": "string"
+						},
+						"deleteDescription": {
+							"type": "string"
+						},
+						"hasChildren": {
+							"type": "string"
+						},
+						"actionError": {
+							"type": "string"
+						},
+						"removeOwner": {
+							"type": "string"
+						},
+						"searchPeople": {
+							"type": "string"
+						},
+						"people": {
+							"type": "string"
+						},
+						"noPeopleIn": {
+							"type": "string"
+						},
+						"more": {
+							"type": "string"
+						},
+						"searchTags": {
+							"type": "string"
+						},
+						"selectOrCreateTag": {
+							"type": "string"
+						},
+						"createTag": {
+							"type": "string"
+						},
+						"removeTag": {
+							"type": "string"
+						},
+						"noTagOptions": {
+							"type": "string"
+						},
+						"tagLimit": {
+							"type": "string"
+						},
+						"iconPicker": {
+							"type": "object",
+							"additionalProperties": false,
+							"properties": {
+								"emoji": {
+									"type": "string"
+								},
+								"icons": {
+									"type": "string"
+								},
+								"remove": {
+									"type": "string"
+								},
+								"filter": {
+									"type": "string"
+								},
+								"random": {
+									"type": "string"
+								},
+								"color": {
+									"type": "string"
+								},
+								"noResults": {
+									"type": "string"
+								},
+								"colors": {
+									"type": "object",
+									"additionalProperties": false,
+									"properties": {
+										"gray": {
+											"type": "string"
+										},
+										"brown": {
+											"type": "string"
+										},
+										"orange": {
+											"type": "string"
+										},
+										"yellow": {
+											"type": "string"
+										},
+										"green": {
+											"type": "string"
+										},
+										"blue": {
+											"type": "string"
+										},
+										"purple": {
+											"type": "string"
+										},
+										"pink": {
+											"type": "string"
+										},
+										"red": {
+											"type": "string"
+										}
+									},
+									"required": [
+										"gray",
+										"brown",
+										"orange",
+										"yellow",
+										"green",
+										"blue",
+										"purple",
+										"pink",
+										"red"
+									]
+								}
+							},
+							"required": [
+								"emoji",
+								"icons",
+								"remove",
+								"filter",
+								"random",
+								"color",
+								"noResults",
+								"colors"
+							]
+						},
+						"coverPicker": {
+							"type": "object",
+							"additionalProperties": false,
+							"properties": {
+								"change": {
+									"type": "string"
+								},
+								"reposition": {
+									"type": "string"
+								},
+								"savePosition": {
+									"type": "string"
+								},
+								"cancel": {
+									"type": "string"
+								},
+								"dragHint": {
+									"type": "string"
+								},
+								"upload": {
+									"type": "string"
+								},
+								"unsplash": {
+									"type": "string"
+								},
+								"remove": {
+									"type": "string"
+								},
+								"uploadFile": {
+									"type": "string"
+								},
+								"uploadHint": {
+									"type": "string"
+								},
+								"search": {
+									"type": "string"
+								},
+								"by": {
+									"type": "string"
+								},
+								"more": {
+									"type": "string"
+								},
+								"unsplashError": {
+									"type": "string"
+								}
+							},
+							"required": [
+								"change",
+								"reposition",
+								"savePosition",
+								"cancel",
+								"dragHint",
+								"upload",
+								"unsplash",
+								"remove",
+								"uploadFile",
+								"uploadHint",
+								"search",
+								"by",
+								"more",
+								"unsplashError"
+							]
+						}
+					},
+					"required": [
+						"addCover",
+						"publishCopy",
+						"copyPublic",
+						"stopSharing",
+						"dragBlock",
+						"rowActions",
+						"rowColor",
+						"rowColors",
+						"searchRowActions",
+						"duplicateRow",
+						"clearRow",
+						"title",
+						"pages",
+						"newPage",
+						"addChild",
+						"addChildTo",
+						"untitled",
+						"pageTitle",
+						"placeholder",
+						"noPages",
+						"emptyDescription",
+						"selectPage",
+						"loading",
+						"retry",
+						"disabled",
+						"noAccess",
+						"loadError",
+						"pageMissing",
+						"linkExpired",
+						"createError",
+						"saving",
+						"saved",
+						"unsaved",
+						"save",
+						"saveError",
+						"contentTooLong",
+						"conflict",
+						"reloadPage",
+						"discardDraft",
+						"leaveUnsaved",
+						"serverSetting",
+						"serverSettingDescription",
+						"workspaceSetting",
+						"workspaceSettingDescription",
+						"instanceDisabled",
+						"settingsError",
+						"new",
+						"newFolder",
+						"untitledFolder",
+						"toggleTree",
+						"wikiActions",
+						"pageActions",
+						"copyPageId",
+						"copyPageTitle",
+						"copied",
+						"copyFailed",
+						"expandPage",
+						"collapsePage",
+						"pagesAndFolders",
+						"children",
+						"addBlock",
+						"editProperties",
+						"icon",
+						"owner",
+						"unassigned",
+						"currentOwner",
+						"tags",
+						"noTags",
+						"projectTitle",
+						"recent",
+						"move",
+						"movePage",
+						"moveDescription",
+						"parentPage",
+						"deletePage",
+						"deletePageAction",
+						"deleteDescription",
+						"hasChildren",
+						"actionError",
+						"removeOwner",
+						"searchPeople",
+						"people",
+						"noPeopleIn",
+						"more",
+						"searchTags",
+						"selectOrCreateTag",
+						"createTag",
+						"removeTag",
+						"noTagOptions",
+						"tagLimit",
+						"iconPicker",
+						"coverPicker"
+					]
+				},
 				"appName": {
 					"type": "string"
 				},
@@ -646,6 +1246,34 @@
 					"type": "object",
 					"additionalProperties": false,
 					"properties": {
+						"codeBlock": {
+							"type": "object",
+							"additionalProperties": false,
+							"properties": {
+								"copy": {
+									"type": "string"
+								},
+								"showSource": {
+									"type": "string"
+								},
+								"render": {
+									"type": "string"
+								},
+								"searchLanguage": {
+									"type": "string"
+								},
+								"noLanguage": {
+									"type": "string"
+								}
+							},
+							"required": [
+								"copy",
+								"showSource",
+								"render",
+								"searchLanguage",
+								"noLanguage"
+							]
+						},
 						"link": {
 							"type": "object",
 							"additionalProperties": false,
@@ -666,10 +1294,11 @@
 							"required": ["label", "placeholder", "apply", "remove"]
 						}
 					},
-					"required": ["link"]
+					"required": ["codeBlock", "link"]
 				}
 			},
 			"required": [
+				"wiki",
 				"appName",
 				"actions",
 				"a11y",
@@ -1078,6 +1707,50 @@
 						"subtitle",
 						"invitation",
 						"verifyEmail"
+					]
+				},
+				"twoFactor": {
+					"type": "object",
+					"additionalProperties": false,
+					"properties": {
+						"description": {
+							"type": "string"
+						},
+						"backupDescription": {
+							"type": "string"
+						},
+						"label": {
+							"type": "string"
+						},
+						"backupLabel": {
+							"type": "string"
+						},
+						"verify": {
+							"type": "string"
+						},
+						"invalidCode": {
+							"type": "string"
+						},
+						"useBackup": {
+							"type": "string"
+						},
+						"useAuthenticator": {
+							"type": "string"
+						},
+						"back": {
+							"type": "string"
+						}
+					},
+					"required": [
+						"description",
+						"backupDescription",
+						"label",
+						"backupLabel",
+						"verify",
+						"invalidCode",
+						"useBackup",
+						"useAuthenticator",
+						"back"
 					]
 				},
 				"verifyOtp": {
@@ -2257,6 +2930,7 @@
 				"forms",
 				"checkEmail",
 				"signUp",
+				"twoFactor",
 				"verifyOtp",
 				"otpSignIn",
 				"signInForm",
@@ -4032,6 +4706,90 @@
 					"type": "object",
 					"additionalProperties": false,
 					"properties": {
+						"twoFactor": {
+							"type": "object",
+							"additionalProperties": false,
+							"properties": {
+								"sectionTitle": {
+									"type": "string"
+								},
+								"title": {
+									"type": "string"
+								},
+								"description": {
+									"type": "string"
+								},
+								"enabledDescription": {
+									"type": "string"
+								},
+								"enable": {
+									"type": "string"
+								},
+								"disable": {
+									"type": "string"
+								},
+								"continue": {
+									"type": "string"
+								},
+								"setupTitle": {
+									"type": "string"
+								},
+								"passwordDescription": {
+									"type": "string"
+								},
+								"scanDescription": {
+									"type": "string"
+								},
+								"qrAlt": {
+									"type": "string"
+								},
+								"backupCodes": {
+									"type": "string"
+								},
+								"backupHint": {
+									"type": "string"
+								},
+								"enterCode": {
+									"type": "string"
+								},
+								"enabledToast": {
+									"type": "string"
+								},
+								"disabledToast": {
+									"type": "string"
+								},
+								"disableTitle": {
+									"type": "string"
+								},
+								"disableDescription": {
+									"type": "string"
+								},
+								"error": {
+									"type": "string"
+								}
+							},
+							"required": [
+								"sectionTitle",
+								"title",
+								"description",
+								"enabledDescription",
+								"enable",
+								"disable",
+								"continue",
+								"setupTitle",
+								"passwordDescription",
+								"scanDescription",
+								"qrAlt",
+								"backupCodes",
+								"backupHint",
+								"enterCode",
+								"enabledToast",
+								"disabledToast",
+								"disableTitle",
+								"disableDescription",
+								"error"
+							]
+						},
 						"pageTitle": {
 							"type": "string"
 						},
@@ -4161,6 +4919,7 @@
 						}
 					},
 					"required": [
+						"twoFactor",
 						"pageTitle",
 						"title",
 						"subtitle",
@@ -13522,16 +14281,6 @@
 										"deleteRow",
 										"deleteTable"
 									]
-								},
-								"mermaid": {
-									"type": "object",
-									"additionalProperties": false,
-									"properties": {
-										"renderFailed": {
-											"type": "string"
-										}
-									},
-									"required": ["renderFailed"]
 								}
 							},
 							"required": [
@@ -13582,8 +14331,7 @@
 								"dropImageToUpload",
 								"previewImageAlt",
 								"codeLang",
-								"table",
-								"mermaid"
+								"table"
 							]
 						},
 						"importedFrom": {
@@ -14143,16 +14891,6 @@
 										"onlyYoutubeInline"
 									]
 								},
-								"mermaid": {
-									"type": "object",
-									"additionalProperties": false,
-									"properties": {
-										"renderFailed": {
-											"type": "string"
-										}
-									},
-									"required": ["renderFailed"]
-								},
 								"image": {
 									"type": "object",
 									"additionalProperties": false,
@@ -14209,7 +14947,6 @@
 								"slash",
 								"languages",
 								"embed",
-								"mermaid",
 								"image",
 								"saved",
 								"saving",
@@ -18629,6 +19366,46 @@
 						"createAccount": {
 							"type": "string"
 						},
+						"twoFactor": {
+							"type": "object",
+							"additionalProperties": false,
+							"properties": {
+								"title": {
+									"type": "string"
+								},
+								"message": {
+									"type": "string"
+								},
+								"backupMessage": {
+									"type": "string"
+								},
+								"label": {
+									"type": "string"
+								},
+								"backupLabel": {
+									"type": "string"
+								},
+								"verify": {
+									"type": "string"
+								},
+								"useBackup": {
+									"type": "string"
+								},
+								"useAuthenticator": {
+									"type": "string"
+								}
+							},
+							"required": [
+								"title",
+								"message",
+								"backupMessage",
+								"label",
+								"backupLabel",
+								"verify",
+								"useBackup",
+								"useAuthenticator"
+							]
+						},
 						"code": {
 							"type": "object",
 							"additionalProperties": false,
@@ -18816,6 +19593,7 @@
 						"useApiKey",
 						"newToKaneo",
 						"createAccount",
+						"twoFactor",
 						"code",
 						"device",
 						"apiKey",

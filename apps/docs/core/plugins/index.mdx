@@ -13,9 +13,10 @@ Instances without plugins need nothing: no config file, no extra variables, and 
 
 Some of Kaneo's own features are plugins built on the same contract as everyone else's. They ship inside the Kaneo image and are on in every workspace by default.
 
-| Plugin | What it adds |
-| --- | --- |
-| `gantt` | The Gantt view in every project |
+| Plugin    | What it adds                                                                                                                                          |
+| --------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `gantt`   | The Gantt view in every project                                                                                                                       |
+| `mermaid` | Diagrams drawn from `mermaid` and `dbml` code blocks in task descriptions, comments, and wiki pages, with fullscreen, zoom, and step-by-step playback |
 
 Workspace admins can turn a built-in plugin off in **Settings → Workspace → Plugins**. To remove one from the whole instance, turn it off in your Kaneo config:
 
@@ -181,12 +182,12 @@ Use the resulting image wherever you used `ghcr.io/usekaneo/kaneo`. With the Hel
 
 ## Environment variables
 
-Name | Description | Default |
---- | --- | --- |
-| `KANEO_CONFIG` | Path to the config file. Accepts `.ts`, `.js`, or `.mjs`. When unset, Kaneo looks for `kaneo.config.ts`, `kaneo.config.js`, or `kaneo.config.mjs` in `/kaneo`, and starts without plugins if there is none. | `/kaneo/kaneo.config.ts` |
-| `DISABLE_PLUGINS` | Set to `true` to start without loading any plugins, even when a config file exists. Workspace settings and plugin data are kept. | `false` |
-| `KANEO_PROJECT_DIR` | Project folder for `kaneo plugin add` and `kaneo plugin check`. When unset, they use `/kaneo` if that exists, else the current directory. | `/kaneo` |
-| `KANEO_PLUGIN_CATALOG_URL` | Catalog index that `kaneo plugin add` checks packages against. | Kaneo's catalog on GitHub |
+| Name                       | Description                                                                                                                                                                                                 | Default                   |
+| -------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------- |
+| `KANEO_CONFIG`             | Path to the config file. Accepts `.ts`, `.js`, or `.mjs`. When unset, Kaneo looks for `kaneo.config.ts`, `kaneo.config.js`, or `kaneo.config.mjs` in `/kaneo`, and starts without plugins if there is none. | `/kaneo/kaneo.config.ts`  |
+| `DISABLE_PLUGINS`          | Set to `true` to start without loading any plugins, even when a config file exists. Workspace settings and plugin data are kept.                                                                            | `false`                   |
+| `KANEO_PROJECT_DIR`        | Project folder for `kaneo plugin add` and `kaneo plugin check`. When unset, they use `/kaneo` if that exists, else the current directory.                                                                   | `/kaneo`                  |
+| `KANEO_PLUGIN_CATALOG_URL` | Catalog index that `kaneo plugin add` checks packages against.                                                                                                                                              | Kaneo's catalog on GitHub |
 
 `DISABLE_PLUGINS=true` is also the quickest way to get Kaneo running again while you fix a plugin that stops the boot.
 
@@ -194,14 +195,14 @@ Name | Description | Default |
 
 Every plugin goes through these stages, in order:
 
-| Stage | Checks |
-| --- | --- |
-| resolve | The package is installed in the project. |
-| entry | Its `exports` point to files that exist inside the package. |
-| compatibility | The running Kaneo version is inside the plugin's `engines.kaneo` range. |
-| options | The options in `kaneo.config.ts` pass the plugin's schema. |
-| import | The plugin's server code loads, and its settings fields are well formed. |
-| start | The plugin's setup finishes without an error, and its ID is not already taken. |
+| Stage         | Checks                                                                         |
+| ------------- | ------------------------------------------------------------------------------ |
+| resolve       | The package is installed in the project.                                       |
+| entry         | Its `exports` point to files that exist inside the package.                    |
+| compatibility | The running Kaneo version is inside the plugin's `engines.kaneo` range.        |
+| options       | The options in `kaneo.config.ts` pass the plugin's schema.                     |
+| import        | The plugin's server code loads, and its settings fields are well formed.       |
+| start         | The plugin's setup finishes without an error, and its ID is not already taken. |
 
 A failure stops the boot, the same way a broken Compose file would. The log names the plugin, the stage, and the fix:
 
@@ -287,10 +288,18 @@ It deletes the plugin's stored data and its settings in every workspace, then pr
 ## Build a plugin
 
 <CardGroup cols={2}>
-  <Card title="Writing plugins" icon="code" href="/core/plugins/writing-plugins">
+  <Card
+    title="Writing plugins"
+    icon="code"
+    href="/core/plugins/writing-plugins"
+  >
     Package a plugin with a server entry, a web entry, and settings.
   </Card>
-  <Card title="Plugin reference" icon="book-open" href="/core/plugins/reference">
+  <Card
+    title="Plugin reference"
+    icon="book-open"
+    href="/core/plugins/reference"
+  >
     Events, context members, extension points, hooks, and components.
   </Card>
 </CardGroup>

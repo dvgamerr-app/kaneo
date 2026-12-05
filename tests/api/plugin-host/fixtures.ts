@@ -65,6 +65,7 @@ export default {
 `;
 
 export type PluginPackageOptions = {
+  baseDir?: string;
   name?: string;
   version?: string;
   engines?: string | null;
@@ -76,7 +77,7 @@ export type PluginPackageOptions = {
 export async function writePluginPackage(
   options: PluginPackageOptions = {},
 ): Promise<{ root: string; url: string }> {
-  const dir = await createTempDir();
+  const dir = options.baseDir ?? (await createTempDir());
   const name = options.name ?? "kaneo-plugin-progress";
   const root = join(dir, "node_modules", ...name.split("/"));
   const packageJson = {

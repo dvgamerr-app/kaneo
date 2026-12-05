@@ -122,15 +122,17 @@ removing the label, or closing the issue all trigger a recheck of open PRs.
 ### The Process
 
 1. **Create a branch** for your work:
+
 ```bash
 git checkout -b fix/whatever-youre-fixing
 # or
 git checkout -b feat/cool-new-feature
 ```
 
-2. **Make your changes** and test them locally (`pnpm test` for unit tests; `pnpm test:integration` for API integration tests with PostgreSQL)
+2. **Make your changes** and test them locally (`bun run test` for unit tests; `bun run test:integration` for API integration tests with PostgreSQL)
 
 3. **Commit using conventional commits**:
+
 ```bash
 git commit -m "fix: resolve calendar date selection bug"
 git commit -m "feat: add bulk task operations"
@@ -138,6 +140,7 @@ git commit -m "docs: update deployment guide"
 ```
 
 4. **Push and create a PR**:
+
 ```bash
 git push origin your-branch-name
 ```
@@ -145,33 +148,46 @@ git push origin your-branch-name
 Then open a pull request on GitHub that explains what you changed and why. Link
 the approved issue too, unless you're exempt.
 
+## Local app development
+
+Install Bun and a supported Node.js version, then install workspace dependencies with `bun install`.
+Set AUTH_SECRET, POSTGRES_USER, POSTGRES_PASSWORD, and POSTGRES_DB in the root `.env`.
+The local launcher uses a PostgreSQL server on `127.0.0.1:55432` by default,
+or the connection configured by `DATABASE_URL` or `POSTGRES_HOST`.
+
+Run `bun dev:prepare` after installing workspace dependencies.
+Then open two terminals at the repo root and run one command in each:
+
+- `bun dev:api` runs the API with Bun watch mode on `http://localhost:1337`.
+- `bun dev:web` starts the web watcher on `http://localhost:5174`.
+
 ## Development Guidelines
 
 ### Code Style
 
 We use **Vite+** for development, workspace tasks, testing, formatting, and linting.
-It is pinned in `pnpm-workspace.yaml`; a global `vp` installation is optional.
+It is pinned in `package.json`; a global `vp` installation is optional.
 Before you commit:
 
 ```bash
-pnpm run lint
-pnpm run typecheck
+bun run lint
+bun run typecheck
 ```
 
-`pnpm lint` checks formatting and lint rules without changing files. Use
-`pnpm format` to format the repository or `pnpm exec vp check --fix` to also apply
+`bun run lint` checks formatting and lint rules without changing files. Use
+`bun run format` to format the repository or `bunx vp check --fix` to also apply
 safe lint fixes. Install the recommended Vite Plus extension pack for editor support.
 
-The existing `pnpm build`, `pnpm dev`, `pnpm test`, and `pnpm test:integration`
+The existing `bun run build`, `bun run test`, and `bun run test:integration`
 commands use the Vite+ task runner. Package tasks in `vite.config.ts` build their
 workspace dependencies before compiling, testing, or checking types. Build and
 typecheck results are cached; tests and development servers always run. Web builds
 always run too, so a cached build cannot skip a Sentry source-map upload.
 
-Use `pnpm --filter @kaneo/web dev` to start just the web app, or
-`pnpm exec vp run --filter @kaneo/api test` to run API unit tests with dependency
-builds. `pnpm exec vp test run` runs the unit-test projects directly; PostgreSQL
-integration tests remain behind `pnpm test:integration`.
+Use `bun run --filter @kaneo/web dev` to start just the web app, or
+`bunx vp run --filter @kaneo/api test` to run API unit tests with dependency
+builds. `bunx vp test run` runs the unit-test projects directly; PostgreSQL
+integration tests remain behind `bun run test:integration`.
 
 Vite+ built-ins and package scripts are distinct: `vp build` builds a Vite app,
 while `vp run build` runs the package's build script. The API still uses esbuild,
@@ -209,13 +225,13 @@ Review translations by hand for completeness. The `i18n:check` command checks ca
 
 The root `package.json` includes scripts to keep locale files in sync:
 
-| Command | Description |
-| ------- | ----------- |
-| `pnpm i18n:check [locale]` | Compares `en-US.json` with the other locale files and reports missing or extra keys. You can filter by locale, for example `pnpm i18n:check de-DE`. |
-| `pnpm i18n:check:fix [locale]` | Adds missing keys to other locale files using the English source text from `en-US.json`. |
-| `pnpm i18n:report` | Scans `.ts` and `.tsx` files in the React app and reports missing keys, unused locale keys, and dynamic translation calls that static analysis cannot verify. |
-| `pnpm i18n:report:fix` | Removes unused keys from `en-US.json` and the other locale files. |
-| `pnpm i18n:schema` | Generates [`i18n/schema.json`](./i18n/schema.json) from `en-US.json` for editor and tooling validation. |
+| Command                           | Description                                                                                                                                                   |
+| --------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `bun run i18n:check [locale]`     | Compares `en-US.json` with the other locale files and reports missing or extra keys. You can filter by locale, for example `bun run i18n:check de-DE`.        |
+| `bun run i18n:check:fix [locale]` | Adds missing keys to other locale files using the English source text from `en-US.json`.                                                                      |
+| `bun run i18n:report`             | Scans `.ts` and `.tsx` files in the React app and reports missing keys, unused locale keys, and dynamic translation calls that static analysis cannot verify. |
+| `bun run i18n:report:fix`         | Removes unused keys from `en-US.json` and the other locale files.                                                                                             |
+| `bun run i18n:schema`             | Generates [`i18n/schema.json`](./i18n/schema.json) from `en-US.json` for editor and tooling validation.                                                       |
 
 #### Adding a new locale
 
@@ -223,7 +239,7 @@ The root `package.json` includes scripts to keep locale files in sync:
 2. Copy [`i18n/en-US.json`](./i18n/en-US.json) and translate the values.
 3. Register the locale in [`i18n/resources.ts`](./i18n/resources.ts) by updating `supportedLocales` and `resources`, and add it at the same position to `SUPPORTED_LOCALES` in [`apps/api/src/utils/supported-locales.ts`](./apps/api/src/utils/supported-locales.ts) (a unit test checks that both lists match).
 4. If the locale should be selectable in the UI, add it to the language picker in [`apps/web/src/routes/_layout/_authenticated/dashboard/settings/account/preferences.tsx`](./apps/web/src/routes/_layout/_authenticated/dashboard/settings/account/preferences.tsx).
-5. Run `pnpm i18n:check`, `pnpm i18n:report`, and `pnpm i18n:schema` before opening your PR.
+5. Run `bun run i18n:check`, `bun run i18n:report`, and `bun run i18n:schema` before opening your PR.
 
 #### Adding translations
 
@@ -255,7 +271,7 @@ t("projects:greeting", { name: userName });
 #### Contribution notes
 
 - If you change UI copy, update the locale files in the same PR
-- If you remove or rename translation keys, run `pnpm i18n:report:fix` to keep locale files clean
+- If you remove or rename translation keys, run `bun run i18n:report:fix` to keep locale files clean
 - If a locale is not fully translated yet, leaving the English source text as a placeholder is fine
 
 ### Project Structure

@@ -39,13 +39,21 @@ import {
 import type { DeviceCodeResponse, InstanceConfig } from "@/lib/api/types";
 import * as auth from "@/lib/auth";
 import { SelfHostedUnlock } from "@/features/sign-in/self-hosted-unlock";
+import { TwoFactorStep } from "@/features/sign-in/two-factor-step";
 import { reachableDeviceLink } from "@/lib/device-link";
 import { i18n } from "@/lib/i18n";
 import { hasSelfHostedUnlock } from "@/lib/purchases";
 import { usePrefs } from "@/lib/session";
 import { font, useColors } from "@/theme";
 
-type Step = "start" | "otp" | "device" | "apiKey" | "signUp" | "unlock";
+type Step =
+  | "start"
+  | "twoFactor"
+  | "otp"
+  | "device"
+  | "apiKey"
+  | "signUp"
+  | "unlock";
 
 const CODE_SLOTS = [0, 1, 2, 3, 4, 5];
 // The scheme from app.json; the web approval page links back here after approving.
@@ -72,6 +80,7 @@ export default function SignInScreen() {
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
   const [otpEmail, setOtpEmail] = useState("");
+  const [twoFactorCookie, setTwoFactorCookie] = useState<string | null>(null);
   const [deviceAttempt, setDeviceAttempt] = useState(0);
   const [locked, setLocked] = useState<{
     url: string;
@@ -175,7 +184,17 @@ export default function SignInScreen() {
                 setConfig(null);
               }}
               onSignIn={(email, password) =>
-                run(() => auth.signInWithPassword(serverUrl!, email, password))
+                run(async () => {
+                  const result = await auth.signInWithPassword(
+                    serverUrl!,
+                    email,
+                    password,
+                  );
+                  if (result.kind === "twoFactor") {
+                    setTwoFactorCookie(result.cookie);
+                    setStep("twoFactor");
+                  }
+                })
               }
               onCode={(email) => {
                 if (!email.trim()) {
@@ -202,6 +221,22 @@ export default function SignInScreen() {
                   void WebBrowser.openBrowserAsync(`${serverUrl}/auth/sign-up`);
                 else setStep("signUp");
               }}
+            />
+          ) : null}
+          {step === "twoFactor" && serverUrl && twoFactorCookie ? (
+            <TwoFactorStep
+              loading={loading}
+              error={error}
+              onVerify={(code, backup) =>
+                run(() =>
+                  auth.verifyTwoFactor(
+                    serverUrl,
+                    twoFactorCookie,
+                    code,
+                    backup,
+                  ),
+                )
+              }
             />
           ) : null}
           {step === "unlock" && locked ? (

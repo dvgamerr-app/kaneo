@@ -1,6 +1,7 @@
 import { startWebhookWorker } from "./admin/webhooks/start-webhook-worker";
 import { drainPasswordResetDeliveries } from "./utils/password-reset-delivery";
 import "./instrument";
+import { routeConsoleToLogger } from "./logger";
 import { dirname } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { serve } from "@hono/node-server";
@@ -59,6 +60,7 @@ import type { ApiEnvironment, AppEnvironment } from "./api-environment";
 import { registerAuthenticatedRoutes } from "./authenticated-routes";
 import { registerPublicAssetRoutes } from "./public-asset-routes";
 import { registerPublicRoutes } from "./public-routes";
+import { sharedWikiRoutes, wikiLocationRoutes } from "./wiki/shared-routes";
 import { authenticatedApiMiddleware } from "./utils/authenticated-api-middleware";
 import { registerWebSocketRoutes } from "./ws/routes";
 
@@ -189,6 +191,7 @@ export function createApp() {
     },
   );
 
+  api.route("/public/wiki", sharedWikiRoutes);
   const { publicProjectApi, invitationPublicApi, tangledWebhookApi } =
     registerPublicRoutes(api);
 
@@ -370,6 +373,7 @@ export function createApp() {
   api.route("/", mcpRoutes);
 
   api.use("*", authenticatedApiMiddleware);
+  api.route("/wiki-location", wikiLocationRoutes);
 
   const authenticatedRoutes = registerAuthenticatedRoutes(api);
 
@@ -516,6 +520,7 @@ const isMainModule =
   import.meta.url === pathToFileURL(entrypoint).href;
 
 if (isMainModule) {
+  routeConsoleToLogger();
   void startServer(injectWebSocket);
 }
 

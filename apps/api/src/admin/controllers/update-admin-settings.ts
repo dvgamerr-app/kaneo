@@ -103,6 +103,7 @@ async function updateAdminSettings(
 
     const next = {
       instanceName,
+      wikiEnabled: input.wikiEnabled,
       registrationEnabled: input.registrationEnabled,
       passwordRegistrationEnabled: input.passwordRegistrationEnabled,
       requireEmailVerification: input.requireEmailVerification,
@@ -123,6 +124,7 @@ async function updateAdminSettings(
       .update(instanceSettingsTable)
       .set({
         instanceName,
+        wikiEnabled: input.wikiEnabled,
         registrationEnabled: input.registrationEnabled,
         passwordRegistrationEnabled: input.passwordRegistrationEnabled,
         requireEmailVerification: input.requireEmailVerification,

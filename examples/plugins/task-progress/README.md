@@ -4,24 +4,24 @@ An example Kaneo plugin that tracks a percent value (0 to 100) on every task. It
 
 ## What it shows
 
-| File | What it demonstrates |
-|---|---|
-| `src/index.ts` | The typed factory. Operators call `taskProgress({ autoComplete: true })` in `kaneo.config.ts`, and the Zod schema validates the options at boot. |
-| `src/server.ts` | `defineServer()` with a workspace setting (`doneStatus`), guarded routes, per-workspace storage and event handlers. |
-| `src/server/` | The routes and events, split into small modules. |
-| `src/web.tsx` | `defineWeb()` with a project view, a task panel and en-US translations. |
-| `src/web/` | React components and TanStack Query hooks that call the plugin's routes through `usePluginApi()`. |
-| `src/web.css` | Plain CSS that uses Kaneo's CSS variables, so the plugin follows light and dark mode. Class names start with `ktp-`. |
+| File            | What it demonstrates                                                                                                                             |
+| --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `src/index.ts`  | The typed factory. Operators call `taskProgress({ autoComplete: true })` in `kaneo.config.ts`, and the Zod schema validates the options at boot. |
+| `src/server.ts` | `defineServer()` with a workspace setting (`doneStatus`), guarded routes, per-workspace storage and event handlers.                              |
+| `src/server/`   | The routes and events, split into small modules.                                                                                                 |
+| `src/web.tsx`   | `defineWeb()` with a project view, a task panel and en-US translations.                                                                          |
+| `src/web/`      | React components and TanStack Query hooks that call the plugin's routes through `usePluginApi()`.                                                |
+| `src/web.css`   | Plain CSS that uses Kaneo's CSS variables, so the plugin follows light and dark mode. Class names start with `ktp-`.                             |
 
 ### Server
 
 Routes live under `/api/plugins/kaneo-plugin-task-progress`. The id comes from the package name.
 
-| Route | Guard | Response |
-|---|---|---|
-| `GET /projects/:projectId/progress` | `task: ["read"]` on the project | `{ progress: { [taskId]: number } }` |
-| `GET /projects/:projectId/tasks/:taskId/progress` | `task: ["read"]` on the task | `{ value: number }` |
-| `PUT /projects/:projectId/tasks/:taskId/progress` | `task: ["update"]` on the task | `{ value: number }`, or `400` unless the body is `{ value }` with a whole number from 0 to 100 |
+| Route                                             | Guard                           | Response                                                                                       |
+| ------------------------------------------------- | ------------------------------- | ---------------------------------------------------------------------------------------------- |
+| `GET /projects/:projectId/progress`               | `task: ["read"]` on the project | `{ progress: { [taskId]: number } }`                                                           |
+| `GET /projects/:projectId/tasks/:taskId/progress` | `task: ["read"]` on the task    | `{ value: number }`                                                                            |
+| `PUT /projects/:projectId/tasks/:taskId/progress` | `task: ["update"]` on the task  | `{ value: number }`, or `400` unless the body is `{ value }` with a whole number from 0 to 100 |
 
 Values are stored under `progress:<projectId>:<taskId>`. The plugin also reacts to events:
 
@@ -53,13 +53,13 @@ dist/web/index.css   styles for the web entry
 From the repository root:
 
 ```bash
-pnpm install
-pnpm --filter @kaneo/plugin-sdk --filter @kaneo/config build
-pnpm --filter kaneo-plugin-task-progress build
-KANEO_CONFIG="$PWD/examples/instance/kaneo.config.ts" pnpm dev
+bun install
+bun run --filter @kaneo/plugin-sdk --filter @kaneo/config build
+bun run --filter kaneo-plugin-task-progress build
+KANEO_CONFIG="$PWD/examples/instance/kaneo.config.ts" bun run dev
 ```
 
-If `kaneo-plugin` is not found on a fresh clone, run `pnpm install` once more after building the SDK so pnpm links its binary.
+If `kaneo-plugin` is not found on a fresh clone, run `bun install` once more after building the SDK so Bun links its binary.
 
 Then, in Kaneo:
 
@@ -70,7 +70,7 @@ Then, in Kaneo:
 Rebuild on every change with:
 
 ```bash
-pnpm --filter kaneo-plugin-task-progress exec kaneo-plugin build --watch
+bun run --filter kaneo-plugin-task-progress kaneo-plugin build --watch
 ```
 
 Restart the API after a server change. The web entry is picked up on the next page load.

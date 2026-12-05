@@ -1,4 +1,5 @@
 import { readClientIp } from "./utils/client-ip";
+import { logger } from "./logger";
 import { deleteNativeWorkspace } from "./workspace/lifecycle/delete-native-workspace";
 import {
   revokeApiKeyConnections,
@@ -41,6 +42,7 @@ import {
   magicLink,
   openAPI,
   organization,
+  twoFactor,
 } from "better-auth/plugins";
 import type { AccessControl } from "better-auth/plugins/access";
 import type { UserWithAnonymous } from "better-auth/plugins/anonymous";
@@ -319,6 +321,13 @@ export const auth = betterAuth({
   baseURL: baseURLWithoutPath,
   trustedOrigins,
   secret: authSecret,
+  // Better Auth prints its own timestamp and colors; route through pino instead.
+  logger: {
+    log: (level, message, ...args) =>
+      logger[level](
+        [`[Better Auth] ${message}`, ...args.map(String)].join(" "),
+      ),
+  },
   basePath: "/api/auth",
   database: authDatabaseAdapter({
     provider: "pg",
@@ -336,6 +345,7 @@ export const auth = betterAuth({
       teamMember: schema.teamMemberTable,
       apikey: schema.apikeyTable,
       deviceCode: schema.deviceCodeTable,
+      twoFactor: schema.twoFactorTable,
     },
   }),
   user: {
@@ -431,6 +441,8 @@ export const auth = betterAuth({
         ]
       : []),
     lastLoginMethod(),
+    // Authenticator-app (TOTP) second factor for password sign-in, enabled per user from the profile.
+    twoFactor({ issuer: "Kaneo" }),
     magicLink({
       disableSignUp: isPasswordRegistrationDisabledByEnv,
       sendMagicLink: async ({ email, url }, ctx) => {

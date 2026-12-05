@@ -12,12 +12,23 @@ export default defineConfig({
         cache: false,
       },
       "compile:lib": {
-        command: "node scripts/build-lib.mjs",
+        command: "tsc -p tsconfig.build.json",
         dependsOn: [
           { task: "build", from: ["dependencies", "devDependencies"] },
         ],
-        // Concurrent cache restores can remove or partially unpack shared outputs.
-        cache: false,
+        cache: {
+          input: [
+            "src/**",
+            "tsconfig.build.json",
+            {
+              pattern: "packages/typescript-config/base.json",
+              base: "workspace",
+            },
+            "package.json",
+            { pattern: "bun.lock", base: "workspace" },
+          ],
+          output: ["dist/**", "!dist/cli/**"],
+        },
       },
       "check:types": {
         command: "tsc -p tsconfig.json",

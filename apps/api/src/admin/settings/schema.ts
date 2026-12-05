@@ -12,6 +12,9 @@ export const updateInstanceSettingsBody = z
       description:
         "Shown in page titles and email headers and subjects. Empty or null restores Kaneo.",
     }),
+    wikiEnabled: z.boolean().optional().openapi({
+      description: "Allow workspaces to enable Wiki.",
+    }),
     registrationEnabled: z.boolean().optional().openapi({
       description:
         "When false, only people with a valid invitation can create an account. Locked when `DISABLE_REGISTRATION=true`.",
@@ -53,6 +56,7 @@ export const instanceSettingsSchema = z
     instanceUrl: z.string().nullable().openapi({
       description: "The web app URL from `KANEO_CLIENT_URL`. Read-only.",
     }),
+    wikiEnabled: z.boolean(),
     registrationEnabled: z.boolean(),
     passwordRegistrationEnabled: z.boolean(),
     requireEmailVerification: z.boolean(),

@@ -1,3 +1,4 @@
+import { join, resolve } from "node:path";
 import { describe, expect, it } from "vite-plus/test";
 import { findConfigPath } from "./find-config-path.js";
 import { PluginLoadError } from "../load-error.js";
@@ -9,18 +10,18 @@ describe("findConfigPath", () => {
     expect(
       findConfigPath({
         configEnv: "../config/kaneo.config.ts",
-        cwd: "/srv/kaneo/app",
-        exists: existing(["/srv/kaneo/config/kaneo.config.ts"]),
+        cwd: resolve("/srv/kaneo/app"),
+        exists: existing([resolve("/srv/kaneo/config/kaneo.config.ts")]),
       }),
-    ).toBe("/srv/kaneo/config/kaneo.config.ts");
+    ).toBe(resolve("/srv/kaneo/config/kaneo.config.ts"));
   });
 
   it("fails when KANEO_CONFIG points to a missing file", () => {
     let thrown: unknown;
     try {
       findConfigPath({
-        configEnv: "/missing/kaneo.config.ts",
-        exists: existing(["/kaneo/kaneo.config.ts"]),
+        configEnv: resolve("/missing/kaneo.config.ts"),
+        exists: existing([join("/kaneo", "kaneo.config.ts")]),
       });
     } catch (error) {
       thrown = error;
@@ -28,7 +29,7 @@ describe("findConfigPath", () => {
     expect(thrown).toBeInstanceOf(PluginLoadError);
     expect((thrown as PluginLoadError).stage).toBe("config");
     expect((thrown as PluginLoadError).message).toContain(
-      "/missing/kaneo.config.ts",
+      resolve("/missing/kaneo.config.ts"),
     );
   });
 
@@ -36,15 +37,21 @@ describe("findConfigPath", () => {
     expect(
       findConfigPath({
         configEnv: "",
-        exists: existing(["/kaneo/kaneo.config.js", "/kaneo/kaneo.config.mjs"]),
+        exists: existing([
+          join("/kaneo", "kaneo.config.js"),
+          join("/kaneo", "kaneo.config.mjs"),
+        ]),
       }),
-    ).toBe("/kaneo/kaneo.config.js");
+    ).toBe(join("/kaneo", "kaneo.config.js"));
     expect(
       findConfigPath({
         configEnv: undefined,
-        exists: existing(["/kaneo/kaneo.config.ts", "/kaneo/kaneo.config.js"]),
+        exists: existing([
+          join("/kaneo", "kaneo.config.ts"),
+          join("/kaneo", "kaneo.config.js"),
+        ]),
       }),
-    ).toBe("/kaneo/kaneo.config.ts");
+    ).toBe(join("/kaneo", "kaneo.config.ts"));
   });
 
   it("returns null when there is no config", () => {

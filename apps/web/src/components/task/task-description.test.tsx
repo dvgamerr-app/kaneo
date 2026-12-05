@@ -31,9 +31,6 @@ function inert(name: string) {
 vi.mock("./extensions/shiki-code-block", () => ({
   ShikiCodeBlock: inert("shikiCodeBlockStub"),
 }));
-vi.mock("./extensions/mermaid-block", () => ({
-  MermaidBlock: inert("mermaidBlockStub"),
-}));
 vi.mock("./extensions/embed-block", () => ({
   EmbedBlock: inert("embedBlockStub"),
 }));

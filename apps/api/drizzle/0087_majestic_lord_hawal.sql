@@ -1,0 +1,1 @@
+ALTER TABLE "workspace_wiki_page" ADD COLUMN "cover_position" integer DEFAULT 50 NOT NULL;

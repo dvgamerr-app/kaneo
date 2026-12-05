@@ -7,9 +7,9 @@ The docs are authored in MDX and rendered by Mintlify. `docs.json` owns navigati
 From `apps/docs`:
 
 ```bash
-pnpm dlx mint dev
-pnpm dlx mint validate
-pnpm dlx mint broken-links
+bunx mint dev
+bunx mint validate
+bunx mint broken-links
 ```
 
 The preview runs at `http://localhost:3000`. Use `--port 3107` if that port is busy. Search in the local preview may require a Mintlify login.

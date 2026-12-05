@@ -10,7 +10,7 @@ lists affected versions through 4.2.0 and no patched version. The official npm
 4.3.0 release still permits the reported stale-cookie reuse. A version-only
 upgrade therefore does not establish that the behavior is fixed.
 
-The checked-in pnpm patch requires `public` to store shared cookie responses.
+The checked-in Bun patch requires `public` to store shared cookie responses.
 Neither `immutable`, `s-maxage`, nor `must-revalidate` enables cookie sharing.
 Authorization keeps the library's separate sharing rules. This is a
 local hardening policy: RFC 9111 section 7.3 allows caching Set-Cookie responses,
@@ -25,14 +25,13 @@ new response restrictions and cookies from 304 headers; an ineligible or
 mismatched response cannot authorize replay of an old body. An invalid 304 now
 fails closed and may require an unconditional retry by the caller.
 
-Both installed consumers (got 11/cacheable-request 7 and got 12/cacheable-request
-10) receive the same patch. Got disables caching by default, so dependency
+Both installed consumers (got 11/cacheable-request 7 and got 12/cacheable-request 10) receive the same patch. Got disables caching by default, so dependency
 presence alone does not establish a reachable shared cache in the BrowserStack
 SDK. Tests deliberately enable or exercise cache policies using synthetic data.
 
 Compare future releases against the
 [upstream 4.3.0 source](https://github.com/kornelski/http-cache-semantics/blob/b1d4bd682fbab0252985de45219f4e7497c0067c/index.js)
-and run `pnpm test:security` before removing or rebasing the patch. Do not remove
+and run `bun run test:security` before removing or rebasing the patch. Do not remove
 it solely because an advisory's version range no longer matches.
 
 ## basic-ftp 6.2.3

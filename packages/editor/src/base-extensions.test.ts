@@ -54,6 +54,20 @@ afterEach(() => {
 });
 
 describe("createBaseExtensions", () => {
+  it("keeps Wiki row colors, resized columns and cell contents when reopening Markdown", () => {
+    editor = new Editor({
+      extensions: createBaseExtensions({ placeholder: "", wikiTables: true }),
+    });
+    editor.commands.setContent(
+      '<table><tbody><tr data-wiki-color="blue"><td colwidth="160"><p><strong>Service</strong></p></td></tr></tbody></table>',
+    );
+    const before = editor.getJSON();
+    const markdown = editor.getMarkdown();
+    expect(markdown).toContain('data-wiki-color="blue"');
+    expect(markdown).toContain('colwidth="160"');
+    editor.commands.setContent(markdown, { contentType: "markdown" });
+    expect(editor.getJSON()).toEqual(before);
+  });
   it("round-trips Kaneo markdown without changes", () => {
     const instance = createEditor();
     instance.commands.setContent(MARKDOWN, { contentType: "markdown" });

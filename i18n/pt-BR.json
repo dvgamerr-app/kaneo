@@ -169,6 +169,164 @@
 				"placeholder": "Cole ou digite um link…",
 				"apply": "Aplicar link",
 				"remove": "Remover link"
+			},
+			"codeBlock": {
+				"copy": "Copy",
+				"noLanguage": "No languages found",
+				"render": "Render",
+				"searchLanguage": "Search languages",
+				"showSource": "Show source"
+			}
+		},
+		"wiki": {
+			"addChild": "New subpage",
+			"addChildTo": "Add a subpage to {{title}}",
+			"conflict": "This page changed elsewhere. Copy your edits before loading the latest page.",
+			"contentTooLong": "This page exceeds the 250,000 character limit.",
+			"createError": "Couldn’t create the page. Try again.",
+			"disabled": "Wiki is turned off for this workspace.",
+			"discardDraft": "Discard your changes and load the latest page?",
+			"emptyDescription": "Create a page for notes, guides, and decisions in this workspace.",
+			"instanceDisabled": "Wiki is turned off in server settings.",
+			"leaveUnsaved": "Leave this page and discard unsaved changes?",
+			"loadError": "Couldn’t load the Wiki.",
+			"loading": "Loading Wiki…",
+			"newPage": "New page",
+			"noAccess": "You don’t have access to this Wiki.",
+			"noPages": "No pages yet.",
+			"pageMissing": "This page couldn’t be found in this project.",
+			"pages": "Pages",
+			"pageTitle": "Page title",
+			"placeholder": "Start writing, or type / for blocks…",
+			"reloadPage": "Load latest page",
+			"retry": "Try again",
+			"save": "Save",
+			"saved": "Saved",
+			"saveError": "Couldn’t save this page. Your changes are still here.",
+			"saving": "Saving…",
+			"selectPage": "Choose a page from the list.",
+			"serverSetting": "Allow Wiki",
+			"serverSettingDescription": "Let workspace managers enable Wiki for their workspace.",
+			"settingsError": "Couldn’t update the Wiki setting.",
+			"title": "Wiki",
+			"unsaved": "Unsaved changes",
+			"untitled": "Untitled",
+			"workspaceSetting": "Enable Wiki",
+			"workspaceSettingDescription": "Allow this workspace to create and access Wiki pages.",
+			"actionError": "Couldn’t update the Wiki page.",
+			"collapsePage": "Collapse {{title}}",
+			"deleteDescription": "Delete {{title}} from the Wiki?",
+			"deletePage": "Delete page?",
+			"expandPage": "Expand {{title}}",
+			"hasChildren": "Move or delete the nested pages first.",
+			"move": "Move",
+			"moveDescription": "Choose a new location for {{title}}.",
+			"movePage": "Move page",
+			"new": "New",
+			"newFolder": "New folder",
+			"pageActions": "Page actions",
+			"pagesAndFolders": "Pages and folders",
+			"parentPage": "Parent page",
+			"recent": "Recently updated",
+			"toggleTree": "Toggle Wiki pages",
+			"untitledFolder": "Untitled folder",
+			"wikiActions": "Wiki actions",
+			"addBlock": "Add block",
+			"projectTitle": "Project Wiki",
+			"currentOwner": "Current owner",
+			"editProperties": "Edit page properties",
+			"icon": "Icon",
+			"noTags": "No tags",
+			"owner": "Owner",
+			"tags": "Tags",
+			"unassigned": "Unassigned",
+			"copied": "Copied to the clipboard",
+			"copyFailed": "Couldn't copy to the clipboard.",
+			"copyPageId": "Copy page ID",
+			"copyPageTitle": "Copy page title",
+			"deletePageAction": "Delete page",
+			"addCover": "Add cover",
+			"clearRow": "Clear row contents",
+			"copyPublic": "Copy public link",
+			"dragBlock": "Drag block",
+			"duplicateRow": "Duplicate row",
+			"publishCopy": "Publish and copy public link",
+			"rowActions": "Row actions",
+			"stopSharing": "Stop sharing",
+			"rowColor": "Row color",
+			"rowColors": {
+				"amber": "Amber",
+				"blue": "Blue",
+				"default": "Default",
+				"green": "Green",
+				"rose": "Rose"
+			},
+			"searchRowActions": "Search row actions…",
+			"createTag": "Create",
+			"iconPicker": {
+				"color": "Icon color",
+				"colors": {
+					"blue": "Blue",
+					"brown": "Brown",
+					"gray": "Gray",
+					"green": "Green",
+					"orange": "Orange",
+					"pink": "Pink",
+					"purple": "Purple",
+					"red": "Red",
+					"yellow": "Yellow"
+				},
+				"emoji": "Emoji",
+				"filter": "Filter…",
+				"icons": "Icons",
+				"noResults": "No results",
+				"random": "Random",
+				"remove": "Remove"
+			},
+			"more": "More",
+			"noPeopleIn": "No matches in {{workspace}}",
+			"noTagOptions": "No other tags yet",
+			"people": "People",
+			"removeOwner": "Remove owner",
+			"removeTag": "Remove {{tag}}",
+			"searchPeople": "Search for a person…",
+			"searchTags": "Search or create a tag…",
+			"selectOrCreateTag": "Select an option or create one",
+			"tagLimit": "A page can have up to 16 tags.",
+			"linkExpired": {
+				"description": "The owner stopped sharing this page, or it hasn’t been shared yet. Ask them for a new link.",
+				"home": "Go to Kaneo",
+				"title": "This link has expired"
+			},
+			"coverPicker": {
+				"by": "by {{name}}",
+				"change": "Change",
+				"more": "Load more",
+				"remove": "Remove",
+				"search": "Search for an image…",
+				"unsplash": "Unsplash",
+				"unsplashError": "Couldn't load photos from Unsplash. Try again later.",
+				"upload": "Upload",
+				"uploadFile": "Upload an image",
+				"uploadHint": "PNG, JPEG, WebP or GIF, up to 5 MiB. Wide images look best.",
+				"cancel": "Cancel",
+				"dragHint": "Drag the image to reposition",
+				"reposition": "Reposition",
+				"savePosition": "Save position"
+			},
+			"children": {
+				"bottom": "Below content",
+				"label": "List title",
+				"left": "Left of content",
+				"move": "Drag to move the list",
+				"options": "List options",
+				"position": "Position",
+				"right": "Right of content",
+				"sort": "Sort by",
+				"sortManual": "Manual order",
+				"sortTitle": "Title (A–Z)",
+				"sortUpdated": "Recently updated",
+				"top": "Above content"
 			}
 		}
 	},
@@ -573,6 +731,17 @@
 				"description": "Você voltará para cá logo em seguida para revisá-lo.",
 				"submit": "Entrar"
 			}
+		},
+		"twoFactor": {
+			"back": "Back to sign in",
+			"backupDescription": "Enter one of your backup codes. Each code works once.",
+			"backupLabel": "Backup code",
+			"description": "Enter the 6-digit code from your authenticator app.",
+			"invalidCode": "That code didn't work. Try again.",
+			"label": "Authentication code",
+			"useAuthenticator": "Use your authenticator app",
+			"useBackup": "Use a backup code",
+			"verify": "Verify"
 		}
 	},
 	"settings": {
@@ -618,7 +787,28 @@
 				"title": "Excluir conta",
 				"sessionTooOld": "Para segurança, faça logout e faça login novamente antes de excluir sua conta."
 			},
-			"emailHint": "Você entra com este endereço."
+			"emailHint": "Você entra com este endereço.",
+			"twoFactor": {
+				"backupCodes": "Backup codes",
+				"backupHint": "Save these somewhere safe. Each one works once if you lose your device.",
+				"continue": "Continue",
+				"description": "Ask for a code from an authenticator app when you sign in with your password.",
+				"disable": "Disable",
+				"disableDescription": "Enter your password to confirm. Your account will be protected by your password alone.",
+				"disabledToast": "Two-factor authentication is off",
+				"disableTitle": "Turn off two-factor authentication?",
+				"enable": "Enable",
+				"enabledDescription": "On. You'll need a code from your authenticator app to sign in with your password.",
+				"enabledToast": "Two-factor authentication is on",
+				"enterCode": "Authentication code",
+				"error": "Couldn't update two-factor authentication.",
+				"passwordDescription": "Enter your password to continue.",
+				"qrAlt": "QR code for your authenticator app",
+				"scanDescription": "Scan the QR code with an authenticator app, then enter the code it shows.",
+				"sectionTitle": "Security",
+				"setupTitle": "Set up two-factor authentication",
+				"title": "Two-factor authentication"
+			}
 		},
 		"notificationsPage": {
 			"pageTitle": "Notificações",
@@ -3366,9 +3556,6 @@
 					"addRowAfter": "Inserir linha abaixo",
 					"deleteRow": "Excluir linha",
 					"deleteTable": "Excluir tabela"
-				},
-				"mermaid": {
-					"renderFailed": "Diagrama Mermaid não pôde ser renderizado"
 				}
 			},
 			"importedFrom": "Importado de {{source}}",
@@ -3526,9 +3713,6 @@
 						"onlyYoutube": "Somente links do YouTube podem ser incorporados."
 					},
 					"onlyYoutubeInline": "Somente URLs do YouTube podem ser incorporadas. Use o modo de link."
-				},
-				"mermaid": {
-					"renderFailed": "Não foi possível renderizar o diagrama Mermaid"
 				},
 				"image": {
 					"large": "Grande",
@@ -5160,6 +5344,16 @@
 				"restore": "Restore purchase",
 				"title": "Connect your own server",
 				"unavailable": "Purchases aren't available right now. Try again later."
+			},
+			"twoFactor": {
+				"backupLabel": "Backup code",
+				"backupMessage": "Enter one of your backup codes. Each code works once.",
+				"label": "Authentication code",
+				"message": "Enter the 6-digit code from your authenticator app.",
+				"title": "Two-factor authentication",
+				"useAuthenticator": "Use your authenticator app",
+				"useBackup": "Use a backup code",
+				"verify": "Verify"
 			}
 		},
 		"taskDetail": {

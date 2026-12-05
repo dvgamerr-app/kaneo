@@ -84,10 +84,10 @@ npx -y @kaneo/mcp install --target cursor-user -y --api-url https://kaneo.exampl
 
 Or set it via environment variable:
 
-| Variable | Description |
-| --- | --- |
-| `KANEO_API_URL` | Kaneo API base URL. Default: `http://localhost:1337`. A trailing `/api` is accepted and normalized. |
-| `KANEO_MCP_CLIENT_ID` | Device auth client ID. Default: `kaneo-mcp`. |
+| Variable              | Description                                                                                         |
+| --------------------- | --------------------------------------------------------------------------------------------------- |
+| `KANEO_API_URL`       | Kaneo API base URL. Default: `http://localhost:1337`. A trailing `/api` is accepted and normalized. |
+| `KANEO_MCP_CLIENT_ID` | Device auth client ID. Default: `kaneo-mcp`.                                                        |
 
 If you override `KANEO_MCP_CLIENT_ID`, make sure it is included in [`DEVICE_AUTH_CLIENT_IDS`](/core/installation/environment-variables).
 
@@ -140,6 +140,6 @@ npx -y @kaneo/mcp serve
 When running from source in this monorepo:
 
 ```bash
-pnpm --filter @kaneo/mcp run build
-pnpm --filter @kaneo/mcp run start
+bun run --filter @kaneo/mcp build
+bun run --filter @kaneo/mcp start
 ```

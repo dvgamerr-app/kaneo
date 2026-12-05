@@ -1,0 +1,151 @@
+diff --git a/android/build.gradle b/android/build.gradle
+index 7e75f617edd1541f745177898a05a8f60c3676b7..8a8f65380ceaf56c820bcad808981dcbbaf33e69 100644
+--- a/android/build.gradle
++++ b/android/build.gradle
+@@ -20,10 +20,10 @@ android {
+ 
+ dependencies {
+   api 'commons-codec:commons-codec:1.10'
+-  api 'commons-io:commons-io:1.4'
++  api 'commons-io:commons-io:2.22.0'
+   api 'com.squareup.okhttp3:okhttp:4.9.2'
+   api 'com.squareup.okhttp3:okhttp-urlconnection:4.9.2'
+-  api 'com.squareup.okio:okio:2.9.0'
++  api 'com.squareup.okio:okio:3.4.0'
+   api "androidx.documentfile:documentfile:1.1.0"
+   implementation 'com.facebook.react:react-android'
+ 
+diff --git a/local-maven-repo/host/exp/exponent/expo.modules.filesystem/58.0.16/expo.modules.filesystem-58.0.16.module b/local-maven-repo/host/exp/exponent/expo.modules.filesystem/58.0.16/expo.modules.filesystem-58.0.16.module
+index 2403970ee5fae26d3359b387396a3a5343756143..65441f3bc927281a948a0c61d496110f88bee2ea 100644
+--- a/local-maven-repo/host/exp/exponent/expo.modules.filesystem/58.0.16/expo.modules.filesystem-58.0.16.module
++++ b/local-maven-repo/host/exp/exponent/expo.modules.filesystem/58.0.16/expo.modules.filesystem-58.0.16.module
+@@ -34,7 +34,7 @@
+           "group": "commons-io",
+           "module": "commons-io",
+           "version": {
+-            "requires": "1.4"
++            "requires": "2.22.0"
+           }
+         },
+         {
+@@ -55,7 +55,7 @@
+           "group": "com.squareup.okio",
+           "module": "okio",
+           "version": {
+-            "requires": "2.9.0"
++            "requires": "3.4.0"
+           }
+         },
+         {
+@@ -116,7 +116,7 @@
+           "group": "commons-io",
+           "module": "commons-io",
+           "version": {
+-            "requires": "1.4"
++            "requires": "2.22.0"
+           }
+         },
+         {
+@@ -137,7 +137,7 @@
+           "group": "com.squareup.okio",
+           "module": "okio",
+           "version": {
+-            "requires": "2.9.0"
++            "requires": "3.4.0"
+           }
+         },
+         {
+diff --git a/local-maven-repo/host/exp/exponent/expo.modules.filesystem/58.0.16/expo.modules.filesystem-58.0.16.module.md5 b/local-maven-repo/host/exp/exponent/expo.modules.filesystem/58.0.16/expo.modules.filesystem-58.0.16.module.md5
+index eb0063234141f39c3241c77bd2f01d845f854bc6..74211a480186854cb05b20fdf8b0fb7593234468 100644
+--- a/local-maven-repo/host/exp/exponent/expo.modules.filesystem/58.0.16/expo.modules.filesystem-58.0.16.module.md5
++++ b/local-maven-repo/host/exp/exponent/expo.modules.filesystem/58.0.16/expo.modules.filesystem-58.0.16.module.md5
+@@ -1 +1 @@
+-04182fdcf076019638d721daf5a45146
+\ No newline at end of file
++24338c78ac47795d9c0760c6f2615561
+\ No newline at end of file
+diff --git a/local-maven-repo/host/exp/exponent/expo.modules.filesystem/58.0.16/expo.modules.filesystem-58.0.16.module.sha1 b/local-maven-repo/host/exp/exponent/expo.modules.filesystem/58.0.16/expo.modules.filesystem-58.0.16.module.sha1
+index 1530062235eab4e4012e4fc8fc8ad86a9b28aed8..cccaab8dc7343c0cf3f3d7f8b0e9dd52ae79f602 100644
+--- a/local-maven-repo/host/exp/exponent/expo.modules.filesystem/58.0.16/expo.modules.filesystem-58.0.16.module.sha1
++++ b/local-maven-repo/host/exp/exponent/expo.modules.filesystem/58.0.16/expo.modules.filesystem-58.0.16.module.sha1
+@@ -1 +1 @@
+-5e9400b9325f03270d7c1c7069a853384ad4a6c4
+\ No newline at end of file
++77d5b8b3b39081cf3bd970d391dcd2877ec640b7
+\ No newline at end of file
+diff --git a/local-maven-repo/host/exp/exponent/expo.modules.filesystem/58.0.16/expo.modules.filesystem-58.0.16.module.sha256 b/local-maven-repo/host/exp/exponent/expo.modules.filesystem/58.0.16/expo.modules.filesystem-58.0.16.module.sha256
+index 806b077070e4027d02b296f99cec73cfd901646a..a9755c56808e67173e3fb77281942cc0994c2988 100644
+--- a/local-maven-repo/host/exp/exponent/expo.modules.filesystem/58.0.16/expo.modules.filesystem-58.0.16.module.sha256
++++ b/local-maven-repo/host/exp/exponent/expo.modules.filesystem/58.0.16/expo.modules.filesystem-58.0.16.module.sha256
+@@ -1 +1 @@
+-686e7740ace9c2dff5e93f9b406081fef5ce421f24919a768b41d2e1cfe4961b
+\ No newline at end of file
++e76462f4722ec61e0cab6be23cdcb10caee2c873b093472de48db5d03ac37d98
+\ No newline at end of file
+diff --git a/local-maven-repo/host/exp/exponent/expo.modules.filesystem/58.0.16/expo.modules.filesystem-58.0.16.module.sha512 b/local-maven-repo/host/exp/exponent/expo.modules.filesystem/58.0.16/expo.modules.filesystem-58.0.16.module.sha512
+index 268aa3e1e86f97ed485348bb726402fed4448129..3508340e7eb4066c2dbae7f1fd8987aca653232c 100644
+--- a/local-maven-repo/host/exp/exponent/expo.modules.filesystem/58.0.16/expo.modules.filesystem-58.0.16.module.sha512
++++ b/local-maven-repo/host/exp/exponent/expo.modules.filesystem/58.0.16/expo.modules.filesystem-58.0.16.module.sha512
+@@ -1 +1 @@
+-57c893f79a42bf8da8323347ea8d51a1485f8918e5a86a40a57b9e0d0bbe075513fc73900f7f71d2e8a1db9c0c3c18cf2257032250786c4f6135f0e111956eba
+\ No newline at end of file
++13db2065f14aff8facef4a3351e22c01e4deb89952b33d14abda8e1fc6f937581d994b647bca688501c8fa9f5a9b97856f0b458c9783158cf91f0b114b1ea1e3
+\ No newline at end of file
+diff --git a/local-maven-repo/host/exp/exponent/expo.modules.filesystem/58.0.16/expo.modules.filesystem-58.0.16.pom b/local-maven-repo/host/exp/exponent/expo.modules.filesystem/58.0.16/expo.modules.filesystem-58.0.16.pom
+index 6da75711c166c3bdbc0077d3b6fea7026825169f..cd0faeda0b6809ca7dac96320bd26d6f13b26e08 100644
+--- a/local-maven-repo/host/exp/exponent/expo.modules.filesystem/58.0.16/expo.modules.filesystem-58.0.16.pom
++++ b/local-maven-repo/host/exp/exponent/expo.modules.filesystem/58.0.16/expo.modules.filesystem-58.0.16.pom
+@@ -46,7 +46,7 @@
+     <dependency>
+       <groupId>commons-io</groupId>
+       <artifactId>commons-io</artifactId>
+-      <version>1.4</version>
++      <version>2.22.0</version>
+       <scope>compile</scope>
+     </dependency>
+     <dependency>
+@@ -64,7 +64,7 @@
+     <dependency>
+       <groupId>com.squareup.okio</groupId>
+       <artifactId>okio</artifactId>
+-      <version>2.9.0</version>
++      <version>3.4.0</version>
+       <scope>compile</scope>
+     </dependency>
+     <dependency>
+diff --git a/local-maven-repo/host/exp/exponent/expo.modules.filesystem/58.0.16/expo.modules.filesystem-58.0.16.pom.md5 b/local-maven-repo/host/exp/exponent/expo.modules.filesystem/58.0.16/expo.modules.filesystem-58.0.16.pom.md5
+index 45c0867d74a3574f5adb92450e737041e819c893..8d14da98ca8abf17d349d82a5f8f1cae4e30542e 100644
+--- a/local-maven-repo/host/exp/exponent/expo.modules.filesystem/58.0.16/expo.modules.filesystem-58.0.16.pom.md5
++++ b/local-maven-repo/host/exp/exponent/expo.modules.filesystem/58.0.16/expo.modules.filesystem-58.0.16.pom.md5
+@@ -1 +1 @@
+-6099b04b080dbe5650006452e6ebe681
+\ No newline at end of file
++99116b41ac7ca30443c5b3f57a577b58
+\ No newline at end of file
+diff --git a/local-maven-repo/host/exp/exponent/expo.modules.filesystem/58.0.16/expo.modules.filesystem-58.0.16.pom.sha1 b/local-maven-repo/host/exp/exponent/expo.modules.filesystem/58.0.16/expo.modules.filesystem-58.0.16.pom.sha1
+index db40726059cffbf70e31fc0a6048c3bf1804c58f..4f8567afc7632406110c560c28ac98e9111cce4d 100644
+--- a/local-maven-repo/host/exp/exponent/expo.modules.filesystem/58.0.16/expo.modules.filesystem-58.0.16.pom.sha1
++++ b/local-maven-repo/host/exp/exponent/expo.modules.filesystem/58.0.16/expo.modules.filesystem-58.0.16.pom.sha1
+@@ -1 +1 @@
+-382cbf32ce745e2a018adb75ccaba767a24257f3
+\ No newline at end of file
++9e2edbf6a1b79756afd146471a473356d0a5a72e
+\ No newline at end of file
+diff --git a/local-maven-repo/host/exp/exponent/expo.modules.filesystem/58.0.16/expo.modules.filesystem-58.0.16.pom.sha256 b/local-maven-repo/host/exp/exponent/expo.modules.filesystem/58.0.16/expo.modules.filesystem-58.0.16.pom.sha256
+index 38cf2bb6e6e5cf0989f4483e2260667b6586a79d..89f4137e0a3f8652a4b9066277915b3184c63042 100644
+--- a/local-maven-repo/host/exp/exponent/expo.modules.filesystem/58.0.16/expo.modules.filesystem-58.0.16.pom.sha256
++++ b/local-maven-repo/host/exp/exponent/expo.modules.filesystem/58.0.16/expo.modules.filesystem-58.0.16.pom.sha256
+@@ -1 +1 @@
+-6c9f8c26244e581ddef90cfa9d57db1da6456dd8bf5813dc65dfdcefb54a6cc0
+\ No newline at end of file
++67b80de4d0d90377f00ed6ca2b7f284b192e474c0a832ccfe9cb7372542273a3
+\ No newline at end of file
+diff --git a/local-maven-repo/host/exp/exponent/expo.modules.filesystem/58.0.16/expo.modules.filesystem-58.0.16.pom.sha512 b/local-maven-repo/host/exp/exponent/expo.modules.filesystem/58.0.16/expo.modules.filesystem-58.0.16.pom.sha512
+index f1b1f5a3cfee0fbdf1a48093f7cff0a6be9c8f81..0232ea79489fb21ddd74a4b615189796bf066fbb 100644
+--- a/local-maven-repo/host/exp/exponent/expo.modules.filesystem/58.0.16/expo.modules.filesystem-58.0.16.pom.sha512
++++ b/local-maven-repo/host/exp/exponent/expo.modules.filesystem/58.0.16/expo.modules.filesystem-58.0.16.pom.sha512
+@@ -1 +1 @@
+-91d200ebd7140b485ef5bd1930e72d87e1b2325011aeb6197dd5fdaf1d7ba2662f141b649c8ec3ada39a551005ccb34f7bb4c692adcadef0b9340254a9f9f85d
+\ No newline at end of file
++57c886c0e4b10b19e0f334701e484d660b7dfe0732354134080c157818ca2a9f29a262176181111e9f7bc0e1e7b0895a0d0a8a772a953d2983d15fb6bc6316d2
+\ No newline at end of file

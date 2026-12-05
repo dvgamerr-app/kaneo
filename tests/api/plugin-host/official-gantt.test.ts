@@ -15,7 +15,13 @@ describe("@kaneo/gantt", () => {
     vi.spyOn(console, "log").mockImplementation(() => {});
 
     const [gantt, ...rest] = await loadConfiguredPlugins();
-    expect(rest).toEqual([]);
+    expect(rest).toEqual([
+      expect.objectContaining({
+        id: "mermaid",
+        packageName: "@kaneo/mermaid",
+        official: true,
+      }),
+    ]);
     expect(gantt).toMatchObject({
       id: "gantt",
       packageName: "@kaneo/gantt",

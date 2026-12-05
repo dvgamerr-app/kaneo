@@ -35,7 +35,7 @@ Never paste installation tokens or private keys into logs or comments.
 
 ## Local use
 
-Requires Node 24, pnpm, git, and authenticated `gh` with contents and PR-comment write access. Workflows use Node 24.
+Requires Node 24, Bun, git, and authenticated `gh` with contents and PR-comment write access. Workflows use Node 24.
 
 ```sh
 npm --prefix scripts/ui-review-bot ci --ignore-scripts

@@ -59,6 +59,33 @@ export type PluginCommand = {
   run: (context: CommandContext) => void | Promise<void>;
 };
 
+export type CodeBlockTheme = "light" | "dark";
+
+/** A button Kaneo asks the preview to show in its toolbar. */
+export type CodeBlockAction = {
+  /** `copy` copies the source, `source` shows the block as its text. */
+  id: "copy" | "source";
+  label: string;
+  run: () => void | Promise<void>;
+};
+
+export type CodeBlockProps = {
+  /** The text inside the fenced code block. */
+  code: string;
+  theme: CodeBlockTheme;
+  /** Buttons for the preview's toolbar, in order. */
+  actions: CodeBlockAction[];
+};
+
+/** Draws a preview under every fenced code block in `language`. */
+export type CodeBlock = {
+  id: string;
+  title: string;
+  /** The fence language, matched case-insensitively, like `mermaid`. */
+  language: string;
+  component: ComponentType<CodeBlockProps>;
+};
+
 export type Translations = Record<string, Record<string, unknown>>;
 
 export type WebPluginConfig = {
@@ -66,6 +93,7 @@ export type WebPluginConfig = {
   taskPanels?: TaskPanel[];
   pages?: WorkspacePage[];
   commands?: PluginCommand[];
+  codeBlocks?: CodeBlock[];
   settingsPanel?: ComponentType<SettingsPanelProps>;
   translations?: Translations;
 };

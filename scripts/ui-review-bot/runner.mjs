@@ -114,12 +114,11 @@ export async function prepare(pr, log, signal) {
           await unlink(target);
       }
       await command(
-        "pnpm",
+        "bun",
         [
           "install",
           "--frozen-lockfile",
           "--ignore-scripts",
-          "--prefer-offline",
           "--filter",
           "@kaneo/web...",
         ],
@@ -143,7 +142,7 @@ export async function prepare(pr, log, signal) {
       if (!(await exists(path.join(packageDir, "package.json")))) continue;
       if (await exists(path.join(packageDir, "dist/index.js"))) continue;
       log("prepare", `Compiling the shared ${name} package for ${side}`);
-      await command("pnpm", ["--filter", `@kaneo/${name}`, "exec", "tsc"], {
+      await command("bun", ["run", "--filter", `@kaneo/${name}`, "tsc"], {
         cwd: dir,
         signal,
         env: {

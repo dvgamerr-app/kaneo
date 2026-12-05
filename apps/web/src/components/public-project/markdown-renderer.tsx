@@ -2,13 +2,16 @@ import CommentEditor from "@/components/activity/comment-editor";
 
 type MarkdownRendererProps = {
   content: string;
+  wiki?: boolean;
 };
 
-export function MarkdownRenderer({ content }: MarkdownRendererProps) {
+export function MarkdownRenderer({ content, wiki }: MarkdownRendererProps) {
   return (
     <CommentEditor
       value={content}
       readOnly
+      markdownClipboard={wiki}
+      showBlockInsertButton={wiki}
       showBubbleMenu={false}
       proseClassName="kaneo-tiptap-prose"
       contentClassName="kaneo-tiptap-content"

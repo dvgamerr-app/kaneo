@@ -47,6 +47,7 @@ type ProjectLayoutProps = {
   children: ReactNode;
   showViewSwitcher?: boolean;
   activeView?: ProjectRoute;
+  hideProjectToolbar?: boolean;
   boardLayout?: BoardLayout;
   tasksReturnTo?: TaskLayout;
 };
@@ -60,6 +61,7 @@ export default function ProjectLayout({
   children,
   showViewSwitcher = true,
   activeView,
+  hideProjectToolbar = false,
   boardLayout,
   tasksReturnTo,
 }: ProjectLayoutProps) {
@@ -158,7 +160,7 @@ export default function ProjectLayout({
         </div>
       </Layout.Header>
 
-      {unavailableReason ? null : (
+      {unavailableReason || hideProjectToolbar ? null : (
         <TooltipProvider>
           <div
             className={cn(

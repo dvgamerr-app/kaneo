@@ -39,9 +39,6 @@ function inert(name: string) {
 vi.mock("@/components/task/extensions/shiki-code-block", () => ({
   ShikiCodeBlock: inert("shikiCodeBlockStub"),
 }));
-vi.mock("@/components/task/extensions/mermaid-block", () => ({
-  MermaidBlock: inert("mermaidBlockStub"),
-}));
 vi.mock("@/components/task/extensions/embed-block", () => ({
   EmbedBlock: inert("embedBlockStub"),
 }));
@@ -143,6 +140,24 @@ beforeEach(() => {
 });
 
 describe("CommentEditor image upload insertion", () => {
+  it("inserts a picked Wiki image into Markdown without a task ID", async () => {
+    const url = "/api/workspace/w/wiki/pages/p/images/i";
+    const uploadAsset = vi.fn(async () => ({ ...asset, url }));
+    const onChange = vi.fn();
+    const { container } = render(
+      <CommentEditor value="" onChange={onChange} uploadAsset={uploadAsset} />,
+    );
+    await waitFor(() => expect(latestEditor()).toBeDefined());
+    const input =
+      container.querySelector<HTMLInputElement>('input[type="file"]')!;
+    const file = new File(["image"], "paste.png", { type: "image/png" });
+    fireEvent.change(input, { target: { files: [file] } });
+    await waitFor(() =>
+      expect(onChange).toHaveBeenCalledWith(expect.stringContaining(url)),
+    );
+    expect(uploadAsset).toHaveBeenCalledWith(file);
+    expect(uploadMock).not.toHaveBeenCalled();
+  });
   it("inserts into the current editor when it is recreated mid-upload", async () => {
     const resolveUpload = deferredUpload();
     const onChange = vi.fn();

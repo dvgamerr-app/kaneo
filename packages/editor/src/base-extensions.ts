@@ -14,6 +14,7 @@ import { KaneoImage } from "./kaneo-image";
 import { KaneoIssueLink } from "./kaneo-issue-link";
 import { InlineCodeInputRule } from "./inline-code-input-rule";
 import { SafeHardBreak } from "./safe-hard-break";
+import { createWikiTable, WikiTableRow } from "./wiki-table";
 
 export type BaseExtensionNodes = {
   attachmentCard?: AnyExtension;
@@ -30,6 +31,7 @@ export type BaseExtensionsOptions = {
   extra?: AnyExtension[];
   nodes?: BaseExtensionNodes;
   tableResizable?: boolean;
+  wikiTables?: boolean;
 };
 
 export function createBaseExtensions({
@@ -39,6 +41,7 @@ export function createBaseExtensions({
   extra = [],
   nodes = {},
   tableResizable = true,
+  wikiTables = false,
 }: BaseExtensionsOptions): AnyExtension[] {
   const image = nodes.image ?? KaneoImage;
   const taskItem = nodes.taskItem ?? TaskItem;
@@ -65,8 +68,10 @@ export function createBaseExtensions({
     }),
     taskItem.configure({ nested: true }),
     Placeholder.configure({ placeholder }),
-    Table.configure({ resizable: tableResizable }),
-    TableRow,
+    (wikiTables ? createWikiTable() : Table).configure({
+      resizable: tableResizable,
+    }),
+    wikiTables ? WikiTableRow : TableRow,
     TableHeader,
     TableCell,
   ];

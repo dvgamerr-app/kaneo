@@ -1,2 +1,2 @@
 set -e
-pnpm lint
+bun run lint

@@ -21,11 +21,11 @@ DEVICE_AUTH_CLIENT_IDS=kaneo-cli,kaneo-mcp,your-client-id
 
 ## Environment
 
-| Variable | Description |
-|----------|-------------|
-| `KANEO_API_URL` | Kaneo API origin (default `http://localhost:1337`). Do not include `/api`. |
-| `KANEO_MCP_CLIENT_ID` | Device-flow client id (default `kaneo-mcp`). Must match `DEVICE_AUTH_CLIENT_IDS` on the server. |
-| `KANEO_API_KEY` | **Optional.** A Kaneo API key (create one under Settings → Account → Developer). When set, the server authenticates with it as a Bearer token and skips the interactive device flow. Use this for headless/Docker setups. |
+| Variable              | Description                                                                                                                                                                                                               |
+| --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `KANEO_API_URL`       | Kaneo API origin (default `http://localhost:1337`). Do not include `/api`.                                                                                                                                                |
+| `KANEO_MCP_CLIENT_ID` | Device-flow client id (default `kaneo-mcp`). Must match `DEVICE_AUTH_CLIENT_IDS` on the server.                                                                                                                           |
+| `KANEO_API_KEY`       | **Optional.** A Kaneo API key (create one under Settings → Account → Developer). When set, the server authenticates with it as a Bearer token and skips the interactive device flow. Use this for headless/Docker setups. |
 
 ## Install
 
@@ -85,16 +85,16 @@ The published package includes `dist/`. `prepublishOnly` runs the build before p
 From the repo root:
 
 ```bash
-pnpm install
-pnpm --filter @kaneo/mcp run build
-pnpm --filter @kaneo/mcp run start
-pnpm --filter @kaneo/mcp run test
+bun install
+bun run --filter @kaneo/mcp build
+bun run --filter @kaneo/mcp start
+bun run --filter @kaneo/mcp test
 ```
 
 Or run it from the package directory:
 
 ```bash
-pnpm -C packages/mcp run build
+bun --cwd packages/mcp run build
 ```
 
 The CLI entry points to `./dist/index.js`. Use `npx @kaneo/mcp` or `kaneo-mcp` after a global install so your IDE config points at the resolved path.

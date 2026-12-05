@@ -113,7 +113,6 @@ input:-webkit-autofill:active {
   }
 }
 
-
 @theme inline {
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
@@ -224,22 +223,11 @@ input:-webkit-autofill:active {
 }
 
 :root {
-  --font-sans:
-    "Geist Variable",
-    ui-sans-serif,
-    system-ui,
-    sans-serif;
+  --font-sans: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
   --font-heading: var(--font-sans);
   --font-mono:
-    "Geist Mono Variable",
-    ui-monospace,
-    SFMono-Regular,
-    Menlo,
-    Monaco,
-    Consolas,
-    "Liberation Mono",
-    "Courier New",
-    monospace;
+    "Geist Mono Variable", ui-monospace, SFMono-Regular, Menlo, Monaco,
+    Consolas, "Liberation Mono", "Courier New", monospace;
   --radius: 0.625rem;
   --accent: --alpha(var(--color-black) / 4%);
   --accent-foreground: var(--color-neutral-800);
@@ -254,7 +242,11 @@ input:-webkit-autofill:active {
   --info-foreground: var(--color-blue-700);
   --input: --alpha(var(--color-black) / 10%);
   --muted: --alpha(var(--color-black) / 4%);
-  --muted-foreground: color-mix(in srgb, var(--color-neutral-500) 90%, var(--color-black));
+  --muted-foreground: color-mix(
+    in srgb,
+    var(--color-neutral-500) 90%,
+    var(--color-black)
+  );
   --popover: var(--color-white);
   --popover-foreground: var(--color-neutral-800);
   --primary: var(--color-neutral-800);
@@ -347,14 +339,22 @@ input:-webkit-autofill:active {
   --border: --alpha(var(--color-white) / 6%);
   --card: color-mix(in srgb, var(--background) 98%, var(--color-white));
   --card-foreground: var(--color-neutral-100);
-  --destructive: color-mix(in srgb, var(--color-red-500) 90%, var(--color-white));
+  --destructive: color-mix(
+    in srgb,
+    var(--color-red-500) 90%,
+    var(--color-white)
+  );
   --destructive-foreground: var(--color-red-400);
   --foreground: var(--color-neutral-100);
   --info: var(--color-blue-500);
   --info-foreground: var(--color-blue-400);
   --input: --alpha(var(--color-white) / 8%);
   --muted: --alpha(var(--color-white) / 4%);
-  --muted-foreground: color-mix(in srgb, var(--color-neutral-500) 90%, var(--color-white));
+  --muted-foreground: color-mix(
+    in srgb,
+    var(--color-neutral-500) 90%,
+    var(--color-white)
+  );
   --popover: color-mix(in srgb, var(--background) 98%, var(--color-white));
   --popover-foreground: var(--color-neutral-100);
   --primary: var(--color-neutral-100);
@@ -497,7 +497,8 @@ input:-webkit-autofill:active {
     border-radius: 999px;
     background: color-mix(in srgb, var(--background) 82%, transparent);
     color: color-mix(in srgb, var(--foreground) 76%, transparent);
-    box-shadow: 0 4px 16px color-mix(in srgb, var(--background) 68%, transparent);
+    box-shadow: 0 4px 16px
+      color-mix(in srgb, var(--background) 68%, transparent);
     transition:
       background-color 0.15s ease,
       border-color 0.15s ease,
@@ -549,47 +550,127 @@ input:-webkit-autofill:active {
     margin: 0 0.15rem;
   }
 
+  /* The colours of a drawn diagram's toolbar (the Mermaid plugin), so both
+     toolbars of a code block look and react the same. */
   .kaneo-codeblock-language {
+    --cb-rule: #bfc0c0;
+    --cb-node: #ffffff;
+    --cb-muted: #4f5d75;
+    --cb-accent: #eb6c36;
+    --cb-accent-text: #bf4520;
+    --cb-accent-tint: rgba(235, 108, 54, 0.08);
+    --cb-focus: #2e5aa8;
     position: fixed;
     z-index: 40;
     display: inline-flex;
     align-items: center;
-    gap: 0.3rem;
+    gap: 4px;
     transform: translateX(-100%);
+  }
+
+  .dark .kaneo-codeblock-language {
+    --cb-rule: #404040;
+    --cb-node: #0f0f0f;
+    --cb-muted: #dedede;
+    --cb-accent: #79b1f9;
+    --cb-accent-text: #a8cdfc;
+    --cb-accent-tint: rgba(121, 177, 249, 0.1);
+    --cb-focus: #dcaf61;
   }
 
   .kaneo-codeblock-language-trigger {
     display: inline-flex;
+    height: 28px;
     max-width: 10rem;
     align-items: center;
     gap: 0.35rem;
-    border: 1px solid color-mix(in srgb, var(--border) 80%, transparent);
-    border-radius: 0.45rem;
-    background: color-mix(in srgb, var(--background) 90%, transparent);
-    padding: 0.2rem 0.5rem;
+    margin: 0;
+    border: 1px solid var(--cb-rule);
+    border-radius: 6px;
+    background: var(--cb-node);
+    padding: 0 0.5rem;
     font-size: 0.72rem;
     line-height: 1;
-    color: color-mix(in srgb, var(--foreground) 80%, transparent);
-    backdrop-filter: blur(8px);
-    transition:
-      border-color 0.12s ease,
-      color 0.12s ease,
-      background-color 0.12s ease;
+    color: var(--cb-muted);
+    box-shadow: none;
+    cursor: pointer;
   }
 
   .kaneo-codeblock-language-trigger:hover {
-    border-color: color-mix(in srgb, var(--ring) 42%, var(--border));
+    border-color: var(--cb-accent);
+    color: var(--cb-accent-text);
+  }
+
+  .kaneo-codeblock-language-trigger:active {
+    border-color: var(--cb-accent);
+    background: var(--cb-accent-tint);
+    color: var(--cb-accent-text);
+  }
+
+  .kaneo-codeblock-language-trigger:focus-visible {
+    outline: 2px solid var(--cb-focus);
+    outline-offset: 1px;
+  }
+
+  .kaneo-codeblock-language-search {
+    width: 9rem;
+    cursor: text;
+    outline: none;
+  }
+
+  .kaneo-codeblock-language-search:focus {
+    border-color: var(--cb-accent);
     color: var(--foreground);
-    background: color-mix(in srgb, var(--background) 96%, transparent);
   }
 
-  .kaneo-codeblock-copy-trigger {
-    min-width: 4.6rem;
+  .kaneo-codeblock-icon-button {
+    width: 28px;
     justify-content: center;
+    padding: 0;
   }
 
-  .kaneo-codeblock-copy-trigger > span {
-    line-height: 1;
+  .kaneo-codeblock-language-picker {
+    position: relative;
+  }
+
+  .kaneo-codeblock-language-list {
+    position: absolute;
+    top: calc(100% + 4px);
+    right: 0;
+    z-index: 1;
+    width: 12rem;
+    max-height: 18rem;
+    overflow-y: auto;
+    margin: 0;
+    padding: 4px;
+    list-style: none;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--popover);
+    color: var(--popover-foreground);
+    box-shadow: 0 8px 24px rgb(0 0 0 / 0.18);
+    font-size: 0.8rem;
+  }
+
+  .kaneo-codeblock-language-option {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    border-radius: 4px;
+    padding: 0.3rem 0.5rem;
+    cursor: default;
+  }
+
+  .kaneo-codeblock-language-option[data-highlighted] {
+    background: var(--accent);
+    color: var(--accent-foreground);
+  }
+
+  .kaneo-codeblock-language-empty {
+    padding: 0.5rem;
+    text-align: center;
+    color: var(--muted-foreground);
   }
 
   .kaneo-tiptap-content .ProseMirror {
@@ -617,6 +698,8 @@ input:-webkit-autofill:active {
     position: fixed;
     z-index: 50;
     min-width: 16rem;
+    overflow-y: auto;
+    overscroll-behavior: contain;
     border: 1px solid color-mix(in srgb, var(--border) 82%, transparent);
     border-radius: 0.5rem;
     background: var(--popover);
@@ -830,7 +913,10 @@ input:-webkit-autofill:active {
     margin-top: 0.2rem;
   }
 
-  .kaneo-tiptap-content .ProseMirror li[data-type="taskItem"] [data-slot="checkbox"] {
+  .kaneo-tiptap-content
+    .ProseMirror
+    li[data-type="taskItem"]
+    [data-slot="checkbox"] {
     margin-top: 0;
   }
 
@@ -839,7 +925,11 @@ input:-webkit-autofill:active {
     line-height: 1.45;
   }
 
-  .kaneo-tiptap-content .ProseMirror li[data-type="taskItem"][data-checked="true"] > div p {
+  .kaneo-tiptap-content
+    .ProseMirror
+    li[data-type="taskItem"][data-checked="true"]
+    > div
+    p {
     color: color-mix(in srgb, var(--foreground) 62%, transparent);
     text-decoration: line-through;
   }
@@ -874,29 +964,15 @@ input:-webkit-autofill:active {
     padding: 0.75rem 0.9rem;
   }
 
+  /* A code block a plugin draws shows only the drawing until someone edits it. */
+  .ProseMirror pre.kaneo-code-block-drawn {
+    display: none;
+  }
+
   .kaneo-tiptap-content .ProseMirror pre code {
     font-family: var(--font-mono);
     font-size: 0.85rem;
     color: var(--code-foreground);
-  }
-
-  .kaneo-mermaid-preview {
-    margin: 0.45rem 0;
-    border: 1px solid var(--border);
-    border-radius: calc(var(--radius) - 3px);
-    background: var(--code);
-    padding: 0.75rem 0.9rem;
-    overflow-x: auto;
-    text-align: center;
-  }
-
-  .kaneo-mermaid-preview svg {
-    max-width: 100%;
-    height: auto;
-  }
-
-  .kaneo-mermaid-preview[data-state="loading"] {
-    display: none;
   }
 
   .kaneo-tiptap-content .ProseMirror blockquote {
@@ -1058,6 +1134,29 @@ input:-webkit-autofill:active {
     background: color-mix(in srgb, var(--primary) 16%, transparent);
   }
 
+  [data-wiki-color="blue"] {
+    --wiki-row-color: var(--color-blue-500);
+  }
+  [data-wiki-color="green"] {
+    --wiki-row-color: var(--color-green-500);
+  }
+  [data-wiki-color="amber"] {
+    --wiki-row-color: var(--color-amber-500);
+  }
+  [data-wiki-color="rose"] {
+    --wiki-row-color: var(--color-rose-500);
+  }
+  .wiki-row-swatch {
+    background: var(--wiki-row-color, var(--background));
+  }
+  .kaneo-tiptap-content tr[data-wiki-color] > :is(td, th) {
+    background: color-mix(
+      in srgb,
+      var(--wiki-row-color) 22%,
+      var(--background)
+    );
+  }
+
   .kaneo-tiptap-content .ProseMirror .tableWrapper {
     overflow-x: auto;
   }
@@ -1090,7 +1189,8 @@ input:-webkit-autofill:active {
     word-break: break-word;
   }
 
-  .kaneo-tiptap-content .ProseMirror
+  .kaneo-tiptap-content
+    .ProseMirror
     [data-type="kaneo-embed"].ProseMirror-selectednode {
     border-color: color-mix(in srgb, var(--ring) 82%, var(--border));
     box-shadow:
@@ -1098,7 +1198,10 @@ input:-webkit-autofill:active {
       0 0 0 1px color-mix(in srgb, var(--ring) 70%, transparent) inset;
   }
 
-  .kaneo-tiptap-content .ProseMirror [data-type="kaneo-embed"] .kaneo-embed-unsupported {
+  .kaneo-tiptap-content
+    .ProseMirror
+    [data-type="kaneo-embed"]
+    .kaneo-embed-unsupported {
     padding: 0.62rem 0.72rem;
     font-size: 0.78rem;
     color: color-mix(in srgb, var(--foreground) 62%, transparent);
@@ -1398,7 +1501,9 @@ input:-webkit-autofill:active {
     outline: none;
   }
 
-  .kaneo-comment-editor-shell-readonly .kaneo-comment-editor-content .ProseMirror {
+  .kaneo-comment-editor-shell-readonly
+    .kaneo-comment-editor-content
+    .ProseMirror {
     min-height: 0;
     max-height: none;
     overflow: visible;
@@ -1520,7 +1625,10 @@ input:-webkit-autofill:active {
     line-height: 1.45;
   }
 
-  .kaneo-comment-editor-prose li[data-type="taskItem"][data-checked="true"] > div p {
+  .kaneo-comment-editor-prose
+    li[data-type="taskItem"][data-checked="true"]
+    > div
+    p {
     color: color-mix(in srgb, var(--foreground) 62%, transparent);
     text-decoration: line-through;
   }
@@ -1680,5 +1788,4 @@ input:-webkit-autofill:active {
   body.kaneo-dragging * {
     cursor: grabbing !important;
   }
-
 }

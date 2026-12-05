@@ -20,6 +20,11 @@ const project = vi.hoisted(() => ({
   },
 }));
 
+vi.mock("@tanstack/react-query", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@tanstack/react-query")>()),
+  useQuery: () => ({ data: { instanceEnabled: true, workspaceEnabled: true } }),
+}));
+
 const router = vi.hoisted(() => ({
   navigate:
     vi.fn<
@@ -162,13 +167,16 @@ describe("ProjectLayout access states", () => {
     ).toBeVisible();
   });
 
-  it("renders the project when it loads", () => {
+  it("renders project controls without a Wiki link when Wiki is enabled", () => {
     project.current = { data: { name: "Alpha" }, error: null };
     renderLayout();
 
     expect(screen.getByText("Board content")).toBeVisible();
     expect(screen.getByText("Toolbar action")).toBeVisible();
     expect(screen.getByText("5 tasks")).toBeVisible();
+    expect(
+      screen.queryByRole("link", { name: "common:wiki.projectTitle" }),
+    ).toBeNull();
   });
 
   it("marks tasks as current and links the backlog", () => {

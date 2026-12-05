@@ -2,33 +2,41 @@
 # Build stage
 FROM --platform=$BUILDPLATFORM node:24.22.2-alpine AS builder
 
+COPY --from=oven/bun:1-alpine /usr/local/bin/bun /usr/local/bin/bun
+
 # Sentry org/project are public identifiers (not secrets). The auth token
 # is the only real secret; it is mounted via `--mount=type=secret` during
-# the pnpm build step so it never lands in any layer or image metadata.
+# the bun run build step so it never lands in any layer or image metadata.
 ARG SENTRY_ORG
 ARG SENTRY_PROJECT
 ENV SENTRY_ORG=$SENTRY_ORG
 ENV SENTRY_PROJECT=$SENTRY_PROJECT
 
 # Install build dependencies in a single layer
-RUN apk add --no-cache python3 make g++ && \
-  corepack enable && \
-  corepack prepare pnpm@12.15.0 --activate
+RUN apk add --no-cache 'python3>=3.12' 'make>=4.4' 'g++>=13.2'
 
 WORKDIR /app
 
 # Copy package files first for better layer caching
-COPY pnpm-workspace.yaml pnpm-lock.yaml package.json vite.config.ts ./
+COPY bun.lock package.json vite.config.ts ./
 COPY patches ./patches
-COPY apps/web/package.json ./apps/web/
 COPY packages/typescript-config/package.json ./packages/typescript-config/
+COPY packages/email/package.json ./packages/email/
 COPY packages/libs/package.json ./packages/libs/
 COPY packages/permissions/package.json ./packages/permissions/
-COPY packages/editor/package.json ./packages/editor/
+COPY packages/importers/package.json ./packages/importers/
+COPY packages/mcp/package.json ./packages/mcp/
 COPY packages/plugin-sdk/package.json ./packages/plugin-sdk/
+COPY packages/plugin-loader/package.json ./packages/plugin-loader/
+COPY packages/cli/package.json ./packages/cli/
+COPY plugins/gantt/package.json ./plugins/gantt/
+COPY plugins/mermaid/package.json ./plugins/mermaid/
+COPY apps/api/package.json ./apps/api/
+COPY apps/web/package.json ./apps/web/
+COPY packages/editor/package.json ./packages/editor/
 
 # Install dependencies
-RUN pnpm install --frozen-lockfile
+RUN bun install --frozen-lockfile
 
 # Copy only necessary source code
 COPY packages/typescript-config ./packages/typescript-config
@@ -41,13 +49,13 @@ COPY apps/web ./apps/web
 
 # Build the shared packages first
 WORKDIR /app/packages/permissions
-RUN pnpm run build
+RUN bun run build
 
 WORKDIR /app/packages/editor
-RUN pnpm run build
+RUN bun run build
 
 WORKDIR /app/packages/plugin-sdk
-RUN pnpm run build
+RUN bun run build
 
 # Build the application
 WORKDIR /app/apps/web
@@ -56,7 +64,7 @@ WORKDIR /app/apps/web
 # secret still succeed; the build just runs without it.
 RUN --mount=type=secret,id=SENTRY_AUTH_TOKEN,required=false \
     if [ -f /run/secrets/SENTRY_AUTH_TOKEN ]; then export SENTRY_AUTH_TOKEN="$(cat /run/secrets/SENTRY_AUTH_TOKEN)"; fi; \
-    pnpm run build && find dist -type f -name '*.map' -delete
+    bun run build && find dist -type f -name '*.map' -delete
 
 # Production stage with specific version
 FROM nginx:1.30.6-alpine AS runtime
@@ -81,13 +89,17 @@ RUN chown -R appuser:appuser /etc/nginx/conf.d
 COPY --chown=appuser:appuser apps/web/runtime-storage.sh /docker-entrypoint.d/05-kaneo-runtime-storage.sh
 COPY --chown=appuser:appuser apps/web/env.sh /docker-entrypoint.d/env.sh
 COPY --chown=appuser:appuser apps/web/env.awk /docker-entrypoint.d/env.awk
-RUN chmod +x /docker-entrypoint.d/05-kaneo-runtime-storage.sh /docker-entrypoint.d/env.sh
+RUN sed -i 's/\r$//' /docker-entrypoint.d/05-kaneo-runtime-storage.sh /docker-entrypoint.d/env.sh /docker-entrypoint.d/env.awk && \
+  chmod +x /docker-entrypoint.d/05-kaneo-runtime-storage.sh /docker-entrypoint.d/env.sh
 
 # Switch to non-root user
 ENV TMPDIR=/var/lib/kaneo/tmp
 ENV NGINX_ENVSUBST_OUTPUT_DIR=/var/lib/kaneo/nginx/conf.d
 USER 1001:0
 EXPOSE 5173
+
+HEALTHCHECK --interval=30s --timeout=5s --start-period=10s --retries=3 \
+  CMD ["wget", "-q", "-O", "/dev/null", "http://127.0.0.1:5173/"]
 
 # Use exec form of CMD for proper signal handling
 CMD ["nginx", "-g", "daemon off;"]

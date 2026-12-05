@@ -25,14 +25,29 @@ Replace `PROJECT_ID` with the ID from a project URL. See [Make your first API re
 
 ```javascript
 const response = await fetch(
-  'https://kaneo.example.com/api/task/tasks/PROJECT_ID',
-  { headers: { Authorization: `Bearer ${process.env.KANEO_API_KEY}` } }
+  "https://kaneo.example.com/api/task/tasks/PROJECT_ID",
+  { headers: { Authorization: `Bearer ${process.env.KANEO_API_KEY}` } },
 );
 if (!response.ok) {
   throw new Error(`Kaneo request failed: ${response.status}`);
 }
 const board = await response.json();
 ```
+
+### Use a key with the Wiki
+
+Every workspace and project Wiki endpoint accepts the key from **Settings → Account → API Keys** in either the `Authorization: Bearer` or `x-api-key` header. The account's current role and the key's permissions determine which pages it can read or edit.
+
+For a page at `/wiki/PAGE_ID`, request `GET /api/wiki-location/PAGE_ID` to find its `workspaceId`. To create a page, send the workspace ID in the URL and its title in the body.
+
+```bash
+curl --fail-with-body "https://kaneo.example.com/api/workspace/$WORKSPACE_ID/wiki/pages" \
+  -H "Authorization: Bearer $KANEO_API_KEY" \
+  -H 'Content-Type: application/json' \
+  -d '{"kind":"page","title":"Runbook"}'
+```
+
+The response contains the page ID and revision. To save Markdown, send `title`, `content`, and the current `revision` with `PUT /api/workspace/WORKSPACE_ID/wiki/pages/PAGE_ID`. On a revision conflict (`409`), fetch the latest page before editing again. The **Wiki** operations in your instance's `/api/openapi` include hierarchy, properties, images, covers, sharing, settings, and project pages.
 
 ### Revoke or rotate a key
 
@@ -46,11 +61,11 @@ The window follows the key's most recent successful request. Every successful re
 
 Successful requests made with an API key include these headers:
 
-| Header | Meaning |
-| --- | --- |
-| `X-RateLimit-Limit` | Requests the key can make per window. |
-| `X-RateLimit-Remaining` | Requests left in the current window. |
-| `X-RateLimit-Reset` | Unix time in seconds when the window resets if the key makes no further requests. |
+| Header                  | Meaning                                                                           |
+| ----------------------- | --------------------------------------------------------------------------------- |
+| `X-RateLimit-Limit`     | Requests the key can make per window.                                             |
+| `X-RateLimit-Remaining` | Requests left in the current window.                                              |
+| `X-RateLimit-Reset`     | Unix time in seconds when the window resets if the key makes no further requests. |
 
 When a key goes over its limit, Kaneo answers `429 Too Many Requests` with the error code `RATE_LIMITED`, the same headers, `X-RateLimit-Remaining: 0`, and a `Retry-After` header with the number of seconds to wait. Wait at least that long before you retry, and pace bulk jobs rather than retrying in a loop. A `429` does not mean the key is invalid. An unknown, disabled, or expired key still gets `401` with `UNAUTHORIZED`.
 
@@ -128,7 +143,6 @@ Once approved, Kaneo returns an access token:
 curl -X GET https://kaneo.example.com/api/task/tasks/PROJECT_ID \
   -H "Authorization: Bearer your-access-token"
 ```
-
 
 The examples use the built-in `kaneo-cli` client ID so they work with the default allowlist. A separately named client needs its own allowed ID in `DEVICE_AUTH_CLIENT_IDS`.
 

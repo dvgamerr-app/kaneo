@@ -1,5 +1,156 @@
 {
 	"common": {
+		"wiki": {
+			"addCover": "Add cover",
+			"publishCopy": "Publish and copy public link",
+			"copyPublic": "Copy public link",
+			"stopSharing": "Stop sharing",
+			"dragBlock": "Drag block",
+			"rowActions": "Row actions",
+			"rowColor": "Row color",
+			"rowColors": {
+				"default": "Default",
+				"blue": "Blue",
+				"green": "Green",
+				"amber": "Amber",
+				"rose": "Rose"
+			},
+			"searchRowActions": "Search row actions…",
+			"duplicateRow": "Duplicate row",
+			"clearRow": "Clear row contents",
+			"title": "Wiki",
+			"pages": "Pages",
+			"newPage": "New page",
+			"addChild": "New subpage",
+			"addChildTo": "Add a subpage to {{title}}",
+			"untitled": "Untitled",
+			"pageTitle": "Page title",
+			"placeholder": "Start writing, or type / for blocks…",
+			"noPages": "No pages yet.",
+			"emptyDescription": "Create a page for notes, guides, and decisions in this workspace.",
+			"selectPage": "Choose a page from the list.",
+			"loading": "Loading Wiki…",
+			"retry": "Try again",
+			"disabled": "Wiki is turned off for this workspace.",
+			"noAccess": "You don’t have access to this Wiki.",
+			"loadError": "Couldn’t load the Wiki.",
+			"pageMissing": "This page couldn’t be found in this project.",
+			"linkExpired": {
+				"title": "This link has expired",
+				"description": "The owner stopped sharing this page, or it hasn’t been shared yet. Ask them for a new link.",
+				"home": "Go to Kaneo"
+			},
+			"createError": "Couldn’t create the page. Try again.",
+			"saving": "Saving…",
+			"saved": "Saved",
+			"unsaved": "Unsaved changes",
+			"save": "Save",
+			"saveError": "Couldn’t save this page. Your changes are still here.",
+			"contentTooLong": "This page exceeds the 250,000 character limit.",
+			"conflict": "This page changed elsewhere. Copy your edits before loading the latest page.",
+			"reloadPage": "Load latest page",
+			"discardDraft": "Discard your changes and load the latest page?",
+			"leaveUnsaved": "Leave this page and discard unsaved changes?",
+			"serverSetting": "Allow Wiki",
+			"serverSettingDescription": "Let workspace managers enable Wiki for their workspace.",
+			"workspaceSetting": "Enable Wiki",
+			"workspaceSettingDescription": "Allow this workspace to create and access Wiki pages.",
+			"instanceDisabled": "Wiki is turned off in server settings.",
+			"settingsError": "Couldn’t update the Wiki setting.",
+			"new": "New",
+			"newFolder": "New folder",
+			"untitledFolder": "Untitled folder",
+			"toggleTree": "Toggle Wiki pages",
+			"wikiActions": "Wiki actions",
+			"pageActions": "Page actions",
+			"copyPageId": "Copy page ID",
+			"copyPageTitle": "Copy page title",
+			"copied": "Copied to the clipboard",
+			"copyFailed": "Couldn't copy to the clipboard.",
+			"expandPage": "Expand {{title}}",
+			"collapsePage": "Collapse {{title}}",
+			"pagesAndFolders": "Pages and folders",
+			"children": {
+				"label": "List title",
+				"options": "List options",
+				"move": "Drag to move the list",
+				"sort": "Sort by",
+				"sortManual": "Manual order",
+				"sortUpdated": "Recently updated",
+				"sortTitle": "Title (A–Z)",
+				"position": "Position",
+				"top": "Above content",
+				"bottom": "Below content",
+				"left": "Left of content",
+				"right": "Right of content"
+			},
+			"addBlock": "Add block",
+			"editProperties": "Edit page properties",
+			"icon": "Icon",
+			"owner": "Owner",
+			"unassigned": "Empty",
+			"currentOwner": "Current owner",
+			"tags": "Tags",
+			"noTags": "Empty",
+			"projectTitle": "Project Wiki",
+			"recent": "Recently updated",
+			"move": "Move",
+			"movePage": "Move page",
+			"moveDescription": "Choose a new location for {{title}}.",
+			"parentPage": "Parent page",
+			"deletePage": "Delete page?",
+			"deletePageAction": "Delete page",
+			"deleteDescription": "Delete {{title}} from the Wiki?",
+			"hasChildren": "Move or delete the nested pages first.",
+			"actionError": "Couldn’t update the Wiki page.",
+			"removeOwner": "Remove owner",
+			"searchPeople": "Search for a person…",
+			"people": "People",
+			"noPeopleIn": "No matches in {{workspace}}",
+			"more": "More",
+			"searchTags": "Search or create a tag…",
+			"selectOrCreateTag": "Select an option or create one",
+			"createTag": "Create",
+			"removeTag": "Remove {{tag}}",
+			"noTagOptions": "No other tags yet",
+			"tagLimit": "A page can have up to 16 tags.",
+			"iconPicker": {
+				"emoji": "Emoji",
+				"icons": "Icons",
+				"remove": "Remove",
+				"filter": "Filter…",
+				"random": "Random",
+				"color": "Icon color",
+				"noResults": "No results",
+				"colors": {
+					"gray": "Gray",
+					"brown": "Brown",
+					"orange": "Orange",
+					"yellow": "Yellow",
+					"green": "Green",
+					"blue": "Blue",
+					"purple": "Purple",
+					"pink": "Pink",
+					"red": "Red"
+				}
+			},
+			"coverPicker": {
+				"change": "Change",
+				"reposition": "Reposition",
+				"savePosition": "Save position",
+				"cancel": "Cancel",
+				"dragHint": "Drag the image to reposition",
+				"upload": "Upload",
+				"unsplash": "Unsplash",
+				"remove": "Remove",
+				"uploadFile": "Upload an image",
+				"uploadHint": "PNG, JPEG, WebP or GIF, up to 5 MiB. Wide images look best.",
+				"search": "Search for an image…",
+				"by": "by {{name}}",
+				"more": "Load more",
+				"unsplashError": "Couldn't load photos from Unsplash. Try again later."
+			}
+		},
 		"appName": "Kaneo",
 		"actions": {
 			"cancel": "Cancel",
@@ -164,6 +315,13 @@
 			"layoutPageTitle": "{{name}} / {{view}}"
 		},
 		"editor": {
+			"codeBlock": {
+				"copy": "Copy",
+				"showSource": "Show source",
+				"render": "Render",
+				"searchLanguage": "Search languages",
+				"noLanguage": "No languages found"
+			},
 			"link": {
 				"label": "Link URL",
 				"placeholder": "Paste or type a link…",
@@ -272,6 +430,17 @@
 				"description": "Use the email that received the invitation. You'll join the workspace right after."
 			},
 			"verifyEmail": "Check your email to confirm your address, then sign in."
+		},
+		"twoFactor": {
+			"description": "Enter the 6-digit code from your authenticator app.",
+			"backupDescription": "Enter one of your backup codes. Each code works once.",
+			"label": "Authentication code",
+			"backupLabel": "Backup code",
+			"verify": "Verify",
+			"invalidCode": "That code didn't work. Try again.",
+			"useBackup": "Use a backup code",
+			"useAuthenticator": "Use your authenticator app",
+			"back": "Back to sign in"
 		},
 		"verifyOtp": {
 			"pageTitle": "Verify Code",
@@ -1009,6 +1178,27 @@
 			}
 		},
 		"informationPage": {
+			"twoFactor": {
+				"sectionTitle": "Security",
+				"title": "Two-factor authentication",
+				"description": "Ask for a code from an authenticator app when you sign in with your password.",
+				"enabledDescription": "On. You'll need a code from your authenticator app to sign in with your password.",
+				"enable": "Enable",
+				"disable": "Disable",
+				"continue": "Continue",
+				"setupTitle": "Set up two-factor authentication",
+				"passwordDescription": "Enter your password to continue.",
+				"scanDescription": "Scan the QR code with an authenticator app, then enter the code it shows.",
+				"qrAlt": "QR code for your authenticator app",
+				"backupCodes": "Backup codes",
+				"backupHint": "Save these somewhere safe. Each one works once if you lose your device.",
+				"enterCode": "Authentication code",
+				"enabledToast": "Two-factor authentication is on",
+				"disabledToast": "Two-factor authentication is off",
+				"disableTitle": "Turn off two-factor authentication?",
+				"disableDescription": "Enter your password to confirm. Your account will be protected by your password alone.",
+				"error": "Couldn't update two-factor authentication."
+			},
 			"pageTitle": "Profile",
 			"title": "Profile",
 			"subtitle": "How you show up to your teammates.",
@@ -3314,9 +3504,6 @@
 					"addRowAfter": "Insert row below",
 					"deleteRow": "Delete row",
 					"deleteTable": "Delete table"
-				},
-				"mermaid": {
-					"renderFailed": "Mermaid diagram couldn't be rendered"
 				}
 			},
 			"importedFrom": "Imported from {{source}}",
@@ -3459,9 +3646,6 @@
 						"onlyYoutube": "Only YouTube links can be embedded."
 					},
 					"onlyYoutubeInline": "Only YouTube URLs can be embedded. Use link mode instead."
-				},
-				"mermaid": {
-					"renderFailed": "Mermaid diagram couldn't be rendered"
 				},
 				"image": {
 					"large": "Large",
@@ -4497,6 +4681,16 @@
 			"useApiKey": "Use an API key",
 			"newToKaneo": "New to Kaneo?",
 			"createAccount": "Create account",
+			"twoFactor": {
+				"title": "Two-factor authentication",
+				"message": "Enter the 6-digit code from your authenticator app.",
+				"backupMessage": "Enter one of your backup codes. Each code works once.",
+				"label": "Authentication code",
+				"backupLabel": "Backup code",
+				"verify": "Verify",
+				"useBackup": "Use a backup code",
+				"useAuthenticator": "Use your authenticator app"
+			},
 			"code": {
 				"title": "Sign in with a code",
 				"message": "We'll email you a 6-digit code. No password needed.",

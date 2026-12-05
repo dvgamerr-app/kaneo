@@ -8,7 +8,7 @@ export const sourcePath = (value) =>
   !value.split("/").includes("..") &&
   !/[\p{Cc}\\:]/u.test(value) &&
   /\.(?:[cm]?[jt]sx?|json|sql)$/.test(value) &&
-  !/(?:^|\/)(?:package-lock\.json|pnpm-lock|.*\.min\.js|.*\.gen\.ts|openapi\.json|.*secret.*|credentials.*)$/.test(
+  !/(?:^|\/)(?:package-lock\.json|bun.lock|.*\.min\.js|.*\.gen\.ts|openapi\.json|.*secret.*|credentials.*)$/.test(
     value,
   );
 

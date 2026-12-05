@@ -16,6 +16,11 @@ async function installation() {
     name: "@kaneo/gantt",
     kaneo: { id: "gantt" },
   });
+  await writePluginPackage({
+    dir,
+    name: "@kaneo/mermaid",
+    kaneo: { id: "mermaid" },
+  });
   return dir;
 }
 
@@ -35,17 +40,21 @@ describe("loadDeclaredPlugins", () => {
     );
     expect(declared.descriptors.map((entry) => entry.url)).toEqual([
       expect.stringContaining("@kaneo/gantt"),
+      expect.stringContaining("@kaneo/mermaid"),
       plugin.url,
     ]);
     expect([...declared.official].map((entry) => entry.url)).toEqual([
       expect.stringContaining("@kaneo/gantt"),
+      expect.stringContaining("@kaneo/mermaid"),
     ]);
     expect(declared.skippedOfficial).toEqual([]);
   });
 
   it("leaves out built-in plugins the config turns off", async () => {
     const declared = await loadDeclaredPlugins(
-      await config(configSource([], "official: { gantt: false },")),
+      await config(
+        configSource([], "official: { gantt: false, mermaid: false },"),
+      ),
       { officialBaseDir: await createTempDir() },
     );
     expect(declared.descriptors).toEqual([]);
@@ -59,6 +68,7 @@ describe("loadDeclaredPlugins", () => {
     expect(declared.descriptors).toEqual([]);
     expect(declared.skippedOfficial).toEqual([
       { id: "gantt", packageName: "@kaneo/gantt" },
+      { id: "mermaid", packageName: "@kaneo/mermaid" },
     ]);
   });
 });

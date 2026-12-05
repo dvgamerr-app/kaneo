@@ -9,13 +9,13 @@ PostgreSQL uses temporary storage; no existing database or root `.env` is used.
 
 ## Local run
 
-Requires Node 24, pnpm 12.15.0, and Docker Compose v2.
+Requires Node 24, Bun, and Docker Compose v2.
 
 ```sh
-pnpm --dir tests/e2e install --frozen-lockfile --ignore-scripts
-pnpm --dir tests/e2e exec playwright install chromium
+bun install --cwd tests/e2e --frozen-lockfile --ignore-scripts
+bun --cwd tests/e2e x playwright install chromium
 docker compose -f tests/e2e/compose.yml up --build --wait --wait-timeout 180
-pnpm test:e2e
+bun run test:e2e
 docker compose -f tests/e2e/compose.yml down --volumes
 ```
 
@@ -32,7 +32,7 @@ Run the isolated dependency regressions without browsers, Docker, cloud accounts
 or Kaneo services:
 
 ```sh
-pnpm --dir tests/e2e test:security
+bun --cwd tests/e2e run test:security
 ```
 
 These tests exercise the installed BrowserStack dependency graph: cache-policy
@@ -58,7 +58,7 @@ openssl req -x509 -newkey rsa:2048 -nodes -days 1 \
   -keyout .cache/e2e-tls/key.pem -out .cache/e2e-tls/cert.pem \
   -subj '/CN=bs-local.com' -addext 'subjectAltName=DNS:bs-local.com'
 docker compose up --build --wait --wait-timeout 180
-pnpm test:browserstack
+bun run test:browserstack
 docker compose down --volumes
 unset KANEO_E2E_HOST KANEO_E2E_TLS COMPOSE_FILE
 ```

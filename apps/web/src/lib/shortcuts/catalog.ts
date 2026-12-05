@@ -110,7 +110,14 @@ export const SHORTCUTS = {
     category: "list",
     handledElsewhere: true,
   },
-  copyPageUrl: { keys: ["mod+shift+c"], category: "list", scope: "view" },
+  // Allowed while typing: otherwise Chrome's Ctrl+Shift+C (inspect element)
+  // opens DevTools whenever the editor or a field has focus.
+  copyPageUrl: {
+    keys: ["mod+shift+c"],
+    category: "list",
+    scope: "view",
+    allowInInput: true,
+  },
   previousTask: { keys: ["k", "arrowup"], category: "list", scope: "view" },
   nextTask: { keys: ["j", "arrowdown"], category: "list", scope: "view" },
   focusRight: { keys: ["arrowright"], category: "list", scope: "view" },

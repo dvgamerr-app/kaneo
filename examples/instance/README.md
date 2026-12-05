@@ -25,7 +25,7 @@ Kaneo loads this file with Node's built-in TypeScript support, so there is nothi
 The plugin ships typed options, so a typo or a wrong value is a type error before anything is deployed. From the repository root:
 
 ```bash
-pnpm exec tsc -p examples/instance
+bunx tsc -p examples/instance
 ```
 
 `taskProgress({ autoComplete: "yes" })` fails with `Type 'string' is not assignable to type 'boolean | undefined'`.
@@ -35,7 +35,7 @@ pnpm exec tsc -p examples/instance
 Build the plugin first (see [the plugin's README](../plugins/task-progress/README.md)), then start Kaneo from the repository root:
 
 ```bash
-KANEO_CONFIG="$PWD/examples/instance/kaneo.config.ts" pnpm dev
+KANEO_CONFIG="$PWD/examples/instance/kaneo.config.ts" bun run dev
 ```
 
 Without `KANEO_CONFIG`, the API looks for `/kaneo/kaneo.config.ts`.
@@ -61,7 +61,7 @@ services:
       - ./my-kaneo:/kaneo:ro
 ```
 
-This folder's own `node_modules` uses pnpm links into the monorepo, so it only works for local development, not inside a container.
+This folder's own `node_modules` uses workspace links into the monorepo, so it only works for local development, not inside a container.
 
 To bake the plugins into an image instead:
 

@@ -1,6 +1,6 @@
 # Local development setup
 
-Use Node.js 24.15 or newer in the 24.x line, or Node.js 26+, and pnpm 12.15.0, as declared in the root `package.json`. You also need a local PostgreSQL database. Redis and object storage are optional.
+Use Node.js 24.15 or newer in the 24.x line, or Node.js 26+, and Bun, as declared in the root `package.json`. You also need a local PostgreSQL database. Redis and object storage are optional.
 
 ## Configure the API
 
@@ -41,8 +41,8 @@ The production containers use different names: their startup script replaces `KA
 From the repository root:
 
 ```bash
-pnpm install
-pnpm dev
+bun install
+bun run dev
 ```
 
 Open http://localhost:5173. Check API readiness separately:
@@ -63,6 +63,7 @@ Use the [environment reference](https://kaneo.app/docs/core/installation/environ
 - **MCP:** the built-in endpoint uses `KANEO_INTERNAL_API_URL`, defaulting to `http://127.0.0.1:1337`, for internal tool requests. Device authorization allows `kaneo-cli` and `kaneo-mcp` by default.
 - **Private-network connections:** `KANEO_ALLOW_PRIVATE_WEBHOOK_DESTINATIONS=true` permits internal ntfy, Gotify, webhook, Gitea, GitLab, custom Telegram Bot API server, and import source (PLANKA, Plane, Kaneo) destinations. Only enable it on a trusted deployment.
 - **Trello imports:** `TRELLO_API_KEY` is the API key of a Trello Power-Up. Workspace admins starting a Trello import get a link to Trello's authorize page built from it; without it, they paste their own API key next to the token.
+- **Wiki cover photos:** `UNSPLASH_ACCESS_KEY` is the access key of an Unsplash application. It adds an Unsplash tab to the Wiki cover picker; without it the tab is hidden and covers can still be uploaded. The key is only used by the API.
 - **Redis:** only needed to relay live updates between multiple API instances. Leave it unset for one local API process.
 - **CAPTCHA:** set `TURNSTILE_SECRET_KEY` in the root `.env` and the matching `VITE_TURNSTILE_SITE_KEY` in `apps/web/.env.local`. The secret enables verification independently of cloud mode. Configure a widget that accepts your development hostname.
 - **Sentry:** `SENTRY_DSN` enables API reporting. A browser build reads `VITE_SENTRY_DSN`; the current container renderer does not substitute `KANEO_SENTRY_DSN` at runtime. Leave reporting unset if you do not need it.
@@ -73,14 +74,14 @@ Sign-in email eligibility checks and delivery run in the API process after the r
 
 ## Troubleshooting
 
-| Symptom | Check |
-| --- | --- |
-| API cannot resolve `postgres` | Use `localhost` in the database URL when the API runs on your host. |
-| Database authentication fails | Confirm the database exists and the URL matches its actual user and password. |
-| Browser requests reach the wrong API | Check `apps/web/.env.local`, then restart Vite. |
-| CORS or WebSocket origin error | Set `KANEO_CLIENT_URL` to the exact browser origin. Put additional allowed origins in the comma-separated `CORS_ORIGINS` value. |
-| OAuth returns to the wrong address | Check `KANEO_API_URL` and the provider callback URL. |
-| Sign-in breaks after restarting | Keep `AUTH_SECRET` unchanged and ensure every API process uses the same value. |
-| Upload URL cannot be reached | Use an endpoint the browser can resolve, not a Docker-only storage hostname. |
+| Symptom                              | Check                                                                                                                           |
+| ------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------- |
+| API cannot resolve `postgres`        | Use `localhost` in the database URL when the API runs on your host.                                                             |
+| Database authentication fails        | Confirm the database exists and the URL matches its actual user and password.                                                   |
+| Browser requests reach the wrong API | Check `apps/web/.env.local`, then restart Vite.                                                                                 |
+| CORS or WebSocket origin error       | Set `KANEO_CLIENT_URL` to the exact browser origin. Put additional allowed origins in the comma-separated `CORS_ORIGINS` value. |
+| OAuth returns to the wrong address   | Check `KANEO_API_URL` and the provider callback URL.                                                                            |
+| Sign-in breaks after restarting      | Keep `AUTH_SECRET` unchanged and ensure every API process uses the same value.                                                  |
+| Upload URL cannot be reached         | Use an endpoint the browser can resolve, not a Docker-only storage hostname.                                                    |
 
 For deployed instances, use the [self-hosting guide](https://kaneo.app/docs/core/installation) and [operations troubleshooting](https://kaneo.app/docs/core/operations/troubleshooting).

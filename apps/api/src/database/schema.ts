@@ -58,7 +58,31 @@ export const userTable = pgTable("user", {
   emailVerificationRequired: boolean("email_verification_required")
     .default(false)
     .notNull(),
+  twoFactorEnabled: boolean("two_factor_enabled").default(false),
 });
+
+export const twoFactorTable = pgTable(
+  "two_factor",
+  {
+    id: text("id")
+      .$defaultFn(() => createId())
+      .primaryKey(),
+    secret: text("secret").notNull(),
+    backupCodes: text("backup_codes").notNull(),
+    userId: text("user_id")
+      .notNull()
+      .references(() => userTable.id, { onDelete: "cascade" }),
+    verified: boolean("verified").default(true).notNull(),
+    failedVerificationCount: integer("failed_verification_count")
+      .default(0)
+      .notNull(),
+    lockedUntil: timestamp("locked_until", { mode: "date" }),
+  },
+  (table) => [
+    index("two_factor_userId_idx").on(table.userId),
+    index("two_factor_secret_idx").on(table.secret),
+  ],
+);
 
 export const sessionTable = pgTable(
   "session",
@@ -261,6 +285,7 @@ export const instanceRoleTable = pgTable("instance_role", {
 export const instanceSettingsTable = pgTable("instance_settings", {
   id: text("id").primaryKey().default("instance"),
   instanceName: text("instance_name"),
+  wikiEnabled: boolean("wiki_enabled").default(true).notNull(),
   registrationEnabled: boolean("registration_enabled").default(true).notNull(),
   passwordRegistrationEnabled: boolean("password_registration_enabled")
     .default(true)
@@ -317,6 +342,7 @@ export const workspaceTable = pgTable("workspace", {
   metadata: text("metadata"),
   description: text("description"),
   createdAt: timestamp("created_at", { mode: "date" }).notNull(),
+  wikiEnabled: boolean("wiki_enabled").default(true).notNull(),
   // Set by an instance administrator. Archived workspaces keep their data but
   // members, API keys, integrations, and public links can no longer use them.
   archivedAt: timestamp("archived_at", { mode: "date" }),
@@ -536,6 +562,119 @@ export const projectTable = pgTable(
       table.position,
     ),
   ],
+);
+
+export const wikiPageTable = pgTable(
+  "wiki_page",
+  {
+    id: text("id")
+      .$defaultFn(() => createId())
+      .primaryKey(),
+    projectId: text("project_id")
+      .notNull()
+      .references(() => projectTable.id, {
+        onDelete: "cascade",
+      }),
+    parentId: text("parent_id"),
+    title: text("title").notNull(),
+    content: text("content").notNull().default(""),
+    revision: integer("revision").notNull().default(1),
+    createdAt: timestamp("created_at", { mode: "date" })
+      .default(utcNow)
+      .notNull(),
+    updatedAt: timestamp("updated_at", { mode: "date" })
+      .default(utcNow)
+      .notNull(),
+  },
+  (table) => [
+    unique("wiki_page_project_id_id_unique").on(table.projectId, table.id),
+    foreignKey({
+      columns: [table.projectId, table.parentId],
+      foreignColumns: [table.projectId, table.id],
+    }).onDelete("cascade"),
+    index("wiki_page_project_parent_idx").on(table.projectId, table.parentId),
+  ],
+);
+
+export const workspaceWikiPageTable = pgTable(
+  "workspace_wiki_page",
+  {
+    id: text("id")
+      .$defaultFn(() => createId())
+      .primaryKey(),
+    workspaceId: text("workspace_id")
+      .notNull()
+      .references(() => workspaceTable.id, { onDelete: "cascade" }),
+    parentId: text("parent_id"),
+    position: integer("position").notNull().default(0),
+    isPublic: boolean("is_public").notNull().default(false),
+    shareId: text("share_id"),
+    coverId: text("cover_id"),
+    // Vertical focus of the cover crop, 0 (top) to 100 (bottom).
+    coverPosition: integer("cover_position").notNull().default(50),
+    // How the list of child pages is shown on this page; a null label means the default.
+    childrenLabel: text("children_label"),
+    childrenPlacement: text("children_placement", {
+      enum: ["top", "bottom", "left", "right"],
+    })
+      .notNull()
+      .default("bottom"),
+    childrenSort: text("children_sort", {
+      enum: ["manual", "updated", "title"],
+    })
+      .notNull()
+      .default("manual"),
+    kind: text("kind", { enum: ["page", "folder"] })
+      .notNull()
+      .default("page"),
+    icon: text("icon"),
+    ownerId: text("owner_id").references(() => userTable.id, {
+      onDelete: "set null",
+    }),
+    tags: text("tags")
+      .array()
+      .notNull()
+      .default(sql`'{}'`),
+    title: text("title").notNull(),
+    content: text("content").notNull().default(""),
+    revision: integer("revision").notNull().default(1),
+    createdAt: timestamp("created_at", { mode: "date" })
+      .default(utcNow)
+      .notNull(),
+    updatedAt: timestamp("updated_at", { mode: "date" })
+      .default(utcNow)
+      .notNull(),
+  },
+  (table) => [
+    unique("workspace_wiki_page_workspace_id_id_unique").on(
+      table.workspaceId,
+      table.id,
+    ),
+    unique("workspace_wiki_page_share_id_unique").on(table.shareId),
+    foreignKey({
+      columns: [table.workspaceId, table.parentId],
+      foreignColumns: [table.workspaceId, table.id],
+    }).onDelete("cascade"),
+    index("workspace_wiki_page_parent_idx").on(
+      table.workspaceId,
+      table.parentId,
+    ),
+  ],
+);
+
+export const workspaceWikiImageTable = pgTable(
+  "workspace_wiki_image",
+  {
+    id: text("id")
+      .$defaultFn(() => createId())
+      .primaryKey(),
+    pageId: text("page_id")
+      .notNull()
+      .references(() => workspaceWikiPageTable.id, { onDelete: "cascade" }),
+    mimeType: text("mime_type").notNull(),
+    data: bytea("data").notNull(),
+  },
+  (table) => [index("workspace_wiki_image_page_idx").on(table.pageId)],
 );
 
 export const workspaceMemberAccessTable = pgTable(

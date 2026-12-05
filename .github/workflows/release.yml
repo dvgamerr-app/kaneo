@@ -32,7 +32,7 @@ jobs:
   plan:
     name: Plan
     timeout-minutes: 15
-    runs-on: blacksmith-4vcpu-ubuntu-2404
+    runs-on: ubuntu-24.04
     permissions:
       contents: write # semantic-release verifies push permission even on a dry run
     outputs:
@@ -46,23 +46,23 @@ jobs:
           fi
 
       - name: Checkout repository
-        uses: useblacksmith/checkout@2b9fe87d796feea153b455ec2f3125b471a7b0e7 # v1
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          persist-credentials: false
           fetch-depth: 0
 
-      - name: Setup pnpm
-        uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
         with:
-          version: 12.18.0
+          bun-version: 1.4.4
 
       - name: Setup Node.js
         uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
         with:
           node-version: 24.22.2
-          cache: pnpm
 
       - name: Install dependencies
-        run: pnpm install --frozen-lockfile
+        run: bun install --frozen-lockfile
 
       - name: Resolve next version
         id: plan
@@ -71,7 +71,7 @@ jobs:
           RELEASE_TYPE: ${{ inputs.release_type }}
         run: |
           set -o pipefail
-          pnpm exec semantic-release --dry-run 2>&1 | tee /tmp/release-plan.log
+          bunx semantic-release --dry-run 2>&1 | tee /tmp/release-plan.log
 
       - name: Summarise the plan
         env:
@@ -99,13 +99,13 @@ jobs:
     name: Verify CI for release source
     needs: plan
     if: ${{ !inputs.dry_run && needs.plan.outputs.version != '' }}
-    runs-on: blacksmith-4vcpu-ubuntu-2404
+    runs-on: ubuntu-24.04
     timeout-minutes: 35
     permissions:
       contents: read
       actions: read
     steps:
-      - uses: useblacksmith/checkout@2b9fe87d796feea153b455ec2f3125b471a7b0e7 # v1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
@@ -148,7 +148,7 @@ jobs:
     needs: [plan, images, chart, npm]
     if: ${{ !inputs.dry_run && needs.plan.outputs.version != '' }}
     timeout-minutes: 15
-    runs-on: blacksmith-4vcpu-ubuntu-2404
+    runs-on: ubuntu-24.04
     permissions:
       contents: write
       issues: write
@@ -159,24 +159,24 @@ jobs:
       # The same token the API calls use, so the release commit and tag are not
       # pushed under a different identity than the one that was verified.
       - name: Checkout repository
-        uses: useblacksmith/checkout@2b9fe87d796feea153b455ec2f3125b471a7b0e7 # v1
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          persist-credentials: false
           fetch-depth: 0
           token: ${{ secrets.RELEASE_TOKEN || secrets.GITHUB_TOKEN }}
 
-      - name: Setup pnpm
-        uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
         with:
-          version: 12.18.0
+          bun-version: 1.4.4
 
       - name: Setup Node.js
         uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
         with:
           node-version: 24.22.2
-          cache: pnpm
 
       - name: Install dependencies
-        run: pnpm install --frozen-lockfile
+        run: bun install --frozen-lockfile
 
       # A release created with GITHUB_TOKEN does not trigger other workflows,
       # which would silence release-notify.yml.
@@ -192,7 +192,7 @@ jobs:
           GIT_COMMITTER_EMAIL: github-actions[bot]@users.noreply.github.com
         run: |
           node scripts/security/verify-release-source.mjs planned "$PLANNED_VERSION"
-          pnpm exec semantic-release
+          bunx semantic-release
 
       - name: Verify the released version matches the built images
         env:
@@ -208,7 +208,7 @@ jobs:
     name: Promote
     needs: [plan, release]
     timeout-minutes: 15
-    runs-on: blacksmith-4vcpu-ubuntu-2404
+    runs-on: ubuntu-24.04
     permissions:
       contents: read
       packages: write
@@ -266,13 +266,13 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          fetch-depth: 0
           persist-credentials: false
+          fetch-depth: 0
 
-      - name: Setup pnpm
-        uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
         with:
-          version: 12.18.0
+          bun-version: 1.4.4
 
       - name: Setup Node.js
         uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
@@ -286,7 +286,7 @@ jobs:
         run: node scripts/security/verify-release-source.mjs planned "$VERSION"
 
       - name: Install dependencies
-        run: pnpm install --frozen-lockfile
+        run: bun install --frozen-lockfile
 
       - name: Stamp release version
         env:
@@ -294,7 +294,7 @@ jobs:
         run: node scripts/release/apply-version.mjs "$RELEASE_VERSION"
 
       - name: Build @kaneo/plugin-sdk and @kaneo/config
-        run: pnpm --filter @kaneo/plugin-sdk --filter @kaneo/config build
+        run: bun run --filter @kaneo/plugin-sdk --filter @kaneo/config build
 
       # Bootstrap both package names and allow direct trusted publishing
       # from usekaneo/kaneo release.yml in npm before the first release.
@@ -320,6 +320,6 @@ jobs:
           [[ -n "${pending_packages[0]:-}" ]] || exit 0
           for package in "${pending_packages[@]}"; do
             npm pkg set "kaneoReleaseCommit=$GITHUB_SHA" --prefix "packages/$package"
-            pnpm --dir "packages/$package" pack --pack-destination "$RUNNER_TEMP/npm"
+            bun --cwd "packages/$package" pm pack --destination "$RUNNER_TEMP/npm"
             npm publish "$RUNNER_TEMP/npm/kaneo-$package-$VERSION.tgz" --access public --provenance --ignore-scripts
           done

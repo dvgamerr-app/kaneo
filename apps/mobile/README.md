@@ -38,22 +38,22 @@ Credentials are stored with `expo-secure-store`: in the iOS Keychain, and encryp
 
 ## Development
 
-Install dependencies from the repository root with `pnpm install`. The app uses native modules, so run it as a development build rather than in Expo Go:
+Install dependencies from the repository root with `bun install`. The app uses native modules, so run it as a development build rather than in Expo Go:
 
 ```bash
-pnpm --filter @kaneo/mobile android   # needs JDK 17 and the Android SDK
-pnpm --filter @kaneo/mobile ios       # needs macOS, Xcode and CocoaPods
-pnpm --filter @kaneo/mobile start     # Metro only, for an already installed development build
+bun run --filter @kaneo/mobile android   # needs JDK 17 and the Android SDK
+bun run --filter @kaneo/mobile ios       # needs macOS, Xcode and CocoaPods
+bun run --filter @kaneo/mobile start     # Metro only, for an already installed development build
 ```
 
-The `ios/` and `android/` folders are generated from `app.json` and the config plugins in `plugins/` (continuous native generation) and are not committed. Change native settings there, then regenerate with `pnpm --filter @kaneo/mobile exec expo prebuild --clean`.
+The `ios/` and `android/` folders are generated from `app.json` and the config plugins in `plugins/` (continuous native generation) and are not committed. Change native settings there, then regenerate with `bun run --filter @kaneo/mobile expo prebuild --clean`.
 
 Checks:
 
 ```bash
-pnpm --filter @kaneo/mobile lint
-pnpm --filter @kaneo/mobile typecheck
-pnpm --filter @kaneo/mobile test
+bun run --filter @kaneo/mobile lint
+bun run --filter @kaneo/mobile typecheck
+bun run --filter @kaneo/mobile test
 ```
 
 ## Release builds
@@ -76,7 +76,7 @@ Manual release builds fail if any signing secret is missing. PR artifacts carry 
 
 ### Build locally
 
-For Android, export `KANEO_ANDROID_KEYSTORE`, `KANEO_ANDROID_KEYSTORE_PASSWORD`, `KANEO_ANDROID_KEY_ALIAS` and `KANEO_ANDROID_KEY_PASSWORD` and run `pnpm --filter @kaneo/mobile exec expo run:android --variant release`. With the keystore path unset, local APKs use the debug key. For iOS, build with `pnpm --filter @kaneo/mobile exec expo run:ios --configuration Release`.
+For Android, export `KANEO_ANDROID_KEYSTORE`, `KANEO_ANDROID_KEYSTORE_PASSWORD`, `KANEO_ANDROID_KEY_ALIAS` and `KANEO_ANDROID_KEY_PASSWORD` and run `bun run --filter @kaneo/mobile expo run:android --variant release`. With the keystore path unset, local APKs use the debug key. For iOS, build with `bun run --filter @kaneo/mobile expo run:ios --configuration Release`.
 
 ## Project layout
 
