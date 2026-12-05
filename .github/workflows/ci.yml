@@ -622,6 +622,7 @@ jobs:
     name: PR Report
     if: ${{ always() && github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && github.actor != 'dependabot[bot]' }}
     needs:
+      - smoke
       - ci-result
       - unit
       - build
@@ -634,4 +635,4 @@ jobs:
     with:
       title: kaneo / PR Quality Gate
       quality_checks: ${{ needs.qlty.outputs.checks }}
-      tester_checks: ${{ format('[{{"name":"CI Gate","outcome":"{0}","result":"CI Gate job"}},{{"name":"Unit Tests","outcome":"{1}","result":"Unit Tests job"}},{{"name":"Build","outcome":"{2}","result":"Build job"}},{{"name":"Project checks","outcome":"{3}","result":"Project checks job"}}]', needs.ci-result.result, needs.unit.result, needs.build.result, needs.quality.result) }}
+      tester_checks: ${{ format('[{{"name":"CI Gate","outcome":"{0}","result":"CI Gate job"}},{{"name":"Unit Tests","outcome":"{1}","result":"Unit Tests job"}},{{"name":"Build","outcome":"{2}","result":"Build job"}},{{"name":"Project checks","outcome":"{3}","result":"Project checks job"}},{{"name":"Browser test results","outcome":"{4}","result":"{5} passed · {6} failed · {7} skipped · [Test report]({8})"}}]', needs.ci-result.result, needs.unit.result, needs.build.result, needs.quality.result, needs.smoke.outputs.test_conclusion || needs.smoke.result, needs.smoke.outputs.tests_passed || 'unavailable', needs.smoke.outputs.tests_failed || 'unavailable', needs.smoke.outputs.tests_skipped || 'unavailable', needs.smoke.outputs.tests_url) }}
