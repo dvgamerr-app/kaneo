@@ -135,9 +135,9 @@ export function WikiBlockControls({ editor }: { editor: Editor }) {
     if (action === "duplicate")
       editor.view.dispatch(tr.insert(rowPos + row.nodeSize, row));
     else if (action === "clear") {
-      const cells = row.content.content.map((cell) =>
-        cell.type.createAndFill(cell.attrs)!,
-      );
+      const cells = row.content.content.map((cell) => {
+        return cell.type.createAndFill(cell.attrs)!;
+      });
       editor.view.dispatch(
         tr.replaceWith(
           rowPos + 1,

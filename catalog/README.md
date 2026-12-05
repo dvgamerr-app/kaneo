@@ -55,15 +55,15 @@ A maintainer reviews the entry and merges it. Your plugin shows up on kaneo.app 
 }
 ```
 
-| Field | Required | Description |
-| --- | --- | --- |
-| `package` | Yes | The npm package name, as people pass it to `kaneo plugin add`. |
-| `repository` | Yes | The public source repository, as an `https://` URL. |
-| `description` | Yes | One line, up to 160 characters, about what the plugin does. |
-| `maintainers` | Yes | GitHub usernames of the people responsible for the plugin, without `@`. |
-| `kaneo` | Yes | The Kaneo versions the plugin supports, as a semver range. Keep it in line with `engines.kaneo`. |
-| `addedAt` | Yes | The date you open the pull request, as `YYYY-MM-DD`. |
-| `homepage` | No | A documentation or project page, as an `https://` URL. |
+| Field         | Required | Description                                                                                      |
+| ------------- | -------- | ------------------------------------------------------------------------------------------------ |
+| `package`     | Yes      | The npm package name, as people pass it to `kaneo plugin add`.                                   |
+| `repository`  | Yes      | The public source repository, as an `https://` URL.                                              |
+| `description` | Yes      | One line, up to 160 characters, about what the plugin does.                                      |
+| `maintainers` | Yes      | GitHub usernames of the people responsible for the plugin, without `@`.                          |
+| `kaneo`       | Yes      | The Kaneo versions the plugin supports, as a semver range. Keep it in line with `engines.kaneo`. |
+| `addedAt`     | Yes      | The date you open the pull request, as `YYYY-MM-DD`.                                             |
+| `homepage`    | No       | A documentation or project page, as an `https://` URL.                                           |
 
 `schema.json` describes the same format for editors.
 

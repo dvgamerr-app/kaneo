@@ -13,7 +13,7 @@ ENV SENTRY_ORG=$SENTRY_ORG
 ENV SENTRY_PROJECT=$SENTRY_PROJECT
 
 # Install build dependencies in a single layer
-RUN apk add --no-cache python3 make g++
+RUN apk add --no-cache 'python3>=3.12' 'make>=4.4' 'g++>=13.2'
 
 WORKDIR /app
 

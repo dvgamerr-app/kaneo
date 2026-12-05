@@ -43,6 +43,7 @@ jobs:
         uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
         with:
           bun-version: 1.4.4
+          no-cache: true
 
       # No registry-url here on purpose: it writes an .npmrc referencing
       # NODE_AUTH_TOKEN, and npm only attempts the tokenless OIDC exchange when

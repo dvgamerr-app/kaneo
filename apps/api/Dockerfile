@@ -4,7 +4,7 @@ FROM --platform=$BUILDPLATFORM node:24.22.2-alpine AS builder
 COPY --from=oven/bun:1-alpine /usr/local/bin/bun /usr/local/bin/bun
 
 # Install build dependencies in a single layer
-RUN apk add --no-cache python3 make g++
+RUN apk add --no-cache 'python3>=3.12' 'make>=4.4' 'g++>=13.2'
 
 WORKDIR /app
 
@@ -127,9 +127,11 @@ COPY --from=builder --chown=appuser:appuser /app/packages/plugin-loader/dist ./p
 COPY --from=builder --chown=appuser:appuser /app/packages/cli/dist ./packages/cli/dist
 
 # Fail the build early if the runtime dependency layout is broken on the target architecture
-RUN cd /app/apps/api && node -e "const fs=require('fs');for(const m of ['bcryptjs','hono','pg','drizzle-orm','better-auth','ioredis','valibot','octokit','@modelcontextprotocol/sdk']){fs.accessSync('node_modules/'+m+'/package.json')}for(const m of ['email','permissions','importers','plugin-sdk','plugin-loader','gantt','mermaid']){fs.accessSync('node_modules/@kaneo/'+m+'/dist/index.js')}fs.accessSync('node_modules/@kaneo/gantt/dist/web/index.js');fs.accessSync('node_modules/@kaneo/mermaid/dist/web/index.js');fs.accessSync('/app/packages/cli/dist/kaneo.mjs')" && \
+WORKDIR /app/apps/api
+RUN node -e "const fs=require('fs');for(const m of ['bcryptjs','hono','pg','drizzle-orm','better-auth','ioredis','valibot','octokit','@modelcontextprotocol/sdk']){fs.accessSync('node_modules/'+m+'/package.json')}for(const m of ['email','permissions','importers','plugin-sdk','plugin-loader','gantt','mermaid']){fs.accessSync('node_modules/@kaneo/'+m+'/dist/index.js')}fs.accessSync('node_modules/@kaneo/gantt/dist/web/index.js');fs.accessSync('node_modules/@kaneo/mermaid/dist/web/index.js');fs.accessSync('/app/packages/cli/dist/kaneo.mjs')" && \
   node -e "require.resolve('semver')" && \
   node --input-type=module -e "import { registerTools } from '@kaneo/mcp/tools'; if (typeof registerTools !== 'function') process.exit(1)"
+WORKDIR /app
 
 COPY --chown=appuser:appuser deploy/kaneo-cli.sh /usr/local/bin/kaneo
 RUN chmod +x /usr/local/bin/kaneo

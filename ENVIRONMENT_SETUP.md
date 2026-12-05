@@ -74,14 +74,14 @@ Sign-in email eligibility checks and delivery run in the API process after the r
 
 ## Troubleshooting
 
-| Symptom | Check |
-| --- | --- |
-| API cannot resolve `postgres` | Use `localhost` in the database URL when the API runs on your host. |
-| Database authentication fails | Confirm the database exists and the URL matches its actual user and password. |
-| Browser requests reach the wrong API | Check `apps/web/.env.local`, then restart Vite. |
-| CORS or WebSocket origin error | Set `KANEO_CLIENT_URL` to the exact browser origin. Put additional allowed origins in the comma-separated `CORS_ORIGINS` value. |
-| OAuth returns to the wrong address | Check `KANEO_API_URL` and the provider callback URL. |
-| Sign-in breaks after restarting | Keep `AUTH_SECRET` unchanged and ensure every API process uses the same value. |
-| Upload URL cannot be reached | Use an endpoint the browser can resolve, not a Docker-only storage hostname. |
+| Symptom                              | Check                                                                                                                           |
+| ------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------- |
+| API cannot resolve `postgres`        | Use `localhost` in the database URL when the API runs on your host.                                                             |
+| Database authentication fails        | Confirm the database exists and the URL matches its actual user and password.                                                   |
+| Browser requests reach the wrong API | Check `apps/web/.env.local`, then restart Vite.                                                                                 |
+| CORS or WebSocket origin error       | Set `KANEO_CLIENT_URL` to the exact browser origin. Put additional allowed origins in the comma-separated `CORS_ORIGINS` value. |
+| OAuth returns to the wrong address   | Check `KANEO_API_URL` and the provider callback URL.                                                                            |
+| Sign-in breaks after restarting      | Keep `AUTH_SECRET` unchanged and ensure every API process uses the same value.                                                  |
+| Upload URL cannot be reached         | Use an endpoint the browser can resolve, not a Docker-only storage hostname.                                                    |
 
 For deployed instances, use the [self-hosting guide](https://kaneo.app/docs/core/installation) and [operations troubleshooting](https://kaneo.app/docs/core/operations/troubleshooting).

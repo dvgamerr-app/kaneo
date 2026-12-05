@@ -1,2 +1,8 @@
 # The OpenAPI generator verifies this file byte for byte.
 apps/docs/openapi.json
+
+# TanStack Router regenerates this file and requires formatter exclusion.
+apps/web/src/routeTree.gen.ts
+
+# Drizzle owns snapshot and migration-journal serialization.
+apps/api/drizzle/meta/*.json

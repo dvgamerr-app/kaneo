@@ -122,6 +122,7 @@ removing the label, or closing the issue all trigger a recheck of open PRs.
 ### The Process
 
 1. **Create a branch** for your work:
+
 ```bash
 git checkout -b fix/whatever-youre-fixing
 # or
@@ -131,6 +132,7 @@ git checkout -b feat/cool-new-feature
 2. **Make your changes** and test them locally (`bun run test` for unit tests; `bun run test:integration` for API integration tests with PostgreSQL)
 
 3. **Commit using conventional commits**:
+
 ```bash
 git commit -m "fix: resolve calendar date selection bug"
 git commit -m "feat: add bulk task operations"
@@ -138,6 +140,7 @@ git commit -m "docs: update deployment guide"
 ```
 
 4. **Push and create a PR**:
+
 ```bash
 git push origin your-branch-name
 ```
@@ -222,13 +225,13 @@ Review translations by hand for completeness. The `i18n:check` command checks ca
 
 The root `package.json` includes scripts to keep locale files in sync:
 
-| Command | Description |
-| ------- | ----------- |
-| `bun run i18n:check [locale]` | Compares `en-US.json` with the other locale files and reports missing or extra keys. You can filter by locale, for example `bun run i18n:check de-DE`. |
-| `bun run i18n:check:fix [locale]` | Adds missing keys to other locale files using the English source text from `en-US.json`. |
-| `bun run i18n:report` | Scans `.ts` and `.tsx` files in the React app and reports missing keys, unused locale keys, and dynamic translation calls that static analysis cannot verify. |
-| `bun run i18n:report:fix` | Removes unused keys from `en-US.json` and the other locale files. |
-| `bun run i18n:schema` | Generates [`i18n/schema.json`](./i18n/schema.json) from `en-US.json` for editor and tooling validation. |
+| Command                           | Description                                                                                                                                                   |
+| --------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `bun run i18n:check [locale]`     | Compares `en-US.json` with the other locale files and reports missing or extra keys. You can filter by locale, for example `bun run i18n:check de-DE`.        |
+| `bun run i18n:check:fix [locale]` | Adds missing keys to other locale files using the English source text from `en-US.json`.                                                                      |
+| `bun run i18n:report`             | Scans `.ts` and `.tsx` files in the React app and reports missing keys, unused locale keys, and dynamic translation calls that static analysis cannot verify. |
+| `bun run i18n:report:fix`         | Removes unused keys from `en-US.json` and the other locale files.                                                                                             |
+| `bun run i18n:schema`             | Generates [`i18n/schema.json`](./i18n/schema.json) from `en-US.json` for editor and tooling validation.                                                       |
 
 #### Adding a new locale
 

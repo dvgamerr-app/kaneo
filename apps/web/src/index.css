@@ -113,7 +113,6 @@ input:-webkit-autofill:active {
   }
 }
 
-
 @theme inline {
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
@@ -224,22 +223,11 @@ input:-webkit-autofill:active {
 }
 
 :root {
-  --font-sans:
-    "Geist Variable",
-    ui-sans-serif,
-    system-ui,
-    sans-serif;
+  --font-sans: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
   --font-heading: var(--font-sans);
   --font-mono:
-    "Geist Mono Variable",
-    ui-monospace,
-    SFMono-Regular,
-    Menlo,
-    Monaco,
-    Consolas,
-    "Liberation Mono",
-    "Courier New",
-    monospace;
+    "Geist Mono Variable", ui-monospace, SFMono-Regular, Menlo, Monaco,
+    Consolas, "Liberation Mono", "Courier New", monospace;
   --radius: 0.625rem;
   --accent: --alpha(var(--color-black) / 4%);
   --accent-foreground: var(--color-neutral-800);
@@ -254,7 +242,11 @@ input:-webkit-autofill:active {
   --info-foreground: var(--color-blue-700);
   --input: --alpha(var(--color-black) / 10%);
   --muted: --alpha(var(--color-black) / 4%);
-  --muted-foreground: color-mix(in srgb, var(--color-neutral-500) 90%, var(--color-black));
+  --muted-foreground: color-mix(
+    in srgb,
+    var(--color-neutral-500) 90%,
+    var(--color-black)
+  );
   --popover: var(--color-white);
   --popover-foreground: var(--color-neutral-800);
   --primary: var(--color-neutral-800);
@@ -347,14 +339,22 @@ input:-webkit-autofill:active {
   --border: --alpha(var(--color-white) / 6%);
   --card: color-mix(in srgb, var(--background) 98%, var(--color-white));
   --card-foreground: var(--color-neutral-100);
-  --destructive: color-mix(in srgb, var(--color-red-500) 90%, var(--color-white));
+  --destructive: color-mix(
+    in srgb,
+    var(--color-red-500) 90%,
+    var(--color-white)
+  );
   --destructive-foreground: var(--color-red-400);
   --foreground: var(--color-neutral-100);
   --info: var(--color-blue-500);
   --info-foreground: var(--color-blue-400);
   --input: --alpha(var(--color-white) / 8%);
   --muted: --alpha(var(--color-white) / 4%);
-  --muted-foreground: color-mix(in srgb, var(--color-neutral-500) 90%, var(--color-white));
+  --muted-foreground: color-mix(
+    in srgb,
+    var(--color-neutral-500) 90%,
+    var(--color-white)
+  );
   --popover: color-mix(in srgb, var(--background) 98%, var(--color-white));
   --popover-foreground: var(--color-neutral-100);
   --primary: var(--color-neutral-100);
@@ -497,7 +497,8 @@ input:-webkit-autofill:active {
     border-radius: 999px;
     background: color-mix(in srgb, var(--background) 82%, transparent);
     color: color-mix(in srgb, var(--foreground) 76%, transparent);
-    box-shadow: 0 4px 16px color-mix(in srgb, var(--background) 68%, transparent);
+    box-shadow: 0 4px 16px
+      color-mix(in srgb, var(--background) 68%, transparent);
     transition:
       background-color 0.15s ease,
       border-color 0.15s ease,
@@ -912,7 +913,10 @@ input:-webkit-autofill:active {
     margin-top: 0.2rem;
   }
 
-  .kaneo-tiptap-content .ProseMirror li[data-type="taskItem"] [data-slot="checkbox"] {
+  .kaneo-tiptap-content
+    .ProseMirror
+    li[data-type="taskItem"]
+    [data-slot="checkbox"] {
     margin-top: 0;
   }
 
@@ -921,7 +925,11 @@ input:-webkit-autofill:active {
     line-height: 1.45;
   }
 
-  .kaneo-tiptap-content .ProseMirror li[data-type="taskItem"][data-checked="true"] > div p {
+  .kaneo-tiptap-content
+    .ProseMirror
+    li[data-type="taskItem"][data-checked="true"]
+    > div
+    p {
     color: color-mix(in srgb, var(--foreground) 62%, transparent);
     text-decoration: line-through;
   }
@@ -1126,13 +1134,27 @@ input:-webkit-autofill:active {
     background: color-mix(in srgb, var(--primary) 16%, transparent);
   }
 
-  [data-wiki-color="blue"] { --wiki-row-color: var(--color-blue-500); }
-  [data-wiki-color="green"] { --wiki-row-color: var(--color-green-500); }
-  [data-wiki-color="amber"] { --wiki-row-color: var(--color-amber-500); }
-  [data-wiki-color="rose"] { --wiki-row-color: var(--color-rose-500); }
-  .wiki-row-swatch { background: var(--wiki-row-color, var(--background)); }
+  [data-wiki-color="blue"] {
+    --wiki-row-color: var(--color-blue-500);
+  }
+  [data-wiki-color="green"] {
+    --wiki-row-color: var(--color-green-500);
+  }
+  [data-wiki-color="amber"] {
+    --wiki-row-color: var(--color-amber-500);
+  }
+  [data-wiki-color="rose"] {
+    --wiki-row-color: var(--color-rose-500);
+  }
+  .wiki-row-swatch {
+    background: var(--wiki-row-color, var(--background));
+  }
   .kaneo-tiptap-content tr[data-wiki-color] > :is(td, th) {
-    background: color-mix(in srgb, var(--wiki-row-color) 22%, var(--background));
+    background: color-mix(
+      in srgb,
+      var(--wiki-row-color) 22%,
+      var(--background)
+    );
   }
 
   .kaneo-tiptap-content .ProseMirror .tableWrapper {
@@ -1167,7 +1189,8 @@ input:-webkit-autofill:active {
     word-break: break-word;
   }
 
-  .kaneo-tiptap-content .ProseMirror
+  .kaneo-tiptap-content
+    .ProseMirror
     [data-type="kaneo-embed"].ProseMirror-selectednode {
     border-color: color-mix(in srgb, var(--ring) 82%, var(--border));
     box-shadow:
@@ -1175,7 +1198,10 @@ input:-webkit-autofill:active {
       0 0 0 1px color-mix(in srgb, var(--ring) 70%, transparent) inset;
   }
 
-  .kaneo-tiptap-content .ProseMirror [data-type="kaneo-embed"] .kaneo-embed-unsupported {
+  .kaneo-tiptap-content
+    .ProseMirror
+    [data-type="kaneo-embed"]
+    .kaneo-embed-unsupported {
     padding: 0.62rem 0.72rem;
     font-size: 0.78rem;
     color: color-mix(in srgb, var(--foreground) 62%, transparent);
@@ -1475,7 +1501,9 @@ input:-webkit-autofill:active {
     outline: none;
   }
 
-  .kaneo-comment-editor-shell-readonly .kaneo-comment-editor-content .ProseMirror {
+  .kaneo-comment-editor-shell-readonly
+    .kaneo-comment-editor-content
+    .ProseMirror {
     min-height: 0;
     max-height: none;
     overflow: visible;
@@ -1597,7 +1625,10 @@ input:-webkit-autofill:active {
     line-height: 1.45;
   }
 
-  .kaneo-comment-editor-prose li[data-type="taskItem"][data-checked="true"] > div p {
+  .kaneo-comment-editor-prose
+    li[data-type="taskItem"][data-checked="true"]
+    > div
+    p {
     color: color-mix(in srgb, var(--foreground) 62%, transparent);
     text-decoration: line-through;
   }
@@ -1757,5 +1788,4 @@ input:-webkit-autofill:active {
   body.kaneo-dragging * {
     cursor: grabbing !important;
   }
-
 }

@@ -13,7 +13,7 @@ export const icons = {
   // Kaneo: the copy and show-source actions of the editor
   copy: '<rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5A1.5 1.5 0 0 0 9 1.5H3A1.5 1.5 0 0 0 1.5 3v6A1.5 1.5 0 0 0 3 10.5h.5"/>',
   check: '<path d="M3 8.5l3 3 7-7"/>',
-  source: '<path d="M5.5 4L1.5 8l4 4M10.5 4l4 4-4 4"/>'
-}
+  source: '<path d="M5.5 4L1.5 8l4 4M10.5 4l4 4-4 4"/>',
+};
 export const icon = (name) =>
-  `<svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">${icons[name]}</svg>`
+  `<svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">${icons[name]}</svg>`;

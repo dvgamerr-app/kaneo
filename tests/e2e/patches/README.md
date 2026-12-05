@@ -25,8 +25,7 @@ new response restrictions and cookies from 304 headers; an ineligible or
 mismatched response cannot authorize replay of an old body. An invalid 304 now
 fails closed and may require an unconditional retry by the caller.
 
-Both installed consumers (got 11/cacheable-request 7 and got 12/cacheable-request
-10) receive the same patch. Got disables caching by default, so dependency
+Both installed consumers (got 11/cacheable-request 7 and got 12/cacheable-request 10) receive the same patch. Got disables caching by default, so dependency
 presence alone does not establish a reachable shared cache in the BrowserStack
 SDK. Tests deliberately enable or exercise cache policies using synthetic data.
 

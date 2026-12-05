@@ -53,6 +53,7 @@ jobs:
       - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
         with:
           bun-version: 1.4.4
+          no-cache: true
         if: steps.classify.outputs.skip_browserstack != 'true'
       - run: bun install --cwd tests/e2e --frozen-lockfile --ignore-scripts
         if: steps.classify.outputs.skip_browserstack != 'true'

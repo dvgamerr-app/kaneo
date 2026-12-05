@@ -90,10 +90,10 @@ A minimal `tsconfig.json` for editor support and type checking:
 
 The ID namespaces your routes and your stored data. By default Kaneo derives it from the package name: lowercase, without the leading `@`, with each run of other characters replaced by `-`, and at most 64 characters.
 
-| Package name | Plugin ID |
-| --- | --- |
+| Package name                 | Plugin ID                    |
+| ---------------------------- | ---------------------------- |
 | `kaneo-plugin-task-progress` | `kaneo-plugin-task-progress` |
-| `@acme/kaneo-reports` | `acme-kaneo-reports` |
+| `@acme/kaneo-reports`        | `acme-kaneo-reports`         |
 
 To pick a shorter one, set `"kaneo": { "id": "task-progress" }`. An ID must start with a lowercase letter or digit and contain only lowercase letters, digits, and `-`.
 
@@ -124,14 +124,14 @@ A plugin without options calls `definePlugin(import.meta.url)`.
 
 A plugin has two kinds of configuration:
 
-| | Options | Settings |
-| --- | --- | --- |
-| Set by | The operator, in `kaneo.config.ts` | Workspace admins, under **Settings → Workspace → Plugins** |
-| Applies to | The whole instance | One workspace |
-| Declared in | `definePlugin`, as a schema | `defineServer`, as form fields |
-| Validated | At startup | When saved |
-| Read on the server | `kaneo.options` | `await kaneo.settings(workspaceId)` |
-| Read in the browser | Not available | `usePlugin().settings`, without secret fields |
+|                     | Options                            | Settings                                                   |
+| ------------------- | ---------------------------------- | ---------------------------------------------------------- |
+| Set by              | The operator, in `kaneo.config.ts` | Workspace admins, under **Settings → Workspace → Plugins** |
+| Applies to          | The whole instance                 | One workspace                                              |
+| Declared in         | `definePlugin`, as a schema        | `defineServer`, as form fields                             |
+| Validated           | At startup                         | When saved                                                 |
+| Read on the server  | `kaneo.options`                    | `await kaneo.settings(workspaceId)`                        |
+| Read in the browser | Not available                      | `usePlugin().settings`, without secret fields              |
 
 Use options for instance-wide behavior and credentials that operators read from the environment. Use settings for choices that differ between teams, including per-workspace secrets.
 
@@ -169,7 +169,10 @@ export default defineServer(taskProgress, {
       async (c) => {
         const { value } = await c.req.json<{ value: number }>();
         if (!Number.isInteger(value) || value < 0 || value > 100) {
-          return c.json({ error: "Progress must be a whole number from 0 to 100" }, 400);
+          return c.json(
+            { error: "Progress must be a whole number from 0 to 100" },
+            400,
+          );
         }
         await kaneo
           .storage(c.get("workspaceId"))
@@ -194,19 +197,19 @@ A plugin without options calls `defineServer({ settings, setup })` instead.
 
 ### What `setup` receives
 
-| Member | Use it to |
-| --- | --- |
-| `kaneo.plugin` | Read your plugin's `id` and installed `version`. |
-| `kaneo.options` | Read the operator's validated options. |
-| `kaneo.log` | Log with `info`, `warn`, and `error`. Each line is prefixed with your plugin ID. |
-| `kaneo.routes` | Add authenticated routes under `/api/plugins/<id>/`. It is a [Hono](https://hono.dev) app. |
-| `kaneo.webhooks` | Add unauthenticated routes under `/api/plugins/<id>/webhooks/`. |
-| `kaneo.guard` | Check workspace access, permissions, and that the plugin is on, with `workspace`, `project`, and `task`. |
-| `kaneo.on` | React to task, comment, and project events. |
-| `kaneo.storage(workspaceId)` | Read and write JSON values for one workspace. |
-| `kaneo.settings(workspaceId)` | Read one workspace's settings, with defaults applied. |
-| `kaneo.enabledWorkspaces()` | List the IDs of workspaces that turned the plugin on. |
-| `kaneo.schedule(name, cron, run)` | Attempt a job on a UTC schedule, at most once per occurrence across API instances. |
+| Member                            | Use it to                                                                                                |
+| --------------------------------- | -------------------------------------------------------------------------------------------------------- |
+| `kaneo.plugin`                    | Read your plugin's `id` and installed `version`.                                                         |
+| `kaneo.options`                   | Read the operator's validated options.                                                                   |
+| `kaneo.log`                       | Log with `info`, `warn`, and `error`. Each line is prefixed with your plugin ID.                         |
+| `kaneo.routes`                    | Add authenticated routes under `/api/plugins/<id>/`. It is a [Hono](https://hono.dev) app.               |
+| `kaneo.webhooks`                  | Add unauthenticated routes under `/api/plugins/<id>/webhooks/`.                                          |
+| `kaneo.guard`                     | Check workspace access, permissions, and that the plugin is on, with `workspace`, `project`, and `task`. |
+| `kaneo.on`                        | React to task, comment, and project events.                                                              |
+| `kaneo.storage(workspaceId)`      | Read and write JSON values for one workspace.                                                            |
+| `kaneo.settings(workspaceId)`     | Read one workspace's settings, with defaults applied.                                                    |
+| `kaneo.enabledWorkspaces()`       | List the IDs of workspaces that turned the plugin on.                                                    |
+| `kaneo.schedule(name, cron, run)` | Attempt a job on a UTC schedule, at most once per occurrence across API instances.                       |
 
 Plugins work through this context and never through Kaneo's database tables. That keeps workspace permissions enforced and lets Kaneo change its schema without breaking plugins.
 
@@ -311,9 +314,13 @@ import { ProgressView } from "./progress-view.js";
 import "./web.css";
 
 export default defineWeb({
-  projectViews: [{ id: "progress", title: "Progress", component: ProgressView }],
+  projectViews: [
+    { id: "progress", title: "Progress", component: ProgressView },
+  ],
   taskPanels: [{ id: "progress", title: "Progress", component: ProgressPanel }],
-  pages: [{ id: "overview", title: "Progress overview", component: ProgressOverview }],
+  pages: [
+    { id: "overview", title: "Progress overview", component: ProgressOverview },
+  ],
   commands: [
     {
       id: "copy-project-id",
@@ -339,15 +346,15 @@ export default defineWeb({
 });
 ```
 
-| Key | Where it appears | Component props |
-| --- | --- | --- |
-| `projectViews` | A layout in the project's **Display** menu, next to Board, List, and Calendar | `workspaceId`, `projectId` |
-| `taskPanels` | A section in the task detail sheet and on the full task page | `workspaceId`, `projectId`, `taskId` |
-| `pages` | A sidebar entry and its page | `workspaceId` |
-| `commands` | An item in the command palette | `run` receives `workspaceId`, `projectId`, and `navigate` |
-| `codeBlocks` | A preview under every fenced code block in its `language`, in task descriptions, comments, and wiki pages | `code`, `theme`, `actions` |
-| `settingsPanel` | Your own UI below the generated settings form | `workspaceId` |
-| `translations` | Strings for `useT`, keyed by locale such as `en-US` | |
+| Key             | Where it appears                                                                                          | Component props                                           |
+| --------------- | --------------------------------------------------------------------------------------------------------- | --------------------------------------------------------- |
+| `projectViews`  | A layout in the project's **Display** menu, next to Board, List, and Calendar                             | `workspaceId`, `projectId`                                |
+| `taskPanels`    | A section in the task detail sheet and on the full task page                                              | `workspaceId`, `projectId`, `taskId`                      |
+| `pages`         | A sidebar entry and its page                                                                              | `workspaceId`                                             |
+| `commands`      | An item in the command palette                                                                            | `run` receives `workspaceId`, `projectId`, and `navigate` |
+| `codeBlocks`    | A preview under every fenced code block in its `language`, in task descriptions, comments, and wiki pages | `code`, `theme`, `actions`                                |
+| `settingsPanel` | Your own UI below the generated settings form                                                             | `workspaceId`                                             |
+| `translations`  | Strings for `useT`, keyed by locale such as `en-US`                                                       |                                                           |
 
 Views and pages also accept an `icon`, any React component that takes a `className`. Kaneo renders each contribution inside its own error boundary and suspense boundary, and only in workspaces that turned the plugin on.
 
@@ -406,7 +413,12 @@ Components read Kaneo's state through hooks from `@kaneo/plugin-sdk/web`:
 ```tsx
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Button, Spinner } from "@kaneo/plugin-sdk/ui";
-import { usePlugin, usePluginApi, useT, type TaskPanelProps } from "@kaneo/plugin-sdk/web";
+import {
+  usePlugin,
+  usePluginApi,
+  useT,
+  type TaskPanelProps,
+} from "@kaneo/plugin-sdk/web";
 
 export function ProgressPanel({ taskId }: TaskPanelProps) {
   const { id } = usePlugin();
@@ -428,14 +440,20 @@ export function ProgressPanel({ taskId }: TaskPanelProps) {
 
   if (progress.isLoading) return <Spinner />;
   if (progress.error) {
-    return <p className="taskprogress:text-sm taskprogress:text-destructive">{t("loadFailed")}</p>;
+    return (
+      <p className="taskprogress:text-sm taskprogress:text-destructive">
+        {t("loadFailed")}
+      </p>
+    );
   }
 
   const value = progress.data?.value ?? 0;
 
   return (
     <div className="taskprogress:flex taskprogress:items-center taskprogress:gap-2">
-      <span className="taskprogress:text-sm taskprogress:text-muted-foreground">{t("percent", { value })}</span>
+      <span className="taskprogress:text-sm taskprogress:text-muted-foreground">
+        {t("percent", { value })}
+      </span>
       <Button
         size="sm"
         variant="outline"
@@ -449,18 +467,18 @@ export function ProgressPanel({ taskId }: TaskPanelProps) {
 }
 ```
 
-| Hook | Returns |
-| --- | --- |
-| `usePlugin()` | Your plugin's `id`, `version`, the current `workspaceId`, and its `settings` without secret fields |
-| `usePluginApi()` | A client for your routes, with paths relative to `/api/plugins/<id>` |
-| `useKaneoApi()` | The same client for Kaneo's own API, acting as the signed-in user |
-| `useTask(taskId)` | One task as `{ data, isLoading, error }` |
-| `useTasks(projectId)` | A project's tasks as `{ data, isLoading, error }` |
-| `useProjectView()` | Inside a project view, the tasks after Kaneo's search and filters, plus every task in scope |
-| `useCurrentUser()` | The signed-in user, or `null` |
-| `useT()` | A translate function for your `translations` |
-| `useNavigate()` | A function that navigates within Kaneo |
-| `useOpenTask()` | A function that opens a task by ID |
+| Hook                  | Returns                                                                                            |
+| --------------------- | -------------------------------------------------------------------------------------------------- |
+| `usePlugin()`         | Your plugin's `id`, `version`, the current `workspaceId`, and its `settings` without secret fields |
+| `usePluginApi()`      | A client for your routes, with paths relative to `/api/plugins/<id>`                               |
+| `useKaneoApi()`       | The same client for Kaneo's own API, acting as the signed-in user                                  |
+| `useTask(taskId)`     | One task as `{ data, isLoading, error }`                                                           |
+| `useTasks(projectId)` | A project's tasks as `{ data, isLoading, error }`                                                  |
+| `useProjectView()`    | Inside a project view, the tasks after Kaneo's search and filters, plus every task in scope        |
+| `useCurrentUser()`    | The signed-in user, or `null`                                                                      |
+| `useT()`              | A translate function for your `translations`                                                       |
+| `useNavigate()`       | A function that navigates within Kaneo                                                             |
+| `useOpenTask()`       | A function that opens a task by ID                                                                 |
 
 The hooks only work inside Kaneo's web app.
 
@@ -512,13 +530,13 @@ npm run build
 
 `kaneo-plugin build` writes:
 
-| File | Contents |
-| --- | --- |
-| `dist/index.js` | The factory from `src/index.ts` |
-| `dist/index.d.ts` | Its types, for `kaneo.config.ts` |
-| `dist/server.js` | The server entry from `src/server.ts` |
-| `dist/web/index.js` | The web entry from `src/web.tsx` |
-| `dist/web/index.css` | The styles your web entry imports |
+| File                 | Contents                              |
+| -------------------- | ------------------------------------- |
+| `dist/index.js`      | The factory from `src/index.ts`       |
+| `dist/index.d.ts`    | Its types, for `kaneo.config.ts`      |
+| `dist/server.js`     | The server entry from `src/server.ts` |
+| `dist/web/index.js`  | The web entry from `src/web.tsx`      |
+| `dist/web/index.css` | The styles your web entry imports     |
 
 Every dependency is bundled in, except the shared modules Kaneo provides. Plugins cannot use install scripts or native modules: the same files must work on a laptop, in a container, and on any CPU architecture.
 

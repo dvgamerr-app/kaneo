@@ -4,24 +4,24 @@ An example Kaneo plugin that tracks a percent value (0 to 100) on every task. It
 
 ## What it shows
 
-| File | What it demonstrates |
-|---|---|
-| `src/index.ts` | The typed factory. Operators call `taskProgress({ autoComplete: true })` in `kaneo.config.ts`, and the Zod schema validates the options at boot. |
-| `src/server.ts` | `defineServer()` with a workspace setting (`doneStatus`), guarded routes, per-workspace storage and event handlers. |
-| `src/server/` | The routes and events, split into small modules. |
-| `src/web.tsx` | `defineWeb()` with a project view, a task panel and en-US translations. |
-| `src/web/` | React components and TanStack Query hooks that call the plugin's routes through `usePluginApi()`. |
-| `src/web.css` | Plain CSS that uses Kaneo's CSS variables, so the plugin follows light and dark mode. Class names start with `ktp-`. |
+| File            | What it demonstrates                                                                                                                             |
+| --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `src/index.ts`  | The typed factory. Operators call `taskProgress({ autoComplete: true })` in `kaneo.config.ts`, and the Zod schema validates the options at boot. |
+| `src/server.ts` | `defineServer()` with a workspace setting (`doneStatus`), guarded routes, per-workspace storage and event handlers.                              |
+| `src/server/`   | The routes and events, split into small modules.                                                                                                 |
+| `src/web.tsx`   | `defineWeb()` with a project view, a task panel and en-US translations.                                                                          |
+| `src/web/`      | React components and TanStack Query hooks that call the plugin's routes through `usePluginApi()`.                                                |
+| `src/web.css`   | Plain CSS that uses Kaneo's CSS variables, so the plugin follows light and dark mode. Class names start with `ktp-`.                             |
 
 ### Server
 
 Routes live under `/api/plugins/kaneo-plugin-task-progress`. The id comes from the package name.
 
-| Route | Guard | Response |
-|---|---|---|
-| `GET /projects/:projectId/progress` | `task: ["read"]` on the project | `{ progress: { [taskId]: number } }` |
-| `GET /projects/:projectId/tasks/:taskId/progress` | `task: ["read"]` on the task | `{ value: number }` |
-| `PUT /projects/:projectId/tasks/:taskId/progress` | `task: ["update"]` on the task | `{ value: number }`, or `400` unless the body is `{ value }` with a whole number from 0 to 100 |
+| Route                                             | Guard                           | Response                                                                                       |
+| ------------------------------------------------- | ------------------------------- | ---------------------------------------------------------------------------------------------- |
+| `GET /projects/:projectId/progress`               | `task: ["read"]` on the project | `{ progress: { [taskId]: number } }`                                                           |
+| `GET /projects/:projectId/tasks/:taskId/progress` | `task: ["read"]` on the task    | `{ value: number }`                                                                            |
+| `PUT /projects/:projectId/tasks/:taskId/progress` | `task: ["update"]` on the task  | `{ value: number }`, or `400` unless the body is `{ value }` with a whole number from 0 to 100 |
 
 Values are stored under `progress:<projectId>:<taskId>`. The plugin also reacts to events:
 

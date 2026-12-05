@@ -336,7 +336,8 @@ export function moveWorkspacePage(
   return withWiki(workspaceId, true, async (tx) => {
     const page = await findPage(tx, workspaceId, id);
     if (page.parentId === parentId && beforeId === undefined) return page;
-    for (let parent = parentId; parent;) {
+    let parent = parentId;
+    while (parent) {
       if (parent === id)
         throw new HTTPException(400, {
           message: "A Wiki page cannot contain itself",

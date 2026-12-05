@@ -33,10 +33,10 @@ npm install -g @kaneo/cli
 
 The script picks the build for your system from the `cli-v<version>` GitHub release, verifies it against the release's `SHA256SUMS`, and installs it to `~/.local/bin/kaneo` (Windows: `%LOCALAPPDATA%\Programs\kaneo\kaneo.exe`, added to your user `PATH`). Both scripts are plain text, so you can read [install.sh](https://github.com/usekaneo/kaneo/blob/main/apps/site/public/cli/install.sh) and [install.ps1](https://github.com/usekaneo/kaneo/blob/main/apps/site/public/cli/install.ps1) before running them.
 
-| Variable | What it does |
-| --- | --- |
-| `KANEO_VERSION` | Install this version, such as `0.1.0` or `cli-v0.1.0`, instead of the latest |
-| `KANEO_INSTALL_DIR` | Install into this directory |
+| Variable             | What it does                                                                                                                          |
+| -------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
+| `KANEO_VERSION`      | Install this version, such as `0.1.0` or `cli-v0.1.0`, instead of the latest                                                          |
+| `KANEO_INSTALL_DIR`  | Install into this directory                                                                                                           |
 | `KANEO_DOWNLOAD_URL` | Download from a mirror that has the GitHub release layout (`<url>/cli-v<version>/<file>`) instead of GitHub. Requires `KANEO_VERSION` |
 
 ```bash
@@ -75,35 +75,35 @@ Credentials are resolved in this order: `--token`, then `KANEO_API_KEY`, then th
 
 ## Commands
 
-| Command | What it does |
-| --- | --- |
-| `kaneo` | Home screen: your account, workspace, open tasks and the main commands |
-| `kaneo login`, `logout`, `whoami` | Sign in, sign out, show the current account and server |
-| `kaneo profile list`, `use`, `rename`, `remove` | Manage stored logins for several servers or accounts |
-| `kaneo task list`, `mine`, `view`, `open` | List a project's tasks or your own, show one, open it in the browser |
-| `kaneo task create`, `edit`, `duplicate`, `delete` | Create, change, copy and delete tasks |
-| `kaneo task status`, `move`, `assign`, `field`, `repeat` | Change a task's column, project, assignee, custom fields or repeat rule |
-| `kaneo task bulk` | Apply one change to many tasks at once |
-| `kaneo task attach`, `images` | Upload files to a task, show the images in its description |
-| `kaneo task relation`, `link`, `activity` | Subtasks and blockers, links, and the task's history |
-| `kaneo task export`, `import` | Export a project's tasks as JSON and create tasks from such a file |
-| `kaneo comment list`, `add`, `edit`, `delete` | Read and manage task comments |
-| `kaneo label list`, `create`, `edit`, `delete` | Manage workspace labels |
-| `kaneo time start`, `stop`, `status`, `log`, `list`, `edit` | Track time with a timer or log it afterwards |
-| `kaneo project list`, `view`, `create`, `edit`, `archive`, `unarchive`, `move`, `delete` | Manage projects |
-| `kaneo column list`, `create`, `edit`, `move`, `delete` | Manage a project's columns |
-| `kaneo field list`, `create`, `delete` | Manage a project's custom fields |
-| `kaneo workflow list`, `set`, `delete` | Move tasks when GitHub, GitLab or Gitea events arrive |
-| `kaneo workspace list`, `use`, `create`, `edit`, `leave`, `delete` | Choose and manage workspaces |
-| `kaneo member list`, `invite`, `role`, `remove` | Manage workspace members |
-| `kaneo invitation list`, `pending`, `accept`, `decline`, `cancel` | Manage invitations you sent or received |
-| `kaneo notification list`, `read` | Read your notifications (also `kaneo inbox`) |
-| `kaneo plugin list`, `add`, `check`, `purge` | List a server's plugins, add one to a self-hosted instance's config, run the plugin startup checks, and delete a removed plugin's data |
-| `kaneo search` | Search tasks, projects and comments |
-| `kaneo link`, `unlink` | Save or remove the workspace and project for a repository |
-| `kaneo context` | Show the settings in use and where each came from |
-| `kaneo doctor` | Check the server, your login and API compatibility |
-| `kaneo api` | Send an authenticated request to any API endpoint, like `gh api` |
+| Command                                                                                  | What it does                                                                                                                           |
+| ---------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
+| `kaneo`                                                                                  | Home screen: your account, workspace, open tasks and the main commands                                                                 |
+| `kaneo login`, `logout`, `whoami`                                                        | Sign in, sign out, show the current account and server                                                                                 |
+| `kaneo profile list`, `use`, `rename`, `remove`                                          | Manage stored logins for several servers or accounts                                                                                   |
+| `kaneo task list`, `mine`, `view`, `open`                                                | List a project's tasks or your own, show one, open it in the browser                                                                   |
+| `kaneo task create`, `edit`, `duplicate`, `delete`                                       | Create, change, copy and delete tasks                                                                                                  |
+| `kaneo task status`, `move`, `assign`, `field`, `repeat`                                 | Change a task's column, project, assignee, custom fields or repeat rule                                                                |
+| `kaneo task bulk`                                                                        | Apply one change to many tasks at once                                                                                                 |
+| `kaneo task attach`, `images`                                                            | Upload files to a task, show the images in its description                                                                             |
+| `kaneo task relation`, `link`, `activity`                                                | Subtasks and blockers, links, and the task's history                                                                                   |
+| `kaneo task export`, `import`                                                            | Export a project's tasks as JSON and create tasks from such a file                                                                     |
+| `kaneo comment list`, `add`, `edit`, `delete`                                            | Read and manage task comments                                                                                                          |
+| `kaneo label list`, `create`, `edit`, `delete`                                           | Manage workspace labels                                                                                                                |
+| `kaneo time start`, `stop`, `status`, `log`, `list`, `edit`                              | Track time with a timer or log it afterwards                                                                                           |
+| `kaneo project list`, `view`, `create`, `edit`, `archive`, `unarchive`, `move`, `delete` | Manage projects                                                                                                                        |
+| `kaneo column list`, `create`, `edit`, `move`, `delete`                                  | Manage a project's columns                                                                                                             |
+| `kaneo field list`, `create`, `delete`                                                   | Manage a project's custom fields                                                                                                       |
+| `kaneo workflow list`, `set`, `delete`                                                   | Move tasks when GitHub, GitLab or Gitea events arrive                                                                                  |
+| `kaneo workspace list`, `use`, `create`, `edit`, `leave`, `delete`                       | Choose and manage workspaces                                                                                                           |
+| `kaneo member list`, `invite`, `role`, `remove`                                          | Manage workspace members                                                                                                               |
+| `kaneo invitation list`, `pending`, `accept`, `decline`, `cancel`                        | Manage invitations you sent or received                                                                                                |
+| `kaneo notification list`, `read`                                                        | Read your notifications (also `kaneo inbox`)                                                                                           |
+| `kaneo plugin list`, `add`, `check`, `purge`                                             | List a server's plugins, add one to a self-hosted instance's config, run the plugin startup checks, and delete a removed plugin's data |
+| `kaneo search`                                                                           | Search tasks, projects and comments                                                                                                    |
+| `kaneo link`, `unlink`                                                                   | Save or remove the workspace and project for a repository                                                                              |
+| `kaneo context`                                                                          | Show the settings in use and where each came from                                                                                      |
+| `kaneo doctor`                                                                           | Check the server, your login and API compatibility                                                                                     |
+| `kaneo api`                                                                              | Send an authenticated request to any API endpoint, like `gh api`                                                                       |
 
 The [command reference](https://kaneo.app/docs/cli/reference) lists every argument and flag. Run any command with `--help` for the same information, and `kaneo --completions zsh` (or `bash`, `fish`, `sh`) to print a shell completion script.
 
@@ -139,17 +139,17 @@ npx skills add usekaneo/kaneo --skill kaneo-cli
 
 ## Configuration
 
-| Setting | Flag | Environment |
-| --- | --- | --- |
-| Server | `--api-url` | `KANEO_API_URL` (default `https://cloud.kaneo.app`) |
-| Token | `--token` | `KANEO_API_KEY` |
-| Workspace | `-w`, `--workspace` | `KANEO_WORKSPACE` |
-| Project | `-p`, `--project` | `KANEO_PROJECT` |
-| Stored login | `--profile` | `KANEO_PROFILE` |
-| JSON output | `--json` | `KANEO_JSON=true` |
-| Inline images | | `KANEO_IMAGES` (`kitty`, `iterm`, `blocks` or `off`) |
-| Web app address for links | | `KANEO_WEB_URL` (detected at login) |
-| Config file | | `KANEO_CONFIG` |
+| Setting                   | Flag                | Environment                                          |
+| ------------------------- | ------------------- | ---------------------------------------------------- |
+| Server                    | `--api-url`         | `KANEO_API_URL` (default `https://cloud.kaneo.app`)  |
+| Token                     | `--token`           | `KANEO_API_KEY`                                      |
+| Workspace                 | `-w`, `--workspace` | `KANEO_WORKSPACE`                                    |
+| Project                   | `-p`, `--project`   | `KANEO_PROJECT`                                      |
+| Stored login              | `--profile`         | `KANEO_PROFILE`                                      |
+| JSON output               | `--json`            | `KANEO_JSON=true`                                    |
+| Inline images             |                     | `KANEO_IMAGES` (`kitty`, `iterm`, `blocks` or `off`) |
+| Web app address for links |                     | `KANEO_WEB_URL` (detected at login)                  |
+| Config file               |                     | `KANEO_CONFIG`                                       |
 
 Logins live in `~/.config/kaneo/config.json` (or `$XDG_CONFIG_HOME/kaneo/config.json`), readable only by you. The running timer is tracked in `timer.json` next to it. If that file was written by a different kaneo CLI, this one leaves it untouched and asks you to move it or set `KANEO_CONFIG`.
 
