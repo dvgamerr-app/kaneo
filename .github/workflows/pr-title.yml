@@ -27,8 +27,15 @@ jobs:
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
         with:
           node-version: 24.22.2
-      - run: bun install --frozen-lockfile --ignore-scripts
+      - name: Install the title validator with the trusted policy
+        run: |
+          mkdir -p "$RUNNER_TEMP/pr-title"
+          cp commitlint.config.js "$RUNNER_TEMP/pr-title/commitlint.config.mjs"
+          bun add --cwd "$RUNNER_TEMP/pr-title" --ignore-scripts --exact \
+            @commitlint/cli@21.3.0 @commitlint/config-conventional@21.3.0
       - name: Validate Conventional Commit title
         env:
           PR_TITLE: ${{ github.event.pull_request.title }}
-        run: printf '%s\n' "$PR_TITLE" | bunx commitlint
+        run: |
+          printf '%s\n' "$PR_TITLE" | node "$RUNNER_TEMP/pr-title/node_modules/@commitlint/cli/cli.js" \
+            --cwd "$RUNNER_TEMP/pr-title" --config "$RUNNER_TEMP/pr-title/commitlint.config.mjs"
