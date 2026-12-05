@@ -19,18 +19,18 @@ This page lists every command of the [Kaneo CLI](/cli) with its arguments and fl
 
 These work with every command.
 
-| Flag | Description |
-| --- | --- |
-| `--json` | Print one JSON value on stdout. This is the default when stdout is not a terminal. |
-| `--human` | Print styled output even when stdout is not a terminal. |
-| `--jq <expression>` | Filter the JSON output with a jq expression. Turns on JSON mode. |
-| `--token <token>` | API key or access token to use instead of the stored login. |
-| `--api-url <url>` | Kaneo server URL. |
-| `-w`, `--workspace <id>` | Workspace ID. |
-| `--profile <name>` | Stored login to use. |
-| `-h`, `--help` | Show help for the command. |
-| `-v`, `--version` | Show the CLI version. |
-| `--completions <shell>` | Print a completion script for `bash`, `zsh`, `fish` or `sh`. |
+| Flag                     | Description                                                                        |
+| ------------------------ | ---------------------------------------------------------------------------------- |
+| `--json`                 | Print one JSON value on stdout. This is the default when stdout is not a terminal. |
+| `--human`                | Print styled output even when stdout is not a terminal.                            |
+| `--jq <expression>`      | Filter the JSON output with a jq expression. Turns on JSON mode.                   |
+| `--token <token>`        | API key or access token to use instead of the stored login.                        |
+| `--api-url <url>`        | Kaneo server URL.                                                                  |
+| `-w`, `--workspace <id>` | Workspace ID.                                                                      |
+| `--profile <name>`       | Stored login to use.                                                               |
+| `-h`, `--help`           | Show help for the command.                                                         |
+| `-v`, `--version`        | Show the CLI version.                                                              |
+| `--completions <shell>`  | Print a completion script for `bash`, `zsh`, `fish` or `sh`.                       |
 
 ## Account and setup
 
@@ -116,21 +116,21 @@ kaneo task list [-p <project>] [flags]
 
 Lists a project's tasks grouped by column. Tasks in the backlog are listed under **Backlog**.
 
-| Flag | Description |
-| --- | --- |
-| `-p`, `--project` | Project key or ID |
-| `-s`, `--status` | Only tasks in this column, by slug, such as `in-progress`, or `planned` for the backlog |
-| `--priority` | Only tasks with this priority: `no-priority`, `low`, `medium`, `high` or `urgent` |
-| `-a`, `--assignee` | Only tasks assigned to this user ID, or `me` |
-| `--mine` | Only tasks assigned to you, like `--assignee me` |
-| `-l`, `--label` | Only tasks with this label. Repeat to require several. |
-| `--open` | Hide tasks in done columns |
-| `--sort` | Sort by `created`, `priority`, `due`, `position`, `title` or `number` |
-| `--order` | `asc` or `desc`. Default: `desc` for `created` and `priority`, `asc` otherwise. |
-| `--due-before` | Only tasks due on or before this day |
-| `--due-after` | Only tasks due on or after this day |
-| `--all` | Show every matching task |
-| `-L`, `--limit` | Maximum number of tasks to show. Default: 50. |
+| Flag               | Description                                                                             |
+| ------------------ | --------------------------------------------------------------------------------------- |
+| `-p`, `--project`  | Project key or ID                                                                       |
+| `-s`, `--status`   | Only tasks in this column, by slug, such as `in-progress`, or `planned` for the backlog |
+| `--priority`       | Only tasks with this priority: `no-priority`, `low`, `medium`, `high` or `urgent`       |
+| `-a`, `--assignee` | Only tasks assigned to this user ID, or `me`                                            |
+| `--mine`           | Only tasks assigned to you, like `--assignee me`                                        |
+| `-l`, `--label`    | Only tasks with this label. Repeat to require several.                                  |
+| `--open`           | Hide tasks in done columns                                                              |
+| `--sort`           | Sort by `created`, `priority`, `due`, `position`, `title` or `number`                   |
+| `--order`          | `asc` or `desc`. Default: `desc` for `created` and `priority`, `asc` otherwise.         |
+| `--due-before`     | Only tasks due on or before this day                                                    |
+| `--due-after`      | Only tasks due on or after this day                                                     |
+| `--all`            | Show every matching task                                                                |
+| `-L`, `--limit`    | Maximum number of tasks to show. Default: 50.                                           |
 
 ```bash
 kaneo task list -p KAN --mine --open --sort due
@@ -160,18 +160,18 @@ kaneo task create [<title>] [flags]
 
 Creates a task. In a terminal, the title is asked for when you leave it out.
 
-| Flag | Description |
-| --- | --- |
-| `-p`, `--project` | Project key or ID |
-| `-d`, `--description` | Description in Markdown, or `-` to read stdin |
-| `-F`, `--description-file` | Read the description from a file, or `-` for stdin |
-| `--priority` | `no-priority`, `low`, `medium`, `high` or `urgent` |
-| `-s`, `--status` | Column slug, such as `in-progress`, or `planned` for the backlog. Default: the first column. |
-| `-a`, `--assignee` | `me`, or a member by email, name or ID |
-| `--due` | Due date |
-| `--start` | Start date |
-| `--label` | Add a workspace label by name. Repeatable. |
-| `--parent` | Create it as a subtask of this task, such as `KAN-12`. The project defaults to the parent's. |
+| Flag                       | Description                                                                                  |
+| -------------------------- | -------------------------------------------------------------------------------------------- |
+| `-p`, `--project`          | Project key or ID                                                                            |
+| `-d`, `--description`      | Description in Markdown, or `-` to read stdin                                                |
+| `-F`, `--description-file` | Read the description from a file, or `-` for stdin                                           |
+| `--priority`               | `no-priority`, `low`, `medium`, `high` or `urgent`                                           |
+| `-s`, `--status`           | Column slug, such as `in-progress`, or `planned` for the backlog. Default: the first column. |
+| `-a`, `--assignee`         | `me`, or a member by email, name or ID                                                       |
+| `--due`                    | Due date                                                                                     |
+| `--start`                  | Start date                                                                                   |
+| `--label`                  | Add a workspace label by name. Repeatable.                                                   |
+| `--parent`                 | Create it as a subtask of this task, such as `KAN-12`. The project defaults to the parent's. |
 
 ```bash
 kaneo task create "Fix login redirect" -p KAN --priority high --due tomorrow --label Bug
@@ -185,16 +185,16 @@ kaneo task edit <task> [flags]
 
 Changes a task's title, description, priority, dates or labels.
 
-| Flag | Description |
-| --- | --- |
-| `--title` | New title |
-| `-d`, `--description` | New description in Markdown, or `-` to read stdin. Replaces the current one. |
-| `-F`, `--description-file` | Read the new description from a file, or `-` for stdin |
-| `--priority` | New priority |
-| `--due` | Due date, or `none` to clear it |
-| `--start` | Start date, or `none` to clear it |
-| `--add-label` | Add a workspace label by name. Repeatable. |
-| `--remove-label` | Remove a label by name. Repeatable. |
+| Flag                       | Description                                                                  |
+| -------------------------- | ---------------------------------------------------------------------------- |
+| `--title`                  | New title                                                                    |
+| `-d`, `--description`      | New description in Markdown, or `-` to read stdin. Replaces the current one. |
+| `-F`, `--description-file` | Read the new description from a file, or `-` for stdin                       |
+| `--priority`               | New priority                                                                 |
+| `--due`                    | Due date, or `none` to clear it                                              |
+| `--start`                  | Start date, or `none` to clear it                                            |
+| `--add-label`              | Add a workspace label by name. Repeatable.                                   |
+| `--remove-label`           | Remove a label by name. Repeatable.                                          |
 
 ### `kaneo task repeat`
 
@@ -204,12 +204,12 @@ kaneo task repeat <task> [<frequency>] [flags]
 
 Makes a task [repeat](/core/functional/plan-and-execute-tasks#repeat-a-task). The frequency is `daily`, `weekly`, `monthly` or `yearly`. When the task moves into a done column, Kaneo creates the next one, due one step after the completed task's due date. `kaneo task view` shows the rule under **Repeats**.
 
-| Flag | Description |
-| --- | --- |
-| `--every` | Repeat every this many days, weeks, months or years, from 1 to 99. Defaults to 1. |
-| `--on` | Weekly only: the days to repeat on, such as `mon,thu`. Repeatable. Defaults to the due date's weekday. |
+| Flag          | Description                                                                                                               |
+| ------------- | ------------------------------------------------------------------------------------------------------------------------- |
+| `--every`     | Repeat every this many days, weeks, months or years, from 1 to 99. Defaults to 1.                                         |
+| `--on`        | Weekly only: the days to repeat on, such as `mon,thu`. Repeatable. Defaults to the due date's weekday.                    |
 | `--time-zone` | IANA time zone, such as `Europe/Madrid`, that keeps the next due date on the same local day. Defaults to your computer's. |
-| `--stop` | Stop the task repeating |
+| `--stop`      | Stop the task repeating                                                                                                   |
 
 ```bash
 kaneo task repeat KAN-12 weekly --every 2 --on mon,thu
@@ -260,17 +260,17 @@ kaneo task bulk <task...> [flags]
 
 Applies one change to many tasks. Pass one change per call. If any task is unknown, nothing changes.
 
-| Flag | Description |
-| --- | --- |
-| `-s`, `--status` | Move every task to this column, or `planned` for the backlog |
-| `--priority` | Set this priority on every task |
-| `-a`, `--assignee` | Assign every task to `me`, or a member by email, name or ID |
-| `--unassign` | Remove the assignee from every task |
-| `--due` | Set the due date, or `none` to clear it |
-| `--add-label` | Add this workspace label to every task |
-| `--remove-label` | Remove this label from every task |
-| `--delete` | Delete every task |
-| `-y`, `--yes` | Delete without asking for confirmation |
+| Flag               | Description                                                  |
+| ------------------ | ------------------------------------------------------------ |
+| `-s`, `--status`   | Move every task to this column, or `planned` for the backlog |
+| `--priority`       | Set this priority on every task                              |
+| `-a`, `--assignee` | Assign every task to `me`, or a member by email, name or ID  |
+| `--unassign`       | Remove the assignee from every task                          |
+| `--due`            | Set the due date, or `none` to clear it                      |
+| `--add-label`      | Add this workspace label to every task                       |
+| `--remove-label`   | Remove this label from every task                            |
+| `--delete`         | Delete every task                                            |
+| `-y`, `--yes`      | Delete without asking for confirmation                       |
 
 ```bash
 kaneo task bulk KAN-12 KAN-13 KAN-14 --status done
@@ -308,11 +308,11 @@ kaneo task attach <task> [<file...>] [flags]
 
 Uploads files to a task and adds them to its description. Images are shown inline.
 
-| Flag | Description |
-| --- | --- |
-| `--comment` | Post the files as a new comment instead |
-| `-m`, `--message` | Comment text to post with the files, or `-` for stdin. Implies `--comment`. |
-| `-F`, `--message-file` | Read the comment text from a file, or `-` for stdin. Implies `--comment`. |
+| Flag                   | Description                                                                 |
+| ---------------------- | --------------------------------------------------------------------------- |
+| `--comment`            | Post the files as a new comment instead                                     |
+| `-m`, `--message`      | Comment text to post with the files, or `-` for stdin. Implies `--comment`. |
+| `-F`, `--message-file` | Read the comment text from a file, or `-` for stdin. Implies `--comment`.   |
 
 ### `kaneo task images`
 
@@ -556,12 +556,12 @@ kaneo project create [<name>] [flags]
 
 Creates a project with the default columns.
 
-| Flag | Description |
-| --- | --- |
-| `-k`, `--key` | Task ID prefix such as `KAN`. Default: made from the name, like the web app. |
-| `-d`, `--description` | Description in Markdown, or `-` for stdin |
-| `-F`, `--description-file` | Read the description from a file, or `-` for stdin |
-| `--icon` | Lucide icon name from the web app, such as `Rocket`. Default: `Layout`. |
+| Flag                       | Description                                                                  |
+| -------------------------- | ---------------------------------------------------------------------------- |
+| `-k`, `--key`              | Task ID prefix such as `KAN`. Default: made from the name, like the web app. |
+| `-d`, `--description`      | Description in Markdown, or `-` for stdin                                    |
+| `-F`, `--description-file` | Read the description from a file, or `-` for stdin                           |
+| `--icon`                   | Lucide icon name from the web app, such as `Rocket`. Default: `Layout`.      |
 
 ### `kaneo project edit`
 
@@ -571,15 +571,15 @@ kaneo project edit [<project>] [flags]
 
 Changes a project's name, key, description, icon or visibility.
 
-| Flag | Description |
-| --- | --- |
-| `--name` | New name |
-| `-k`, `--key` | New task ID prefix. Existing ticket IDs change with it. |
-| `-d`, `--description` | New description in Markdown, or `-` for stdin. Replaces the current one. |
-| `-F`, `--description-file` | Read the description from a file, or `-` for stdin |
-| `--icon` | Lucide icon name |
-| `--public` | Let anyone with the link view the board |
-| `--private` | Only workspace members can view the board |
+| Flag                       | Description                                                              |
+| -------------------------- | ------------------------------------------------------------------------ |
+| `--name`                   | New name                                                                 |
+| `-k`, `--key`              | New task ID prefix. Existing ticket IDs change with it.                  |
+| `-d`, `--description`      | New description in Markdown, or `-` for stdin. Replaces the current one. |
+| `-F`, `--description-file` | Read the description from a file, or `-` for stdin                       |
+| `--icon`                   | Lucide icon name                                                         |
+| `--public`                 | Let anyone with the link view the board                                  |
+| `--private`                | Only workspace members can view the board                                |
 
 ### `kaneo project archive`
 
@@ -747,12 +747,12 @@ kaneo workspace edit [<workspace>] [flags]
 
 Changes the current workspace, or the one you name.
 
-| Flag | Description |
-| --- | --- |
-| `--name` | New name |
-| `--slug` | New URL slug, such as `acme-studio` |
-| `-d`, `--description` | New description, or `-` for stdin. Pass `""` to clear it. |
-| `-F`, `--description-file` | Read the description from a file, or `-` for stdin |
+| Flag                       | Description                                               |
+| -------------------------- | --------------------------------------------------------- |
+| `--name`                   | New name                                                  |
+| `--slug`                   | New URL slug, such as `acme-studio`                       |
+| `-d`, `--description`      | New description, or `-` for stdin. Pass `""` to clear it. |
+| `-F`, `--description-file` | Read the description from a file, or `-` for stdin        |
 
 ### `kaneo workspace leave`
 
@@ -904,10 +904,10 @@ kaneo api <method> <path> [-f key=value...] [--input <file>] [--query key=value.
 
 Sends an authenticated request to the Kaneo API and prints the response. The method is `GET`, `POST`, `PUT`, `PATCH` or `DELETE`. The path is under `/api`, and the `/api` prefix is optional.
 
-| Flag | Description |
-| --- | --- |
+| Flag            | Description                                                                                                 |
+| --------------- | ----------------------------------------------------------------------------------------------------------- |
 | `-f`, `--field` | Add `key=value` to the JSON body. Values that parse as JSON keep their type, and `a.b=1` nests. Repeatable. |
-| `--input` | Read the JSON body from a file, or `-` for stdin |
-| `--query` | Add a `key=value` query parameter. Repeatable. |
+| `--input`       | Read the JSON body from a file, or `-` for stdin                                                            |
+| `--query`       | Add a `key=value` query parameter. Repeatable.                                                              |
 
 `GET` requests cannot have a body. See [Scripts and agents](/cli/scripting#call-the-api-directly) for examples.

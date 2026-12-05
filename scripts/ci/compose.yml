@@ -43,7 +43,14 @@ services:
       MINIO_BROWSER: "off"
       MINIO_UPDATE: "off"
     healthcheck:
-      test: ["CMD", "curl", "--fail", "--silent", "http://127.0.0.1:9000/minio/health/ready"]
+      test:
+        [
+          "CMD",
+          "curl",
+          "--fail",
+          "--silent",
+          "http://127.0.0.1:9000/minio/health/ready",
+        ]
       interval: 2s
       timeout: 5s
       retries: 30
@@ -72,10 +79,18 @@ services:
       S3_REGION: us-east-1
       S3_FORCE_PATH_STYLE: "true"
     depends_on:
-      postgres: {condition: service_healthy}
-      minio: {condition: service_healthy}
+      postgres: { condition: service_healthy }
+      minio: { condition: service_healthy }
     healthcheck:
-      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:5173/api/health"]
+      test:
+        [
+          "CMD",
+          "wget",
+          "-q",
+          "-O",
+          "/dev/null",
+          "http://127.0.0.1:5173/api/health",
+        ]
       interval: 2s
       timeout: 5s
       retries: 60
@@ -87,10 +102,18 @@ services:
       KANEO_CLIENT_URL: ${KANEO_CI_SECOND_ORIGIN:-http://127.0.0.1:55174}
       REDIS_URL: redis://redis:6379
     depends_on:
-      app: {condition: service_healthy}
-      redis: {condition: service_healthy}
+      app: { condition: service_healthy }
+      redis: { condition: service_healthy }
     healthcheck:
-      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:5173/api/health"]
+      test:
+        [
+          "CMD",
+          "wget",
+          "-q",
+          "-O",
+          "/dev/null",
+          "http://127.0.0.1:5173/api/health",
+        ]
       interval: 2s
       timeout: 5s
       retries: 60
@@ -103,10 +126,18 @@ services:
       KANEO_CLIENT_URL: ${KANEO_CI_UPGRADE_ORIGIN:-http://127.0.0.1:55175}
       REDIS_URL: ""
     depends_on:
-      postgres: {condition: service_healthy}
-      minio: {condition: service_healthy}
+      postgres: { condition: service_healthy }
+      minio: { condition: service_healthy }
     healthcheck:
-      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:5173/api/health"]
+      test:
+        [
+          "CMD",
+          "wget",
+          "-q",
+          "-O",
+          "/dev/null",
+          "http://127.0.0.1:5173/api/health",
+        ]
       interval: 2s
       timeout: 5s
       retries: 60

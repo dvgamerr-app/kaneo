@@ -77,7 +77,9 @@ drim setup --no-reverse-proxy
 ```
 
 <Info>
-Point your domain's DNS A record at the server before running setup. Caddy requests a certificate immediately, and that only succeeds once the record resolves.
+  Point your domain's DNS A record at the server before running setup. Caddy
+  requests a certificate immediately, and that only succeeds once the record
+  resolves.
 </Info>
 
 ## Commands
@@ -160,7 +162,10 @@ reviewed release and its fixed checksum. The built-in updater follows the latest
 release and is not part of this pinned installation procedure.
 
 <Warning>
-Deployments created before Kaneo moved to a single container still run the older two-image layout, and `drim upgrade` does not rewrite an existing `docker-compose.yml`. See [migrating to drim](/core/installation/drim-migration) to move to the current layout.
+  Deployments created before Kaneo moved to a single container still run the
+  older two-image layout, and `drim upgrade` does not rewrite an existing
+  `docker-compose.yml`. See [migrating to
+  drim](/core/installation/drim-migration) to move to the current layout.
 </Warning>
 
 ## Building from source

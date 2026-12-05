@@ -15,30 +15,30 @@ To configure a custom OAuth/OIDC provider, you need to set the following environ
 
 ### Provider settings
 
-| Variable | Description | Example |
-|----------|-------------|---------|
-| `CUSTOM_OAUTH_CLIENT_ID` | OAuth client ID from your provider | `2b1ae9df-8d25-4dbc-8cc8-f8f2c1ef6bd0` |
-| `CUSTOM_OAUTH_CLIENT_SECRET` | OAuth client secret from your provider | `your-client-secret` |
-| `CUSTOM_OAUTH_AUTHORIZATION_URL` | Authorization endpoint URL | `https://id.example.com/authorize` |
-| `CUSTOM_OAUTH_TOKEN_URL` | Token exchange endpoint URL | `https://id.example.com/api/oidc/token` |
-| `CUSTOM_OAUTH_USER_INFO_URL` | User info endpoint URL | `https://id.example.com/api/oidc/userinfo` |
+| Variable                         | Description                            | Example                                    |
+| -------------------------------- | -------------------------------------- | ------------------------------------------ |
+| `CUSTOM_OAUTH_CLIENT_ID`         | OAuth client ID from your provider     | `2b1ae9df-8d25-4dbc-8cc8-f8f2c1ef6bd0`     |
+| `CUSTOM_OAUTH_CLIENT_SECRET`     | OAuth client secret from your provider | `your-client-secret`                       |
+| `CUSTOM_OAUTH_AUTHORIZATION_URL` | Authorization endpoint URL             | `https://id.example.com/authorize`         |
+| `CUSTOM_OAUTH_TOKEN_URL`         | Token exchange endpoint URL            | `https://id.example.com/api/oidc/token`    |
+| `CUSTOM_OAUTH_USER_INFO_URL`     | User info endpoint URL                 | `https://id.example.com/api/oidc/userinfo` |
 
 If you use a discovery URL, the provider can supply the authorization, token, and user-info endpoints. You still need the client ID and secret.
 
 ### Optional settings
 
-| Variable | Description | Default |
-|----------|-------------|---------|
-| `CUSTOM_OAUTH_DISCOVERY_URL` | OpenID Connect discovery document URL | - |
-| `CUSTOM_OAUTH_SCOPES` | Comma-separated list of OAuth scopes | `profile,email` |
-| `CUSTOM_OAUTH_RESPONSE_TYPE` | OAuth response type | `code` |
-| `CUSTOM_AUTH_PKCE` | Enable/disable PKCE (Proof Key for Code Exchange) | `true` |
-| `CUSTOM_OAUTH_NAME` | Provider name on the sign-in button, for example `Authentik` | `SSO` |
-| `CUSTOM_OAUTH_LOGOUT_URL` | Provider logout endpoint, if needed | Unset |
-| `CUSTOM_OAUTH_BACKCHANNEL_LOGOUT` | Sign out Kaneo sessions when the provider sends a back-channel logout. Requires `CUSTOM_OAUTH_DISCOVERY_URL`. See [back-channel logout](#back-channel-logout) | `false` |
-| `CUSTOM_OAUTH_AUTO_LOGIN` | Auto-redirect to the custom OAuth provider, bypassing the login page | `false` |
-| `CUSTOM_OAUTH_MANAGED_PROFILE_FIELDS` | Comma-separated profile fields the provider manages: `name`, `image`, `locale`. See [managed profile fields](#managed-profile-fields) | Unset |
-| `CUSTOM_OAUTH_ACCOUNT_URL` | Provider account page, linked next to managed profile fields | Unset |
+| Variable                              | Description                                                                                                                                                   | Default         |
+| ------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------- |
+| `CUSTOM_OAUTH_DISCOVERY_URL`          | OpenID Connect discovery document URL                                                                                                                         | -               |
+| `CUSTOM_OAUTH_SCOPES`                 | Comma-separated list of OAuth scopes                                                                                                                          | `profile,email` |
+| `CUSTOM_OAUTH_RESPONSE_TYPE`          | OAuth response type                                                                                                                                           | `code`          |
+| `CUSTOM_AUTH_PKCE`                    | Enable/disable PKCE (Proof Key for Code Exchange)                                                                                                             | `true`          |
+| `CUSTOM_OAUTH_NAME`                   | Provider name on the sign-in button, for example `Authentik`                                                                                                  | `SSO`           |
+| `CUSTOM_OAUTH_LOGOUT_URL`             | Provider logout endpoint, if needed                                                                                                                           | Unset           |
+| `CUSTOM_OAUTH_BACKCHANNEL_LOGOUT`     | Sign out Kaneo sessions when the provider sends a back-channel logout. Requires `CUSTOM_OAUTH_DISCOVERY_URL`. See [back-channel logout](#back-channel-logout) | `false`         |
+| `CUSTOM_OAUTH_AUTO_LOGIN`             | Auto-redirect to the custom OAuth provider, bypassing the login page                                                                                          | `false`         |
+| `CUSTOM_OAUTH_MANAGED_PROFILE_FIELDS` | Comma-separated profile fields the provider manages: `name`, `image`, `locale`. See [managed profile fields](#managed-profile-fields)                         | Unset           |
+| `CUSTOM_OAUTH_ACCOUNT_URL`            | Provider account page, linked next to managed profile fields                                                                                                  | Unset           |
 
 ## Setup Steps
 
@@ -244,11 +244,11 @@ CUSTOM_OAUTH_ACCOUNT_URL=https://keycloak.example.com/realms/your-realm/account
 
 At every sign-in through this provider, Kaneo copies the listed fields from the provider's claims. It reads the claims from the ID token when the token contains `sub` and `email`, and from the user info endpoint otherwise.
 
-| Field | Claim | What Kaneo stores |
-|-------|-------|-------------------|
-| `name` | `name` | The same name Kaneo uses when it creates the account: `name`, then `given_name` and `family_name`, then `preferred_username`, then the part of the email before the `@`. |
-| `image` | `picture` | An absolute `http` or `https` URL of up to 2,048 characters. Without one, Kaneo removes the profile picture, but keeps a picture uploaded in Kaneo until the provider sends one. A picture from the provider replaces the upload and deletes it. |
-| `locale` | `locale` | The matching Kaneo language: first by tag, then by language and script, then by language, so `de` becomes `de-DE` and `zh-Hant` or `zh-HK` becomes `zh-TW`. A missing or unsupported value keeps the current language. |
+| Field    | Claim     | What Kaneo stores                                                                                                                                                                                                                                |
+| -------- | --------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `name`   | `name`    | The same name Kaneo uses when it creates the account: `name`, then `given_name` and `family_name`, then `preferred_username`, then the part of the email before the `@`.                                                                         |
+| `image`  | `picture` | An absolute `http` or `https` URL of up to 2,048 characters. Without one, Kaneo removes the profile picture, but keeps a picture uploaded in Kaneo until the provider sends one. A picture from the provider replaces the upload and deletes it. |
+| `locale` | `locale`  | The matching Kaneo language: first by tag, then by language and script, then by language, so `de` becomes `de-DE` and `zh-Hant` or `zh-HK` becomes `zh-TW`. A missing or unsupported value keeps the current language.                           |
 
 Fields you do not list stay as they are. Accounts that Kaneo creates through the provider start with the same values. Signing in never changes the email address, but it marks the email of an account already linked to the provider as verified when the provider reports the same address as verified.
 

@@ -61,23 +61,23 @@ Open **Settings → Administration → Roles** to give people part of the admini
 
 Kaneo has two built-in roles: **Admin** has every permission and **User** has none. Choose **New role**, give it a name (lowercase letters, digits, and hyphens, like `support`), and tick its permissions:
 
-| Permission | Allows |
-| --- | --- |
-| `users:read` | Seeing the user directory and the list of roles |
-| `users:create` | Creating users |
-| `users:update` | Editing a user's name, email, role, and profile picture |
-| `users:disable` | Deactivating and reactivating users |
-| `users:delete` | Deleting users |
-| `users:credentials` | Sending password reset and verification emails, and marking an email verified |
-| `users:sessions` | Seeing and ending a user's sessions |
-| `users:api_keys` | Seeing and revoking a user's API keys |
-| `workspaces:read` | Seeing every workspace and its members |
-| `workspaces:manage` | Adding and removing members, changing their roles, and transferring ownership |
-| `workspaces:archive` | Archiving and restoring workspaces |
-| `workspaces:delete` | Deleting workspaces |
-| `audit:read` | Reading the audit log |
-| `system:read` | Seeing system status and sending yourself a test email |
-| `instance:settings` | Changing instance settings |
+| Permission           | Allows                                                                        |
+| -------------------- | ----------------------------------------------------------------------------- |
+| `users:read`         | Seeing the user directory and the list of roles                               |
+| `users:create`       | Creating users                                                                |
+| `users:update`       | Editing a user's name, email, role, and profile picture                       |
+| `users:disable`      | Deactivating and reactivating users                                           |
+| `users:delete`       | Deleting users                                                                |
+| `users:credentials`  | Sending password reset and verification emails, and marking an email verified |
+| `users:sessions`     | Seeing and ending a user's sessions                                           |
+| `users:api_keys`     | Seeing and revoking a user's API keys                                         |
+| `workspaces:read`    | Seeing every workspace and its members                                        |
+| `workspaces:manage`  | Adding and removing members, changing their roles, and transferring ownership |
+| `workspaces:archive` | Archiving and restoring workspaces                                            |
+| `workspaces:delete`  | Deleting workspaces                                                           |
+| `audit:read`         | Reading the audit log                                                         |
+| `system:read`        | Seeing system status and sending yourself a test email                        |
+| `instance:settings`  | Changing instance settings                                                    |
 
 Give someone a role from **Edit** in the user directory. Each person has one role. Each row on the Roles page shows how many people have that role; select the count to see them. Renaming a role keeps it on everyone who has it, and permission changes apply to their next request. A role can only be deleted once nobody has it.
 
@@ -164,12 +164,12 @@ Open **Settings → Administration → System** to check this instance and the s
 
 Each row shows one of these statuses:
 
-| Status | Meaning |
-| --- | --- |
-| Operational | Working. |
-| Not configured | Optional and switched off. This is fine: a single API instance doesn't need Redis, and Kaneo works without SMTP or file storage. |
-| Warning | Works with a problem, or only some of its settings are present. For example, Redis is down so only people on this API instance get live updates, or a sign-in provider has a client ID but no secret. |
-| Down | Configured but not reachable. The row shows a short error code such as `TIMEOUT`, `ECONNREFUSED`, or `EAUTH`. |
+| Status         | Meaning                                                                                                                                                                                               |
+| -------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Operational    | Working.                                                                                                                                                                                              |
+| Not configured | Optional and switched off. This is fine: a single API instance doesn't need Redis, and Kaneo works without SMTP or file storage.                                                                      |
+| Warning        | Works with a problem, or only some of its settings are present. For example, Redis is down so only people on this API instance get live updates, or a sign-in provider has a client ID but no secret. |
+| Down           | Configured but not reachable. The row shows a short error code such as `TIMEOUT`, `ECONNREFUSED`, or `EAUTH`.                                                                                         |
 
 Each check gives up after a few seconds, so one unreachable service doesn't stop the page from loading. The page never shows hosts, passwords, client secrets, or other credentials.
 

@@ -6,3 +6,14 @@ apps/web/src/routeTree.gen.ts
 
 # Drizzle owns snapshot and migration-journal serialization.
 apps/api/drizzle/meta/*.json
+
+# Helm templates are validated after rendering by the chart checks.
+charts/kaneo/templates/**
+
+# Generated locks and copied agent/vendor metadata retain upstream serialization.
+**/package-lock.json
+scripts/slop-labeler/vendor/**
+**/.agents/**
+**/.claude/**
+**/.pi/**
+**/.pi-subagents/**

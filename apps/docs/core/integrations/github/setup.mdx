@@ -11,12 +11,12 @@ GitHub sign-in is a separate feature. Use the [GitHub sign-in guide](/core/socia
 
 Open [GitHub Developer Settings](https://github.com/settings/apps) and choose **New GitHub App**.
 
-| Setting | Value |
-| --- | --- |
-| App name | A unique name, such as `kaneo-your-team` |
-| Homepage URL | Your public Kaneo URL |
-| Webhook URL | `https://kaneo.example.com/api/github-integration/webhook` |
-| Webhook secret | A random secret you will also configure in Kaneo |
+| Setting        | Value                                                      |
+| -------------- | ---------------------------------------------------------- |
+| App name       | A unique name, such as `kaneo-your-team`                   |
+| Homepage URL   | Your public Kaneo URL                                      |
+| Webhook URL    | `https://kaneo.example.com/api/github-integration/webhook` |
+| Webhook secret | A random secret you will also configure in Kaneo           |
 
 Keep webhooks active. GitHub must be able to reach the endpoint without signing in to your reverse proxy. Use your actual public API origin if you host it separately.
 
@@ -24,12 +24,12 @@ Keep webhooks active. GitHub must be able to reach the endpoint without signing 
 
 Use these repository permissions:
 
-| Permission | Access | Used for |
-| --- | --- | --- |
-| Issues | Read and write | Issue creation, edits, comments, labels, and open/closed state |
-| Pull requests | Read | Pull-request links and status changes |
-| Contents | Read | Branch and push activity |
-| Metadata | Read | Repository discovery and installation checks |
+| Permission    | Access         | Used for                                                       |
+| ------------- | -------------- | -------------------------------------------------------------- |
+| Issues        | Read and write | Issue creation, edits, comments, labels, and open/closed state |
+| Pull requests | Read           | Pull-request links and status changes                          |
+| Contents      | Read           | Branch and push activity                                       |
+| Metadata      | Read           | Repository discovery and installation checks                   |
 
 Subscribe to **Issues**, **Issue comments**, **Pull requests**, and **Push**. If you later change the app’s permissions, approve the updated permissions on its installation too.
 

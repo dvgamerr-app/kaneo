@@ -8,14 +8,14 @@ Full guide: [Writing plugins](https://kaneo.app/docs/core/plugins/writing-plugin
 
 ## What is in the package
 
-| Import | Use it for |
-|---|---|
-| `@kaneo/plugin-sdk` | `definePlugin()`, the typed factory operators call in `kaneo.config.ts` |
-| `@kaneo/plugin-sdk/server` | `defineServer()` and the server context: routes, webhooks, guards, events, storage, settings, scheduled jobs, logger |
-| `@kaneo/plugin-sdk/web` | `defineWeb()` and hooks such as `usePluginApi`, `useTasks`, `useT` and `useOpenTask` |
-| `@kaneo/plugin-sdk/ui` | Kaneo's own components: `Button`, `Badge`, `Input`, `Switch`, `Spinner` and more |
-| `@kaneo/plugin-sdk/theme.css` | Tailwind tokens mapped to Kaneo's CSS variables |
-| `kaneo-plugin build` | Bundles the plugin into `dist/` and checks the result |
+| Import                        | Use it for                                                                                                           |
+| ----------------------------- | -------------------------------------------------------------------------------------------------------------------- |
+| `@kaneo/plugin-sdk`           | `definePlugin()`, the typed factory operators call in `kaneo.config.ts`                                              |
+| `@kaneo/plugin-sdk/server`    | `defineServer()` and the server context: routes, webhooks, guards, events, storage, settings, scheduled jobs, logger |
+| `@kaneo/plugin-sdk/web`       | `defineWeb()` and hooks such as `usePluginApi`, `useTasks`, `useT` and `useOpenTask`                                 |
+| `@kaneo/plugin-sdk/ui`        | Kaneo's own components: `Button`, `Badge`, `Input`, `Switch`, `Spinner` and more                                     |
+| `@kaneo/plugin-sdk/theme.css` | Tailwind tokens mapped to Kaneo's CSS variables                                                                      |
+| `kaneo-plugin build`          | Bundles the plugin into `dist/` and checks the result                                                                |
 
 ## Quick start
 

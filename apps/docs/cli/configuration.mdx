@@ -5,17 +5,17 @@ description: Settings, environment variables, repository defaults and inline ima
 
 Every setting has a flag, an environment variable, or both. A flag wins over its environment variable.
 
-| Setting | Flag | Environment variable |
-| --- | --- | --- |
-| Server | `--api-url` | `KANEO_API_URL` (default `https://cloud.kaneo.app`) |
-| Token or API key | `--token` | `KANEO_API_KEY` |
-| Workspace | `-w`, `--workspace` | `KANEO_WORKSPACE` |
-| Project | `-p`, `--project` | `KANEO_PROJECT` |
-| Stored login | `--profile` | `KANEO_PROFILE` |
-| JSON output | `--json` | `KANEO_JSON=true` |
-| Inline images | | `KANEO_IMAGES` (`kitty`, `iterm`, `blocks` or `off`) |
-| Web app address for links | | `KANEO_WEB_URL` (detected during login) |
-| Config file | | `KANEO_CONFIG` |
+| Setting                   | Flag                | Environment variable                                 |
+| ------------------------- | ------------------- | ---------------------------------------------------- |
+| Server                    | `--api-url`         | `KANEO_API_URL` (default `https://cloud.kaneo.app`)  |
+| Token or API key          | `--token`           | `KANEO_API_KEY`                                      |
+| Workspace                 | `-w`, `--workspace` | `KANEO_WORKSPACE`                                    |
+| Project                   | `-p`, `--project`   | `KANEO_PROJECT`                                      |
+| Stored login              | `--profile`         | `KANEO_PROFILE`                                      |
+| JSON output               | `--json`            | `KANEO_JSON=true`                                    |
+| Inline images             |                     | `KANEO_IMAGES` (`kitty`, `iterm`, `blocks` or `off`) |
+| Web app address for links |                     | `KANEO_WEB_URL` (detected during login)              |
+| Config file               |                     | `KANEO_CONFIG`                                       |
 
 Logins are stored in `~/.config/kaneo/config.json`, or `$XDG_CONFIG_HOME/kaneo/config.json`, with permissions that only your user can read. If another kaneo CLI already uses that file, the official CLI leaves it untouched and asks you to move it or set `KANEO_CONFIG`. The CLI keeps track of your running timer in `timer.json` next to the config file.
 

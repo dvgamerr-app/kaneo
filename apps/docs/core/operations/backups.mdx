@@ -5,11 +5,11 @@ description: "Save the database, uploaded files, and configuration, then prove y
 
 A complete Kaneo backup has three parts:
 
-| Part | What it contains |
-| --- | --- |
-| PostgreSQL | Accounts, workspaces, tasks, comments, settings, avatars, and attachment records |
-| Object storage | The actual files attached to tasks and comments |
-| Configuration | Compose files, environment files, proxy configuration, and the application image tag or digest |
+| Part           | What it contains                                                                               |
+| -------------- | ---------------------------------------------------------------------------------------------- |
+| PostgreSQL     | Accounts, workspaces, tasks, comments, settings, avatars, and attachment records               |
+| Object storage | The actual files attached to tasks and comments                                                |
+| Configuration  | Compose files, environment files, proxy configuration, and the application image tag or digest |
 
 Keep an encrypted copy away from the server. A backup on the same disk will not help if you lose that disk.
 

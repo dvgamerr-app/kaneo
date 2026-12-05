@@ -19,13 +19,13 @@ The API must be able to reach your Gitea server. Verification checks the token a
 
 After saving, Kaneo shows a webhook URL and secret. Copy both into a repository webhook in Gitea under **Settings → Webhooks → Add Webhook → Gitea**.
 
-| Gitea setting | Value |
-| --- | --- |
-| Target URL | The webhook URL shown in Kaneo |
-| HTTP method | POST |
-| Content type | `application/json` |
-| Secret | The exact secret shown in Kaneo |
-| Active | Enabled |
+| Gitea setting | Value                           |
+| ------------- | ------------------------------- |
+| Target URL    | The webhook URL shown in Kaneo  |
+| HTTP method   | POST                            |
+| Content type  | `application/json`              |
+| Secret        | The exact secret shown in Kaneo |
+| Active        | Enabled                         |
 
 Select push, pull request, issue, and issue comment events. Include issue label events if your Gitea version exposes that selection. Kaneo handles `issue_label`; the Git branch/tag **Create** event is not a label event.
 
@@ -51,11 +51,11 @@ Every task has a short link built from its workspace and ticket ID, such as `htt
 
 To turn references such as `KAN-12` in Gitea commits and pull requests into links, open the repository’s **Settings**, enable **Use External Issue Tracker**, and set:
 
-| Gitea setting | Value |
-| --- | --- |
-| External Issue Tracker URL | `https://kaneo.example.com` |
-| External Issue Tracker URL Format | `https://kaneo.example.com/acme/task/{index}`, with your workspace in place of `acme` |
-| External Issue Tracker Number Format | Alphanumeric |
+| Gitea setting                        | Value                                                                                 |
+| ------------------------------------ | ------------------------------------------------------------------------------------- |
+| External Issue Tracker URL           | `https://kaneo.example.com`                                                           |
+| External Issue Tracker URL Format    | `https://kaneo.example.com/acme/task/{index}`, with your workspace in place of `acme` |
+| External Issue Tracker Number Format | Alphanumeric                                                                          |
 
 The alphanumeric format only matches keys of one to ten uppercase letters. For any other key, choose **Regular Expression** and match your project’s key exactly, such as `(DE_-\d+)`, `(ПРО-\d+)`, or `(OPS\.2-\d+)` with the `.` escaped. To link several projects, list their keys: `((?:KAN|OPS)-\d+)`.
 
@@ -67,11 +67,11 @@ Choose **Disconnect** to remove the Kaneo connection. This does not delete the G
 
 ## Troubleshooting
 
-| Problem | What to check |
-| --- | --- |
-| URL redirects or returns HTML | Use Gitea’s final base URL and make sure an authentication proxy is not intercepting API requests. |
-| Repository not found | Check owner, name, and token access to private repositories. |
-| Verification succeeds, writes fail | Check token scopes as well as the account’s repository permissions. |
-| Invalid webhook signature | Copy the current secret from Kaneo and save it in Gitea. |
-| No tasks arrive | Check recent Gitea deliveries, selected events, repository identity, and the active connection. |
-| Task does not move after a push | Check the branch naming pattern and workflow mapping. |
+| Problem                            | What to check                                                                                      |
+| ---------------------------------- | -------------------------------------------------------------------------------------------------- |
+| URL redirects or returns HTML      | Use Gitea’s final base URL and make sure an authentication proxy is not intercepting API requests. |
+| Repository not found               | Check owner, name, and token access to private repositories.                                       |
+| Verification succeeds, writes fail | Check token scopes as well as the account’s repository permissions.                                |
+| Invalid webhook signature          | Copy the current secret from Kaneo and save it in Gitea.                                           |
+| No tasks arrive                    | Check recent Gitea deliveries, selected events, repository identity, and the active connection.    |
+| Task does not move after a push    | Check the branch naming pattern and workflow mapping.                                              |

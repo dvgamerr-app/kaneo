@@ -20,11 +20,11 @@ The API also serves these under `/api/.well-known/`. Preserve discovery routes a
 
 ## Supported transports
 
-| Client flow | Kaneo behavior |
-| --- | --- |
-| MCP 2026-07-28 | A fresh server handles each request. No protocol session is retained between requests. |
+| Client flow      | Kaneo behavior                                                                                          |
+| ---------------- | ------------------------------------------------------------------------------------------------------- |
+| MCP 2026-07-28   | A fresh server handles each request. No protocol session is retained between requests.                  |
 | Legacy HTTP flow | The client sends `initialize`, but Kaneo returns no `Mcp-Session-Id`. A fresh server handles each POST. |
-| Local stdio | The separate `@kaneo/mcp` package uses device authorization and communicates with the Kaneo API. |
+| Local stdio      | The separate `@kaneo/mcp` package uses device authorization and communicates with the Kaneo API.        |
 
 Let your client negotiate its supported protocol. No Kaneo environment switch is needed to choose between HTTP protocol versions.
 
@@ -42,14 +42,14 @@ HTTP MCP tools reach Kaneo’s API through `KANEO_INTERNAL_API_URL`, which defau
 
 ## Troubleshooting
 
-| Response | What to check |
-| --- | --- |
-| 401 | Complete OAuth sign-in again and check that the proxy forwards the bearer token. |
-| 405 | The HTTP MCP endpoint accepts POST requests; standalone GET streams and DELETE requests are unsupported. |
-| 408 | Send the complete request body within five seconds. |
-| 413 | Reduce the request body. MCP HTTP accepts at most 1 MiB. |
-| 415 | Send JSON with the correct content type. |
-| 429 | Wait for `Retry-After` before retrying. |
+| Response | What to check                                                                                            |
+| -------- | -------------------------------------------------------------------------------------------------------- |
+| 401      | Complete OAuth sign-in again and check that the proxy forwards the bearer token.                         |
+| 405      | The HTTP MCP endpoint accepts POST requests; standalone GET streams and DELETE requests are unsupported. |
+| 408      | Send the complete request body within five seconds.                                                      |
+| 413      | Reduce the request body. MCP HTTP accepts at most 1 MiB.                                                 |
+| 415      | Send JSON with the correct content type.                                                                 |
+| 429      | Wait for `Retry-After` before retrying.                                                                  |
 
 A tool can also fail because the user lacks permission or its arguments do not match the project. Call `list_project_columns` before assigning a status and `list_workspace_members` before assigning a user.
 
@@ -70,11 +70,11 @@ each of the registration, authorization, and token endpoint groups.
 
 Instances sharing a database also share OAuth storage and issuance limits:
 
-| State | Stored entries | New entries per minute | Pending entries per client |
-| --- | --- | --- | --- |
-| Registered clients | 1,000 | 60 | Not applicable |
-| Authorization requests | 10,000 | 300 | 20 |
-| Authorization codes | 10,000 | 300 | 20 |
+| State                  | Stored entries | New entries per minute | Pending entries per client |
+| ---------------------- | -------------- | ---------------------- | -------------------------- |
+| Registered clients     | 1,000          | 60                     | Not applicable             |
+| Authorization requests | 10,000         | 300                    | 20                         |
+| Authorization codes    | 10,000         | 300                    | 20                         |
 
 When capacity is exhausted, the endpoint returns HTTP 429 with `Retry-After`.
 Clients should wait before retrying. Existing, unexpired entries are retained;

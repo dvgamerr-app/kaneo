@@ -29,7 +29,7 @@ Kaneo verifies incoming webhooks with a **secret token** stored per integration,
 
 1. Log in to GitLab and **open the same project** you linked in Kaneo (`group/project`).
 2. Open the project **Settings**.
-3. In the **left sidebar**, open **Webhooks** (under the “Settings” section).  
+3. In the **left sidebar**, open **Webhooks** (under the “Settings” section).
    - If you do not see it, you need at least the **Maintainer** role on that project.
 4. Click **Add new webhook**.
 
@@ -48,13 +48,12 @@ Example: `https://gitlab.com/acme/my-app/-/hooks`
 5. Set **Secret token** to the exact value from Kaneo.
 6. Leave **Enable SSL verification** on, unless your Kaneo host uses a self-signed certificate.
 7. Enable triggers:
-
    - **Push events**
    - **Issues events**
    - **Comments**
    - **Merge request events**
 
-8. Save and use **Test → Push events** to confirm a `200` response from Kaneo.  
+8. Save and use **Test → Push events** to confirm a `200` response from Kaneo.
    - If Kaneo runs on a private address, an administrator must first enable **Admin → Settings → Network → Outbound requests → Allow requests to the local network from webhooks and integrations**.
 
 The webhook URL includes your integration id, for example:

@@ -43,20 +43,20 @@ Three patterns come up again and again.
 
 ## Jira alternatives compared
 
-| Tool | Open source | Self-host | SSO included | Starting price |
-| --- | --- | --- | --- | --- |
-| Kaneo | Yes (MIT) | Yes | Yes, on every plan | Cloud from $4/mo, self-host free |
-| Linear | No | No | Paid plans | Per user, cloud only |
-| Plane | Community edition (AGPL-3.0) | Yes | Pro tier and above | $0 Community, paid cloud tiers |
-| OpenProject | Community edition (GPLv3) | Yes | Enterprise add-on | $0 Community, Enterprise priced separately |
-| Redmine | Yes (GPLv2) | Yes | Via plugin | $0 |
-| Taiga | Yes (MPL-2.0) | Yes | Yes | $0 self-hosted |
-| Asana | No | No | Enterprise tier | From $10.99 per user / month |
-| ClickUp | No | No | Business tier and above | From $7 per user / month |
-| Shortcut | No | No | Enterprise tier | Free up to 10 users, then per user |
-| YouTrack | No | Paid licence past free tier | Yes | Free up to 10 users, then per user |
-| Azure DevOps Boards | No | Server edition | Via Microsoft Entra | Free for 5 users, then $6 per user / month |
-| Jira (for reference) | No | Data Center only | Atlassian Guard or Enterprise | Free up to 10 users, then per user |
+| Tool                 | Open source                  | Self-host                   | SSO included                  | Starting price                             |
+| -------------------- | ---------------------------- | --------------------------- | ----------------------------- | ------------------------------------------ |
+| Kaneo                | Yes (MIT)                    | Yes                         | Yes, on every plan            | Cloud from $4/mo, self-host free           |
+| Linear               | No                           | No                          | Paid plans                    | Per user, cloud only                       |
+| Plane                | Community edition (AGPL-3.0) | Yes                         | Pro tier and above            | $0 Community, paid cloud tiers             |
+| OpenProject          | Community edition (GPLv3)    | Yes                         | Enterprise add-on             | $0 Community, Enterprise priced separately |
+| Redmine              | Yes (GPLv2)                  | Yes                         | Via plugin                    | $0                                         |
+| Taiga                | Yes (MPL-2.0)                | Yes                         | Yes                           | $0 self-hosted                             |
+| Asana                | No                           | No                          | Enterprise tier               | From $10.99 per user / month               |
+| ClickUp              | No                           | No                          | Business tier and above       | From $7 per user / month                   |
+| Shortcut             | No                           | No                          | Enterprise tier               | Free up to 10 users, then per user         |
+| YouTrack             | No                           | Paid licence past free tier | Yes                           | Free up to 10 users, then per user         |
+| Azure DevOps Boards  | No                           | Server edition              | Via Microsoft Entra           | Free for 5 users, then $6 per user / month |
+| Jira (for reference) | No                           | Data Center only            | Atlassian Guard or Enterprise | Free up to 10 users, then per user         |
 
 ## How we evaluated these tools
 
@@ -225,7 +225,7 @@ Shortcut is built for software teams who want a board, a backlog, and epics roll
 
 **Cons:** Cloud only, free only up to 10 users, single sign-on on the Enterprise tier.
 
-**Pricing:** Free up to 10 users, then per user. 
+**Pricing:** Free up to 10 users, then per user.
 
 **Best for:** Software teams who want epics and iterations plus reporting, and are happy in the cloud.
 

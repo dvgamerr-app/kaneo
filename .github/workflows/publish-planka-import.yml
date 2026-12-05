@@ -61,8 +61,8 @@ jobs:
 
       - name: Run PLANKA import checks
         run: |
-          bun run --filter @kaneo/planka-import test
-          bun run --filter @kaneo/planka-import build
+          bun run --cwd packages/planka-import test
+          bun run --cwd packages/planka-import build
 
       - name: Validate PLANKA import release tag
         if: ${{ github.event_name == 'release' }}

@@ -2,7 +2,7 @@
 framework: playwright
 projectName: Kaneo
 buildName: Kaneo browser smoke tests
-buildIdentifier: '${DATE_TIME}'
+buildIdentifier: "${DATE_TIME}"
 platforms:
   - os: Windows
     osVersion: 11

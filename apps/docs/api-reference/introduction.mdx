@@ -6,7 +6,9 @@ description: "Authenticate, find a project, and read its tasks."
 Use the Kaneo API for scripts and integrations. Requests go to your instance's public API URL, usually `https://kaneo.example.com/api`.
 
 <Tip>
-Working from a terminal? The [Kaneo CLI](/cli) covers the same tasks with JSON output for scripts and agents, and `kaneo api` sends a request to any endpoint with your stored login.
+  Working from a terminal? The [Kaneo CLI](/cli) covers the same tasks with JSON
+  output for scripts and agents, and `kaneo api` sends a request to any endpoint
+  with your stored login.
 </Tip>
 
 ## 1. Create an API key
@@ -58,14 +60,14 @@ For a single task, request `GET /api/task/TASK_ID`. Check the endpoint reference
 
 ## Handle errors
 
-| Status | What to check |
-| --- | --- |
-| 400 | Required IDs, query parameters, and request body |
-| 401 | Missing, invalid, or expired credentials |
-| 403 | Your role's permission for the requested action, or your access to a restricted project |
-| 404 | The resource ID, the endpoint path, and your membership in the resource's workspace |
-| 429 | Rate limits; wait before retrying |
-| 5xx | Instance logs and service health |
+| Status | What to check                                                                           |
+| ------ | --------------------------------------------------------------------------------------- |
+| 400    | Required IDs, query parameters, and request body                                        |
+| 401    | Missing, invalid, or expired credentials                                                |
+| 403    | Your role's permission for the requested action, or your access to a restricted project |
+| 404    | The resource ID, the endpoint path, and your membership in the resource's workspace     |
+| 429    | Rate limits; wait before retrying                                                       |
+| 5xx    | Instance logs and service health                                                        |
 
 Resources in a workspace you are not a member of return `404`, the same response as a resource that does not exist.
 

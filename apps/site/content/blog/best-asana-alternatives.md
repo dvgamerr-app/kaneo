@@ -41,19 +41,19 @@ That gap, between what Asana is built for and what most teams use it for, is why
 
 ## Asana alternatives compared
 
-| Tool | Open source | Self-host | SSO included | Starting price |
-| --- | --- | --- | --- | --- |
-| Kaneo | Yes (MIT) | Yes | Yes, on every plan | Cloud from $4/mo, self-host free |
-| ClickUp | No | No | Business tier and above | From $7 per user / month |
-| monday.com | No | No | Enterprise tier | Per user, with seat blocks |
-| Trello | No | No | Enterprise tier | Free tier, then per user |
-| Notion | No | No | Business tier | Per member, per month |
-| Basecamp | No | No | No | Flat rate, not per user |
-| Wrike | No | No | Higher tiers | From $10 per user / month |
-| Linear | No | No | Paid plans | Per user, cloud only |
-| Plane | Community edition (AGPL-3.0) | Yes | Pro tier and above | $0 Community |
-| OpenProject | Community edition (GPLv3) | Yes | Enterprise add-on | $0 Community |
-| Asana (for reference) | No | No | Enterprise tier | From $10.99 per user / month |
+| Tool                  | Open source                  | Self-host | SSO included            | Starting price                   |
+| --------------------- | ---------------------------- | --------- | ----------------------- | -------------------------------- |
+| Kaneo                 | Yes (MIT)                    | Yes       | Yes, on every plan      | Cloud from $4/mo, self-host free |
+| ClickUp               | No                           | No        | Business tier and above | From $7 per user / month         |
+| monday.com            | No                           | No        | Enterprise tier         | Per user, with seat blocks       |
+| Trello                | No                           | No        | Enterprise tier         | Free tier, then per user         |
+| Notion                | No                           | No        | Business tier           | Per member, per month            |
+| Basecamp              | No                           | No        | No                      | Flat rate, not per user          |
+| Wrike                 | No                           | No        | Higher tiers            | From $10 per user / month        |
+| Linear                | No                           | No        | Paid plans              | Per user, cloud only             |
+| Plane                 | Community edition (AGPL-3.0) | Yes       | Pro tier and above      | $0 Community                     |
+| OpenProject           | Community edition (GPLv3)    | Yes       | Enterprise add-on       | $0 Community                     |
+| Asana (for reference) | No                           | No        | Enterprise tier         | From $10.99 per user / month     |
 
 ## How we evaluated these tools
 
@@ -258,14 +258,14 @@ OpenProject is the most complete open-source option for classical project manage
 
 Per-seat pricing hides how quickly this scales. Rough monthly figures at August 2026 list prices, before annual discounts:
 
-| Tool | 10 users | 50 users |
-| --- | --- | --- |
-| Asana (Starter) | ~$110 | ~$550 |
-| Wrike (Team) | ~$100 | ~$500 |
-| ClickUp (Unlimited) | ~$70 | ~$350 |
-| Kaneo Cloud | $50 | $250 |
-| Kaneo self-hosted | Cost of a VPS, plus your time | Cost of a VPS, plus your time |
-| Basecamp | Flat rate | Flat rate |
+| Tool                | 10 users                      | 50 users                      |
+| ------------------- | ----------------------------- | ----------------------------- |
+| Asana (Starter)     | ~$110                         | ~$550                         |
+| Wrike (Team)        | ~$100                         | ~$500                         |
+| ClickUp (Unlimited) | ~$70                          | ~$350                         |
+| Kaneo Cloud         | $50                           | $250                          |
+| Kaneo self-hosted   | Cost of a VPS, plus your time | Cost of a VPS, plus your time |
+| Basecamp            | Flat rate                     | Flat rate                     |
 
 Kaneo Cloud is the cheapest managed row on that table, and the gap widens with headcount: at fifty users it is roughly $300 a month less than Asana for the tracking most teams actually use. The self-hosted line does not move at all, but it trades the bill for someone's time, which is a real cost that spreadsheets like this one tend to leave out.
 

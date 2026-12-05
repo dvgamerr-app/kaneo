@@ -29,21 +29,21 @@ If you run Kaneo yourself and Jira is on a private network, for example a Jira D
 
 ## What carries over
 
-| Jira | Kaneo |
-| --- | --- |
-| Project | Project |
-| Project key, for example `PROJ` | Project key. If another project in the workspace uses it, Kaneo adds a suffix, for example `PROJ-2` |
+| Jira                                                                                                | Kaneo                                                                                                                                                                                                          |
+| --------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Project                                                                                             | Project                                                                                                                                                                                                        |
+| Project key, for example `PROJ`                                                                     | Project key. If another project in the workspace uses it, Kaneo adds a suffix, for example `PROJ-2`                                                                                                            |
 | Columns of the project's Jira Software board, or its statuses when there is no board Kaneo can read | Columns, in Jira's order. The last board column, and columns that only hold done statuses, become final columns. Issues in a **Backlog** column or status go to the project's **Backlog** instead of the board |
-| Issue | Task |
-| Issue number, for example `PROJ-123` | Task number, so `PROJ-123` stays `PROJ-123` |
-| Description | Task description, converted from Jira's rich text to Markdown |
-| Priority | The closest Kaneo priority. Highest, Blocker, and Critical become Urgent. High and Major become High. Medium stays Medium. Low, Lowest, Minor, and Trivial become Low. Other priorities become no priority |
-| Due date | Due date |
-| Labels | Labels. Jira labels have no colors, so Kaneo picks one for each |
-| Assignee | Assignee, matched by email, or by full name when Jira hides the email |
-| Sub-tasks, and issues that have a parent issue such as an epic | Subtask relations |
-| Issue links | **Blocks** links stay blocks relations. Other links, such as **Relates**, become related relations |
-| Comments | Comments, with the original author's name and date |
+| Issue                                                                                               | Task                                                                                                                                                                                                           |
+| Issue number, for example `PROJ-123`                                                                | Task number, so `PROJ-123` stays `PROJ-123`                                                                                                                                                                    |
+| Description                                                                                         | Task description, converted from Jira's rich text to Markdown                                                                                                                                                  |
+| Priority                                                                                            | The closest Kaneo priority. Highest, Blocker, and Critical become Urgent. High and Major become High. Medium stays Medium. Low, Lowest, Minor, and Trivial become Low. Other priorities become no priority     |
+| Due date                                                                                            | Due date                                                                                                                                                                                                       |
+| Labels                                                                                              | Labels. Jira labels have no colors, so Kaneo picks one for each                                                                                                                                                |
+| Assignee                                                                                            | Assignee, matched by email, or by full name when Jira hides the email                                                                                                                                          |
+| Sub-tasks, and issues that have a parent issue such as an epic                                      | Subtask relations                                                                                                                                                                                              |
+| Issue links                                                                                         | **Blocks** links stay blocks relations. Other links, such as **Relates**, become related relations                                                                                                             |
+| Comments                                                                                            | Comments, with the original author's name and date                                                                                                                                                             |
 
 ## What doesn't
 
