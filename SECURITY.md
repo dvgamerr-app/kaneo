@@ -28,10 +28,10 @@ Please give us a chance to ship a fix before disclosing publicly. If you have a 
 
 Fixes land on the latest release. Self-hosted instances should track the most recent version; older versions do not receive backported patches.
 
-| Version | Supported |
-| ------- | --------- |
-| Latest release | Yes |
-| Older releases | No |
+| Version        | Supported |
+| -------------- | --------- |
+| Latest release | Yes       |
+| Older releases | No        |
 
 ## Scope
 

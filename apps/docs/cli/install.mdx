@@ -26,7 +26,11 @@ The script downloads the build for your system from the [GitHub release](https:/
 Then [sign in](/cli/sign-in) and run `kaneo` on its own to see your account, your open tasks and the main commands.
 
 <Tip>
-Both scripts are plain text. Read them before running them: [install.sh](https://github.com/usekaneo/kaneo/blob/main/apps/site/public/cli/install.sh) and [install.ps1](https://github.com/usekaneo/kaneo/blob/main/apps/site/public/cli/install.ps1), or print one with `curl -fsSL https://kaneo.app/cli/install.sh | less`.
+  Both scripts are plain text. Read them before running them:
+  [install.sh](https://github.com/usekaneo/kaneo/blob/main/apps/site/public/cli/install.sh)
+  and
+  [install.ps1](https://github.com/usekaneo/kaneo/blob/main/apps/site/public/cli/install.ps1),
+  or print one with `curl -fsSL https://kaneo.app/cli/install.sh | less`.
 </Tip>
 
 ## Install with Homebrew
@@ -53,11 +57,11 @@ Update it with `npm install -g @kaneo/cli@latest` and remove it with `npm uninst
 
 Set these environment variables to change what the script does:
 
-| Variable | What it does |
-| --- | --- |
-| `KANEO_VERSION` | Install this version, such as `0.1.0` or `cli-v0.1.0`, instead of the latest release |
-| `KANEO_INSTALL_DIR` | Install into this directory instead of the default |
-| `KANEO_DOWNLOAD_URL` | Download from a mirror instead of GitHub. Requires `KANEO_VERSION` |
+| Variable             | What it does                                                                         |
+| -------------------- | ------------------------------------------------------------------------------------ |
+| `KANEO_VERSION`      | Install this version, such as `0.1.0` or `cli-v0.1.0`, instead of the latest release |
+| `KANEO_INSTALL_DIR`  | Install into this directory instead of the default                                   |
+| `KANEO_DOWNLOAD_URL` | Download from a mirror instead of GitHub. Requires `KANEO_VERSION`                   |
 
 Pin a version, or install into another directory:
 
@@ -93,11 +97,11 @@ $env:KANEO_DOWNLOAD_URL = "\\fileserver\kaneo"; $env:KANEO_VERSION = "0.1.0"; Ge
 
 ## Supported systems
 
-| System | Builds |
-| --- | --- |
-| macOS | Apple silicon and Intel. On Apple silicon the script installs the native build even when the terminal runs under Rosetta |
-| Linux | x64 and arm64, for glibc distributions and for musl distributions such as Alpine |
-| Windows | x64. Windows 11 on Arm runs the x64 build through emulation |
+| System  | Builds                                                                                                                   |
+| ------- | ------------------------------------------------------------------------------------------------------------------------ |
+| macOS   | Apple silicon and Intel. On Apple silicon the script installs the native build even when the terminal runs under Rosetta |
+| Linux   | x64 and arm64, for glibc distributions and for musl distributions such as Alpine                                         |
+| Windows | x64. Windows 11 on Arm runs the x64 build through emulation                                                              |
 
 The x64 builds are baseline builds, so they also run on older processors without AVX2. On Alpine and other musl distributions, the CLI needs the C++ runtime library. The script warns when it is missing:
 

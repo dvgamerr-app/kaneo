@@ -66,5 +66,20 @@ file_patterns = [
   "apps/docs/openapi.json",
   "apps/web/src/routeTree.gen.ts",
   "apps/api/drizzle/meta/*.json",
+  "charts/kaneo/templates/**",
+  "**/package-lock.json",
+  "scripts/slop-labeler/vendor/**",
+  "**/.agents/**",
+  "**/.claude/**",
+  "**/.pi/**",
+  "**/.pi-subagents/**",
 ]
 plugins = ["prettier"]
+
+# A single worker keeps full-repository SAST within standard runner memory.
+[plugins.definitions.semgrep.drivers.lint]
+script = "semgrep --jobs=1 --metrics=off --disable-version-check --config .semgrep.yaml --sarif --output=${tmpfile} ${target}"
+
+# Vite+ formats source code; Prettier owns documentation and non-code config.
+[plugins.definitions.prettier.drivers.format]
+file_types = ["css", "graphql", "html", "json", "markdown", "sass", "yaml"]

@@ -14,18 +14,26 @@ Use the event preferences at the top of the page to control task assignments, co
 Due-date reminders default to one day before the deadline. Choose a whole number of hours (1–720) or days (1–30), then save. External delivery still needs a channel and workspace rule below.
 
 <Frame caption="Choose notification categories and how early Kaneo should remind you about due dates.">
-  <img className="block dark:hidden" src="/images/product/notifications-light.png" alt="Choose notification categories and how early Kaneo should remind you about due dates." />
-  <img className="hidden dark:block" src="/images/product/notifications-dark.png" alt="Choose notification categories and how early Kaneo should remind you about due dates." />
+  <img
+    className="block dark:hidden"
+    src="/images/product/notifications-light.png"
+    alt="Choose notification categories and how early Kaneo should remind you about due dates."
+  />
+  <img
+    className="hidden dark:block"
+    src="/images/product/notifications-dark.png"
+    alt="Choose notification categories and how early Kaneo should remind you about due dates."
+  />
 </Frame>
 
 ## 2. Connect a channel
 
-| Channel | What you need |
-| --- | --- |
-| Email | An email address on your account and SMTP configured by your instance operator |
-| [ntfy](/core/integrations/ntfy) | Your server URL, topic, and a bearer token if the server requires one |
-| [Gotify](/core/integrations/gotify) | Your server's base URL and an application token created in Gotify |
-| [Custom webhook](/core/integrations/personal-webhooks) | A destination URL and, optionally, a signing secret |
+| Channel                                                | What you need                                                                  |
+| ------------------------------------------------------ | ------------------------------------------------------------------------------ |
+| Email                                                  | An email address on your account and SMTP configured by your instance operator |
+| [ntfy](/core/integrations/ntfy)                        | Your server URL, topic, and a bearer token if the server requires one          |
+| [Gotify](/core/integrations/gotify)                    | Your server's base URL and an application token created in Gotify              |
+| [Custom webhook](/core/integrations/personal-webhooks) | A destination URL and, optionally, a signing secret                            |
 
 For channels with tokens or signing secrets, the instance operator must first set `NOTIFICATION_SECRET_ENCRYPTION_KEY`. Configure and enable a channel on this page. Use the Gotify base URL, such as `https://gotify.example.com`, without adding its message API path.
 

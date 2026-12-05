@@ -43,19 +43,19 @@ This is a comparison of the 10 tools worth considering, from open-source boards 
 
 ## Trello alternatives compared
 
-| Tool | Open source | Self-host | SSO included | Starting price |
-| --- | --- | --- | --- | --- |
-| Kaneo | Yes (MIT) | Yes | Yes, on every plan | Cloud from $4/mo, self-host free |
-| PLANKA | Source-available (Fair Use) | Yes | Pro tier | Community edition free |
-| ClickUp | No | No | Business tier and above | From $7 per user / month |
-| Asana | No | No | Enterprise tier | From $10.99 per user / month |
-| monday.com | No | No | Enterprise tier | From $9 per seat / month, sold in blocks |
-| Notion | No | No | Business tier | From $10 per member / month |
-| Linear | No | No | Paid plans | From $10 per user / month |
-| Basecamp | No | No | No | Flat rate from $25 / month |
-| WeKan | Yes (MIT) | Yes | Yes, via OIDC | Free |
-| Vikunja | Yes (AGPLv3) | Yes | Yes, via OIDC | Free, cloud from €4 / month |
-| Trello (for reference) | No | No | Enterprise tier | Free up to 10 collaborators, then from $5 per user / month |
+| Tool                   | Open source                 | Self-host | SSO included            | Starting price                                             |
+| ---------------------- | --------------------------- | --------- | ----------------------- | ---------------------------------------------------------- |
+| Kaneo                  | Yes (MIT)                   | Yes       | Yes, on every plan      | Cloud from $4/mo, self-host free                           |
+| PLANKA                 | Source-available (Fair Use) | Yes       | Pro tier                | Community edition free                                     |
+| ClickUp                | No                          | No        | Business tier and above | From $7 per user / month                                   |
+| Asana                  | No                          | No        | Enterprise tier         | From $10.99 per user / month                               |
+| monday.com             | No                          | No        | Enterprise tier         | From $9 per seat / month, sold in blocks                   |
+| Notion                 | No                          | No        | Business tier           | From $10 per member / month                                |
+| Linear                 | No                          | No        | Paid plans              | From $10 per user / month                                  |
+| Basecamp               | No                          | No        | No                      | Flat rate from $25 / month                                 |
+| WeKan                  | Yes (MIT)                   | Yes       | Yes, via OIDC           | Free                                                       |
+| Vikunja                | Yes (AGPLv3)                | Yes       | Yes, via OIDC           | Free, cloud from €4 / month                                |
+| Trello (for reference) | No                          | No        | Enterprise tier         | Free up to 10 collaborators, then from $5 per user / month |
 
 ## How we evaluated these tools
 
@@ -259,16 +259,16 @@ Vikunja is an open-source task manager with list, table, kanban, Gantt, and cale
 
 Rough monthly figures at October 2026 list prices, on annual billing:
 
-| Tool | 10 users | 50 users |
-| --- | --- | --- |
-| Asana (Starter) | ~$110 | ~$550 |
-| Trello (Premium) | $100 | $500 |
-| Notion (Plus) | $100 | $500 |
-| ClickUp (Unlimited) | $70 | $350 |
-| Trello (Standard) | $50 | $250 |
-| Kaneo Cloud | ~$42 | ~$208 |
-| Kaneo self-hosted | Cost of a VPS, plus your time | Cost of a VPS, plus your time |
-| Basecamp | $25 flat (Freelancer) | $59 flat (Studio) |
+| Tool                | 10 users                      | 50 users                      |
+| ------------------- | ----------------------------- | ----------------------------- |
+| Asana (Starter)     | ~$110                         | ~$550                         |
+| Trello (Premium)    | $100                          | $500                          |
+| Notion (Plus)       | $100                          | $500                          |
+| ClickUp (Unlimited) | $70                           | $350                          |
+| Trello (Standard)   | $50                           | $250                          |
+| Kaneo Cloud         | ~$42                          | ~$208                         |
+| Kaneo self-hosted   | Cost of a VPS, plus your time | Cost of a VPS, plus your time |
+| Basecamp            | $25 flat (Freelancer)         | $59 flat (Studio)             |
 
 Kaneo Cloud is the cheapest per-seat row, below even Trello Standard, and it includes the Gantt and calendar views Trello keeps for Premium plus single sign-on Trello keeps for Enterprise. At fifty users it is roughly $290 a month less than Trello Premium. Basecamp's flat rate wins at real scale if its way of working suits you. The self-hosted line never moves, but it swaps the bill for someone's time, and that cost is easy to leave out of a table like this.
 

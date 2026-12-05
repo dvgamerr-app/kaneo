@@ -49,15 +49,17 @@ After connecting a repository, test the integration thoroughly:
 **Test Task to Issue Creation**
 
 Create a new task in your connected Kaneo project with:
+
 - A clear title
 - A description
 - Set priority and status
 
 Navigate to your GitHub repository and verify:
+
 - A new issue was created
 - The issue has `priority:*` and `status:*` labels
 - A comment links back to the Kaneo task
-</Step>
+  </Step>
 
 <Step>
 **Test Automatic Status Transitions**
@@ -68,6 +70,7 @@ the test below, use columns with the slugs `in-progress`, `in-review`, and
 `done`.
 
 Test branch-based workflow:
+
 1. Note your task number (e.g., `PROJ-123`)
 2. Create and push a branch matching the pattern (e.g., `proj-123`)
 3. Verify the task moves to "in-progress"
@@ -85,23 +88,26 @@ Default branch pattern is `{slug}-{number}`. You can customize this in project s
 **Test Issue to Task Sync**
 
 In GitHub:
+
 1. Create a new issue
 2. Add labels like `priority:high` or `status:in-progress`
 
 In Kaneo:
+
 - Verify a task was created from the issue
 - Check that priority and status match the labels
 - Confirm the task links to the GitHub issue
-</Step>
+  </Step>
 
 <Step>
 **Test Label Synchronization**
 
 Test both directions:
+
 1. Change task priority in Kaneo → Check issue labels in GitHub
 2. Add/remove labels in GitHub → Check task in Kaneo
 3. Change task status in Kaneo → Check if issue is closed/reopened
-</Step>
+   </Step>
 
 </Steps>
 
@@ -112,6 +118,7 @@ Test both directions:
 Configure how Kaneo matches branches to tasks in your project's GitHub integration settings:
 
 **Predefined Patterns:**
+
 - `{slug}-{number}` (default) - e.g., `proj-123`
 - `{slug}-{number}-{title}` - e.g., `proj-123-fix-bug`
 - `{number}` - e.g., `123`
@@ -123,7 +130,8 @@ Configure how Kaneo matches branches to tasks in your project's GitHub integrati
 You can also provide a custom regex pattern for more complex matching.
 
 <Tip>
-The `{slug}` variable is your project's slug (case-insensitive), `{number}` is the task number, and `{title}` is an optional slug of the task title.
+  The `{slug}` variable is your project's slug (case-insensitive), `{number}` is
+  the task number, and `{title}` is an optional slug of the task title.
 </Tip>
 
 ### Pull Request Task References
@@ -145,14 +153,17 @@ These rules apply to new associations from webhooks and imports. Existing PR ass
 Use **Workflow → Automations** to choose which events move existing tasks.
 If an event is set to **Don't move**, it leaves the task in its current column.
 
-| Event | Example Destination Column |
-|-------|----------------------------|
-| Branch pushed | `in-progress` |
-| Pull request opened | `in-review` |
-| Pull request merged | `done` |
+| Event               | Example Destination Column |
+| ------------------- | -------------------------- |
+| Branch pushed       | `in-progress`              |
+| Pull request opened | `in-review`                |
+| Pull request merged | `done`                     |
 
 <Warning>
-A completed task moves again only when new work starts on it: the first push to a branch that is not yet linked to the task, or a pull request that is not yet linked to it. More pushes to a linked branch, or reopening a pull request, leave a completed task where it is.
+  A completed task moves again only when new work starts on it: the first push
+  to a branch that is not yet linked to the task, or a pull request that is not
+  yet linked to it. More pushes to a linked branch, or reopening a pull request,
+  leave a completed task where it is.
 </Warning>
 
 ### Label Synchronization
@@ -160,14 +171,17 @@ A completed task moves again only when new work starts on it: the first push to 
 Kaneo automatically creates and syncs these label types:
 
 **System Labels** (managed automatically):
+
 - `priority:low`, `priority:medium`, `priority:high`, `priority:urgent`
 - `status:to-do`, `status:in-progress`, `status:in-review`, `status:done`, `status:planned`, `status:archived`
 
 **Custom Labels:**
+
 - Any labels added to GitHub issues (not starting with `priority:` or `status:`) are synced to Kaneo
 - Labels added in Kaneo can be synced to GitHub (if configured)
 
 ### Multiple Organizations
+
 If you need to connect repositories from multiple GitHub organizations:
 
 1. Install your GitHub App on each organization

@@ -9,7 +9,6 @@ The web app fetches these pages sequentially and combines them for its board, li
 
 The unauthenticated `GET /public-project/{id}` route also returns bounded pages. Its `pagination` object is alongside the board fields. Public visibility is checked before loading tasks and again for each subsequent request.
 
-
 Descriptions larger than 64 KiB are returned as `description: null` with
 `descriptionDeferred: true`. This means the text was omitted, not deleted. Load
 `GET /api/task/{id}` for the task detail, or follow
@@ -25,7 +24,6 @@ as `after` until it is null. Searches match literal case-insensitive substrings;
 Public details use `/api/public-project/{id}/task/{taskId}/description`; visibility
 and task ownership are checked on every page. A description timeout returns `503`
 and can be retried.
-
 
 Each task page also has `pagination.relatedTotalPages`. Request `relatedPage=2`,
 `3`, and so on for the **same task page and filters**, merging labels and external

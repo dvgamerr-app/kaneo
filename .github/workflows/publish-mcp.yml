@@ -21,7 +21,7 @@ jobs:
   publish:
     # npm provenance and trusted publishing require a GitHub-hosted runner.
     runs-on: ubuntu-26.04
-    if: ${{ github.event_name == 'push' || startsWith(github.event.release.tag_name, 'mcp-v') }}
+    if: ${{ github.repository == 'usekaneo/kaneo' && (github.event_name == 'push' || startsWith(github.event.release.tag_name, 'mcp-v')) }}
     permissions:
       # gh release create needs contents: write; npm publish --provenance needs id-token: write.
       contents: write
@@ -63,8 +63,8 @@ jobs:
 
       - name: Run MCP checks
         run: |
-          bun run --filter @kaneo/mcp test
-          bun run --filter @kaneo/mcp build
+          bun run --cwd packages/mcp test
+          bun run --cwd packages/mcp build
 
       - name: Validate MCP release tag
         if: ${{ github.event_name == 'release' }}

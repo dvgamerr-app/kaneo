@@ -294,7 +294,9 @@ jobs:
         run: node scripts/release/apply-version.mjs "$RELEASE_VERSION"
 
       - name: Build @kaneo/plugin-sdk and @kaneo/config
-        run: bun run --filter @kaneo/plugin-sdk --filter @kaneo/config build
+        run: |
+          bun run --cwd packages/plugin-sdk build
+          bun run --cwd packages/config build
 
       # Bootstrap both package names and allow direct trusted publishing
       # from usekaneo/kaneo release.yml in npm before the first release.

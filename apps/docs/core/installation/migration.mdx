@@ -21,12 +21,12 @@ Changing the application layout does not require replacing PostgreSQL or moving 
 In your existing Compose file, replace `api` and `web` with this service. Set `KANEO_IMAGE_TAG` in `.env` to your chosen release tag. Keep the existing database service and volumes.
 
 ```yaml
-  kaneo:
-    image: ghcr.io/usekaneo/kaneo:${KANEO_IMAGE_TAG:?Set KANEO_IMAGE_TAG in .env}
-    env_file: .env
-    ports:
-      - "127.0.0.1:5173:5173"
-    restart: unless-stopped
+kaneo:
+  image: ghcr.io/usekaneo/kaneo:${KANEO_IMAGE_TAG:?Set KANEO_IMAGE_TAG in .env}
+  env_file: .env
+  ports:
+    - "127.0.0.1:5173:5173"
+  restart: unless-stopped
 ```
 
 This port binding assumes your reverse proxy runs on the host. If the proxy is another container, attach Kaneo to its network and point it at `http://kaneo:5173` instead. Preserve any existing networks needed to reach the database or storage.
@@ -61,14 +61,14 @@ Check `/api/health` through the public URL, then sign in, open an existing proje
 
 The bundled chart uses `kaneo.*` values. Old split-container charts used `api.*` and `web.*`. Compare your file with the [values for your selected chart release](https://github.com/usekaneo/kaneo/tree/main/charts/kaneo) before upgrading.
 
-| Old setting | Bundled chart setting |
-| --- | --- |
-| `api.image.*` | `kaneo.image.*`, with repository `ghcr.io/usekaneo/kaneo` |
-| `api.resources` | `kaneo.resources` |
-| `api.env.*` | Corresponding settings under `kaneo.env` |
-| `api.livenessProbe` / `api.readinessProbe` | `kaneo.livenessProbe` / `kaneo.readinessProbe` |
-| Separate API and web services | One `kaneo.service`, port 5173 |
-| Ingress targets for API and web | Bundled Kaneo service on port 5173 |
+| Old setting                                | Bundled chart setting                                     |
+| ------------------------------------------ | --------------------------------------------------------- |
+| `api.image.*`                              | `kaneo.image.*`, with repository `ghcr.io/usekaneo/kaneo` |
+| `api.resources`                            | `kaneo.resources`                                         |
+| `api.env.*`                                | Corresponding settings under `kaneo.env`                  |
+| `api.livenessProbe` / `api.readinessProbe` | `kaneo.livenessProbe` / `kaneo.readinessProbe`            |
+| Separate API and web services              | One `kaneo.service`, port 5173                            |
+| Ingress targets for API and web            | Bundled Kaneo service on port 5173                        |
 
 Check the probes as well as their key names: current probes use `/api/health` and the named port `kaneo`. Keep your PostgreSQL PVC and existing credential secrets. The application image defaults to the chart’s `appVersion` when `kaneo.image.tag` is empty.
 

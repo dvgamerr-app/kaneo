@@ -13,12 +13,12 @@ Every error from `/api/*` is JSON with `Content-Type: application/json`:
 }
 ```
 
-| Field | Always present | Description |
-| --- | --- | --- |
-| `message` | Yes | Human-readable text. Show it to people; do not parse it. |
-| `code` | Yes | Stable `UPPER_SNAKE_CASE` code. Branch on this instead of the message. |
-| `issues` | No | Every invalid input, for `VALIDATION_ERROR`. |
-| `missingPermissions` | No | The permissions the route requires that the caller lacks, for `MISSING_PERMISSION` and `API_KEY_SCOPE`. |
+| Field                | Always present | Description                                                                                             |
+| -------------------- | -------------- | ------------------------------------------------------------------------------------------------------- |
+| `message`            | Yes            | Human-readable text. Show it to people; do not parse it.                                                |
+| `code`               | Yes            | Stable `UPPER_SNAKE_CASE` code. Branch on this instead of the message.                                  |
+| `issues`             | No             | Every invalid input, for `VALIDATION_ERROR`.                                                            |
+| `missingPermissions` | No             | The permissions the route requires that the caller lacks, for `MISSING_PERMISSION` and `API_KEY_SCOPE`. |
 
 The HTTP status stays meaningful on its own. New fields may be added, so ignore ones you do not recognize.
 
@@ -26,36 +26,36 @@ The HTTP status stays meaningful on its own. New fields may be added, so ignore 
 
 Most errors carry a code derived from their status:
 
-| Status | Code |
-| --- | --- |
-| 400 | `BAD_REQUEST` |
-| 401 | `UNAUTHORIZED` |
-| 402 | `PAYMENT_REQUIRED` |
-| 403 | `FORBIDDEN` |
-| 404 | `NOT_FOUND` |
-| 408 | `REQUEST_TIMEOUT` |
-| 409 | `CONFLICT` |
-| 413 | `PAYLOAD_TOO_LARGE` |
-| 414 | `URI_TOO_LONG` |
-| 422 | `UNPROCESSABLE_ENTITY` |
-| 429 | `RATE_LIMITED` |
-| 500 | `INTERNAL_SERVER_ERROR` |
-| 502 | `BAD_GATEWAY` |
-| 503 | `SERVICE_UNAVAILABLE` |
+| Status    | Code                                    |
+| --------- | --------------------------------------- |
+| 400       | `BAD_REQUEST`                           |
+| 401       | `UNAUTHORIZED`                          |
+| 402       | `PAYMENT_REQUIRED`                      |
+| 403       | `FORBIDDEN`                             |
+| 404       | `NOT_FOUND`                             |
+| 408       | `REQUEST_TIMEOUT`                       |
+| 409       | `CONFLICT`                              |
+| 413       | `PAYLOAD_TOO_LARGE`                     |
+| 414       | `URI_TOO_LONG`                          |
+| 422       | `UNPROCESSABLE_ENTITY`                  |
+| 429       | `RATE_LIMITED`                          |
+| 500       | `INTERNAL_SERVER_ERROR`                 |
+| 502       | `BAD_GATEWAY`                           |
+| 503       | `SERVICE_UNAVAILABLE`                   |
 | Any other | `HTTP_<status>`, for example `HTTP_504` |
 
 An unknown path under `/api` returns `404` with `{"message": "Not found", "code": "NOT_FOUND"}`. Unexpected server failures return `500` with `{"message": "Internal Server Error", "code": "INTERNAL_SERVER_ERROR"}` and never include internal details.
 
 ## Specific codes
 
-| Code | Status | Meaning |
-| --- | --- | --- |
-| `VALIDATION_ERROR` | 400 | The path, query, or body failed validation. See `issues`. |
-| `MISSING_PERMISSION` | 403 | Your workspace role does not grant the action. `missingPermissions` lists what is missing, such as `task:update`. |
-| `API_KEY_SCOPE` | 403 | The API key was created with permissions that do not cover the action. `missingPermissions` lists what is missing. |
-| `SESSION_REQUIRED` | 403 | The endpoint needs a signed-in user session and does not accept API keys. This covers account-level actions such as billing, instance administration, and some GitHub setup routes. |
-| `INTEGRATION_AUTH_FAILED` | 401 | A connected service such as GitLab rejected the token in the request, or could not be reached to check it. Your Kaneo session or API key is still valid. |
-| `PROFILE_FIELD_MANAGED_BY_PROVIDER` | 403 | The custom OAuth/OIDC provider manages this profile field for the user, so Kaneo does not change it. Returned by `POST /api/auth/update-user`, `POST /api/auth/admin/update-user`, and `PUT` or `DELETE /api/user/avatar`. See [Managed profile fields](/core/social-providers/custom-oauth#managed-profile-fields). |
+| Code                                | Status | Meaning                                                                                                                                                                                                                                                                                                              |
+| ----------------------------------- | ------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `VALIDATION_ERROR`                  | 400    | The path, query, or body failed validation. See `issues`.                                                                                                                                                                                                                                                            |
+| `MISSING_PERMISSION`                | 403    | Your workspace role does not grant the action. `missingPermissions` lists what is missing, such as `task:update`.                                                                                                                                                                                                    |
+| `API_KEY_SCOPE`                     | 403    | The API key was created with permissions that do not cover the action. `missingPermissions` lists what is missing.                                                                                                                                                                                                   |
+| `SESSION_REQUIRED`                  | 403    | The endpoint needs a signed-in user session and does not accept API keys. This covers account-level actions such as billing, instance administration, and some GitHub setup routes.                                                                                                                                  |
+| `INTEGRATION_AUTH_FAILED`           | 401    | A connected service such as GitLab rejected the token in the request, or could not be reached to check it. Your Kaneo session or API key is still valid.                                                                                                                                                             |
+| `PROFILE_FIELD_MANAGED_BY_PROVIDER` | 403    | The custom OAuth/OIDC provider manages this profile field for the user, so Kaneo does not change it. Returned by `POST /api/auth/update-user`, `POST /api/auth/admin/update-user`, and `PUT` or `DELETE /api/user/avatar`. See [Managed profile fields](/core/social-providers/custom-oauth#managed-profile-fields). |
 
 `missingPermissions` only names permissions for the route you called in the workspace it targets.
 

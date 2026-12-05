@@ -127,6 +127,15 @@ describe("secrets read from _FILE variables", () => {
     const encrypted = encryptSecret("webhook-token");
     expect(encrypted).toMatch(/^enc:v1:/);
     expect(decryptSecret(encrypted)).toBe("webhook-token");
+    const [iv, tag, ciphertext] = encrypted!.slice("enc:v1:".length).split(".");
+    for (const length of [4, 12, 15]) {
+      const shortenedTag = Buffer.from(tag!, "base64url")
+        .subarray(0, length)
+        .toString("base64url");
+      expect(() =>
+        decryptSecret(`enc:v1:${iv}.${shortenedTag}.${ciphertext}`),
+      ).toThrow("Failed to decrypt notification secret");
+    }
   });
 
   it("creates instance webhook signing secrets with a file-backed encryption key", () => {

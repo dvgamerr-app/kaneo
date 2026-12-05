@@ -6,7 +6,9 @@ description: "Run Kaneo and PostgreSQL, then sign in to your new instance."
 This guide starts a local instance at `http://localhost:5173`. You need Docker with Compose V2 and a terminal. No repository clone is required.
 
 <Tip>
-  Want Kaneo in production without being on call for it? A [managed instance](https://kaneo.app/pricing#managed-instance) gives you your own Kaneo in the EU, with backups and upgrades handled, from $299 a month.
+  Want Kaneo in production without being on call for it? A [managed
+  instance](https://kaneo.app/pricing#managed-instance) gives you your own Kaneo
+  in the EU, with backups and upgrades handled, from $299 a month.
 </Tip>
 
 ## 1. Create a directory
@@ -30,7 +32,8 @@ services:
       - postgres_data:/var/lib/postgresql/data
     restart: unless-stopped
     healthcheck:
-      test: ["CMD-SHELL", 'pg_isready -U "$${POSTGRES_USER}" -d "$${POSTGRES_DB}"']
+      test:
+        ["CMD-SHELL", 'pg_isready -U "$${POSTGRES_USER}" -d "$${POSTGRES_DB}"']
       interval: 10s
       timeout: 5s
       retries: 5
@@ -46,7 +49,16 @@ services:
         condition: service_healthy
     restart: unless-stopped
     healthcheck:
-      test: ["CMD", "wget", "-Y", "off", "--quiet", "--spider", "http://127.0.0.1:5173/api/health"]
+      test:
+        [
+          "CMD",
+          "wget",
+          "-Y",
+          "off",
+          "--quiet",
+          "--spider",
+          "http://127.0.0.1:5173/api/health",
+        ]
       interval: 30s
       timeout: 5s
       start_period: 60s

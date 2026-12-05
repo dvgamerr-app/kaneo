@@ -43,19 +43,19 @@ This is a comparison of the 10 tools worth looking at, including the open-source
 
 ## monday.com alternatives compared
 
-| Tool | Open source | Self-host | Seat minimum | SSO included | Starting price |
-| --- | --- | --- | --- | --- | --- |
-| Kaneo | Yes (MIT) | Yes | None | Yes, on every plan | Cloud from $4/mo, self-host free |
-| ClickUp | No | No | None | Business tier and above | From $7 per user / month |
-| Asana | No | No | None | Enterprise tier | From $10.99 per user / month |
-| Trello | No | No | None | Enterprise tier | Free tier, then per user |
-| Notion | No | No | None | Business tier | Per member / month |
-| Basecamp | No | No | Not applicable | No | Flat rate |
-| Wrike | No | No | Plan-specific ranges | Higher tiers | From $10 per user / month |
-| Plane | Community edition (AGPL-3.0) | Yes | None | Pro tier and above | $0 Community |
-| OpenProject | Community edition (GPLv3) | Yes | 25 users on Enterprise cloud | Enterprise add-on | $0 Community |
-| Vikunja | Yes (AGPLv3) | Yes | None | Yes, via OIDC | $0 self-hosted |
-| monday.com (for reference) | No | No | Sold in seat blocks | Enterprise tier | Per user, with seat blocks |
+| Tool                       | Open source                  | Self-host | Seat minimum                 | SSO included            | Starting price                   |
+| -------------------------- | ---------------------------- | --------- | ---------------------------- | ----------------------- | -------------------------------- |
+| Kaneo                      | Yes (MIT)                    | Yes       | None                         | Yes, on every plan      | Cloud from $4/mo, self-host free |
+| ClickUp                    | No                           | No        | None                         | Business tier and above | From $7 per user / month         |
+| Asana                      | No                           | No        | None                         | Enterprise tier         | From $10.99 per user / month     |
+| Trello                     | No                           | No        | None                         | Enterprise tier         | Free tier, then per user         |
+| Notion                     | No                           | No        | None                         | Business tier           | Per member / month               |
+| Basecamp                   | No                           | No        | Not applicable               | No                      | Flat rate                        |
+| Wrike                      | No                           | No        | Plan-specific ranges         | Higher tiers            | From $10 per user / month        |
+| Plane                      | Community edition (AGPL-3.0) | Yes       | None                         | Pro tier and above      | $0 Community                     |
+| OpenProject                | Community edition (GPLv3)    | Yes       | 25 users on Enterprise cloud | Enterprise add-on       | $0 Community                     |
+| Vikunja                    | Yes (AGPLv3)                 | Yes       | None                         | Yes, via OIDC           | $0 self-hosted                   |
+| monday.com (for reference) | No                           | No        | Sold in seat blocks          | Enterprise tier         | Per user, with seat blocks       |
 
 ## How we evaluated these tools
 
@@ -261,14 +261,14 @@ Vikunja is a self-hostable task manager aimed at individuals and small teams. Fa
 
 Rough monthly figures at August 2026 list prices, before annual discounts, to show the shape rather than exact quotes:
 
-| Tool | 10 users | 50 users |
-| --- | --- | --- |
-| Asana (Starter) | ~$110 | ~$550 |
-| Wrike (Team) | ~$100 | ~$500 |
-| ClickUp (Unlimited) | ~$70 | ~$350 |
-| Kaneo Cloud | $50 | $250 |
-| Kaneo self-hosted | Cost of a VPS, plus your time | Cost of a VPS, plus your time |
-| Basecamp | Flat rate | Flat rate |
+| Tool                | 10 users                      | 50 users                      |
+| ------------------- | ----------------------------- | ----------------------------- |
+| Asana (Starter)     | ~$110                         | ~$550                         |
+| Wrike (Team)        | ~$100                         | ~$500                         |
+| ClickUp (Unlimited) | ~$70                          | ~$350                         |
+| Kaneo Cloud         | $50                           | $250                          |
+| Kaneo self-hosted   | Cost of a VPS, plus your time | Cost of a VPS, plus your time |
+| Basecamp            | Flat rate                     | Flat rate                     |
 
 Kaneo Cloud is the cheapest managed row there, and unlike monday.com it bills on your actual headcount rather than the seat block you land in, so the number moves one person at a time instead of jumping. Basecamp's flat rate and the self-hosted line do not scale with headcount at all, though the self-hosted line trades the bill for somebody's time.
 

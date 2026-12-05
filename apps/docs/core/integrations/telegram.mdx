@@ -16,7 +16,8 @@ Kaneo can post task activity to Telegram whenever events occur in a project. Unl
 ```
 
 <Warning>
-Treat the bot token like a password. Anyone with the token can send messages as your bot.
+  Treat the bot token like a password. Anyone with the token can send messages
+  as your bot.
 </Warning>
 
 ## Add the bot to your destination
@@ -57,7 +58,9 @@ Typical values look like:
 ```
 
 <Info>
-If `getUpdates` returns an empty result, send a fresh message in Telegram and reload the URL. If you see a `404`, double-check that the URL format is exactly `https://api.telegram.org/bot&lt;token&gt;/getUpdates`.
+  If `getUpdates` returns an empty result, send a fresh message in Telegram and
+  reload the URL. If you see a `404`, double-check that the URL format is
+  exactly `https://api.telegram.org/bot&lt;token&gt;/getUpdates`.
 </Info>
 
 If you use your own Bot API server, open the same path on it instead, for example `https://tg.example.com/botBOT_TOKEN/getUpdates`.
@@ -80,14 +83,14 @@ Once connected you can enable or disable the integration with the toggle, update
 
 ## Supported events
 
-| Event | Default | Description |
-| --- | --- | --- |
-| Task created | On | A new task is created in the project |
-| Task status changed | On | A task moves to a different status column |
-| Task priority changed | Off | A task's priority is changed |
-| Task title changed | Off | A task's title is edited |
-| Task description changed | Off | A task's description is edited |
-| Task comment created | On | A new comment is added to a task |
+| Event                    | Default | Description                               |
+| ------------------------ | ------- | ----------------------------------------- |
+| Task created             | On      | A new task is created in the project      |
+| Task status changed      | On      | A task moves to a different status column |
+| Task priority changed    | Off     | A task's priority is changed              |
+| Task title changed       | Off     | A task's title is edited                  |
+| Task description changed | Off     | A task's description is edited            |
+| Task comment created     | On      | A new comment is added to a task          |
 
 You can change these toggles at any time in the integration settings.
 

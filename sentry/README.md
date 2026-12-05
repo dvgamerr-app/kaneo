@@ -15,7 +15,7 @@ This directory holds Sentry configuration as code, so the alert rules and dashbo
 
 ### Option A: provisioning script (recommended)
 
-The script lives at `scripts/provision-sentry-alerts.sh`. It reads `sentry/alerts.json`, finds existing workflows by name, and **post-or-puts** so edited specs propagate. 
+The script lives at `scripts/provision-sentry-alerts.sh`. It reads `sentry/alerts.json`, finds existing workflows by name, and **post-or-puts** so edited specs propagate.
 
 ```bash
 # 1. Generate a Sentry auth token (admin scope)
@@ -81,6 +81,7 @@ The cron-missed-check-in rule is special: it doesn't create a Detector because t
 ### Dashboards
 
 Each dashboard entry has:
+
 - `title` — dashboard name
 - `widgets` — array of `{ title, displayType, interval, queries }` objects
 - `queries` — array of `{ fields, aggregates, columns, query, orderby, limit }`
@@ -94,6 +95,7 @@ Each dashboard entry has:
 Performance metrics use `event.type:transaction is_transaction:true` (the dataset migration removed `dataset: transactions`). Error metrics use `event.type:error`. Cron check-in events use `event.type:transaction monitor.check_in_id:*`.
 
 The Sentry API surface used is documented at:
+
 - <https://docs.sentry.io/api/monitors/create-an-alert-for-an-organization/>
 - <https://docs.sentry.io/api/monitors/create-a-monitor-for-a-project/>
 - <https://docs.sentry.io/api/dashboards/create-a-new-dashboard-for-an-organization/>

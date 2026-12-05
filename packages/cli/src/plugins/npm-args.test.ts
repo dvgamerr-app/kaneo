@@ -44,6 +44,14 @@ describe("npm commands", () => {
 });
 
 describe("npmCommand", () => {
+  it.each(["pkg&calc", 'pkg"&calc', "%PATH%", "!PATH!", "pkg\n"])(
+    "rejects shell control characters on Windows: %j",
+    (arg) => {
+      expect(() => npmCommand("win32", ["install", arg])).toThrow(
+        "Unsupported characters in npm arguments.",
+      );
+    },
+  );
   it("runs npm directly, and through the shell with quoted arguments on Windows", () => {
     const args = releasesArgs("kaneo-plugin-x");
     expect(npmCommand("linux", args)).toEqual({

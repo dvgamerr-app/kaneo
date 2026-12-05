@@ -68,9 +68,9 @@ jobs:
 
       - name: Run CLI checks
         run: |
-          bun run --filter @kaneo/cli typecheck
-          bun run --filter @kaneo/cli test
-          bun run --filter @kaneo/cli build
+          bun run --cwd packages/cli typecheck
+          bun run --cwd packages/cli test
+          bun run --cwd packages/cli build
           node packages/cli/dist/kaneo.mjs --version --json
 
       - name: Upload CLI bundle
@@ -212,7 +212,7 @@ jobs:
   release:
     name: Create GitHub release
     needs: [check, binaries]
-    if: needs.check.outputs.release_exists == 'false'
+    if: github.repository == 'usekaneo/kaneo' && needs.check.outputs.release_exists == 'false'
     runs-on: ubuntu-26.04
     permissions:
       contents: write
@@ -269,7 +269,7 @@ jobs:
   homebrew:
     name: Update Homebrew tap
     needs: [check, release]
-    if: ${{ !cancelled() && needs.check.result == 'success' && needs.check.outputs.prerelease == 'false' && (needs.release.result == 'success' || needs.check.outputs.release_exists == 'true') }}
+    if: ${{ !cancelled() && github.repository == 'usekaneo/kaneo' && needs.check.result == 'success' && needs.check.outputs.prerelease == 'false' && (needs.release.result == 'success' || needs.check.outputs.release_exists == 'true') }}
     runs-on: ubuntu-26.04
     permissions:
       contents: read
@@ -314,7 +314,7 @@ jobs:
   npm:
     name: Publish to npm
     needs: check
-    if: vars.CLI_NPM_PUBLISH == 'true'
+    if: github.repository == 'usekaneo/kaneo' && vars.CLI_NPM_PUBLISH == 'true'
     runs-on: ubuntu-26.04
     permissions:
       contents: read

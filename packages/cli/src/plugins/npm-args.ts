@@ -36,6 +36,12 @@ export function npmCommand(
   platform: string,
   args: readonly string[],
 ): NpmCommand {
+  if (
+    platform === "win32" &&
+    args.some((arg) => arg.length === 0 || /[^A-Za-z0-9@/_.=+<>~-]/u.test(arg))
+  ) {
+    throw new Error("Unsupported characters in npm arguments.");
+  }
   return platform === "win32"
     ? { command: "npm", args: args.map((arg) => `"${arg}"`), shell: true }
     : { command: "npm", args: [...args], shell: false };

@@ -20,7 +20,7 @@ jobs:
   publish:
     # npm provenance and trusted publishing require a GitHub-hosted runner.
     runs-on: ubuntu-26.04
-    if: ${{ github.event_name == 'push' || startsWith(github.event.release.tag_name, 'planka-import-v') }}
+    if: ${{ github.repository == 'usekaneo/kaneo' && (github.event_name == 'push' || startsWith(github.event.release.tag_name, 'planka-import-v')) }}
 
     steps:
       - name: Checkout repository
@@ -61,8 +61,8 @@ jobs:
 
       - name: Run PLANKA import checks
         run: |
-          bun run --filter @kaneo/planka-import test
-          bun run --filter @kaneo/planka-import build
+          bun run --cwd packages/planka-import test
+          bun run --cwd packages/planka-import build
 
       - name: Validate PLANKA import release tag
         if: ${{ github.event_name == 'release' }}

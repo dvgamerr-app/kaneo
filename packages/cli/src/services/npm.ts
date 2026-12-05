@@ -45,6 +45,7 @@ type RunOptions = {
 function runNpm(args: string[], options: RunOptions): Promise<NpmRun> {
   const { command, args: argv, shell } = npmCommand(options.platform, args);
   return new Promise((resolve, reject) => {
+    // nosemgrep: javascript.lang.security.audit.spawn-shell-true.spawn-shell-true -- npm.cmd requires a shell; npmCommand rejects shell metacharacters.
     const child = spawn(command, argv, {
       cwd: options.cwd,
       env: options.env,

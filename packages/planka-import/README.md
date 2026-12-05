@@ -27,18 +27,18 @@ Create a Kaneo API key under **Settings → Account → API Keys**. Self-hosting
 
 ## What carries over
 
-| PLANKA | Kaneo |
-| --- | --- |
-| Board | Project |
-| List | Column (`Closed` lists become the final column) |
-| Card | Task |
-| Card description | Task description |
-| Checklists (task lists) | Markdown checkboxes appended to the description |
-| Checklist items linked to another card | Task relations (subtask) |
-| Labels | Labels, with their original colors |
-| Card members | Assignee, matched by email address |
-| Due date | Due date |
-| Comments | Comments, with the original author recorded separately and the original date added to the text |
+| PLANKA                                 | Kaneo                                                                                          |
+| -------------------------------------- | ---------------------------------------------------------------------------------------------- |
+| Board                                  | Project                                                                                        |
+| List                                   | Column (`Closed` lists become the final column)                                                |
+| Card                                   | Task                                                                                           |
+| Card description                       | Task description                                                                               |
+| Checklists (task lists)                | Markdown checkboxes appended to the description                                                |
+| Checklist items linked to another card | Task relations (subtask)                                                                       |
+| Labels                                 | Labels, with their original colors                                                             |
+| Card members                           | Assignee, matched by email address                                                             |
+| Due date                               | Due date                                                                                       |
+| Comments                               | Comments, with the original author recorded separately and the original date added to the text |
 
 One Kaneo project is created per PLANKA **board**, since the board is what holds
 lists and cards. If a PLANKA project has several boards, each Kaneo project is
@@ -66,23 +66,23 @@ assignments come across on the first run.
 
 ## Options
 
-| Flag | Description |
-| --- | --- |
-| `--planka-url <url>` | PLANKA instance URL (required) |
-| `--planka-user <user>` | Email or username (prompted if omitted) |
-| `--planka-password <pass>` | Password (or set `PLANKA_PASSWORD`) |
-| `--planka-token <token>` | Use an existing access token instead of logging in |
-| `--planka-api-key <key>` | Use a PLANKA API key (or `PLANKA_API_KEY`). Works for SSO-only accounts |
-| `--kaneo-url <url>` | Kaneo instance URL (default `https://cloud.kaneo.app`) |
-| `--kaneo-api-key <key>` | Kaneo API key (or set `KANEO_API_KEY`) |
-| `--workspace <id>` | Target workspace (prompted if omitted) |
-| `--project <name\|id>` | Migrate only this PLANKA project (repeatable) |
-| `--all` | Migrate every board without prompting |
-| `--dry-run` | Report what would happen, write nothing |
-| `--skip-comments` | Don't migrate comments |
-| `--icon <name>` | Lucide icon for created projects (default `Layout`) |
-| `--report <path>` | Write a JSON report |
-| `-y, --yes` | Skip the confirmation prompt |
+| Flag                       | Description                                                             |
+| -------------------------- | ----------------------------------------------------------------------- |
+| `--planka-url <url>`       | PLANKA instance URL (required)                                          |
+| `--planka-user <user>`     | Email or username (prompted if omitted)                                 |
+| `--planka-password <pass>` | Password (or set `PLANKA_PASSWORD`)                                     |
+| `--planka-token <token>`   | Use an existing access token instead of logging in                      |
+| `--planka-api-key <key>`   | Use a PLANKA API key (or `PLANKA_API_KEY`). Works for SSO-only accounts |
+| `--kaneo-url <url>`        | Kaneo instance URL (default `https://cloud.kaneo.app`)                  |
+| `--kaneo-api-key <key>`    | Kaneo API key (or set `KANEO_API_KEY`)                                  |
+| `--workspace <id>`         | Target workspace (prompted if omitted)                                  |
+| `--project <name\|id>`     | Migrate only this PLANKA project (repeatable)                           |
+| `--all`                    | Migrate every board without prompting                                   |
+| `--dry-run`                | Report what would happen, write nothing                                 |
+| `--skip-comments`          | Don't migrate comments                                                  |
+| `--icon <name>`            | Lucide icon for created projects (default `Layout`)                     |
+| `--report <path>`          | Write a JSON report                                                     |
+| `-y, --yes`                | Skip the confirmation prompt                                            |
 
 If your PLANKA account uses SSO or has two-factor authentication enabled, there
 is no password to log in with. Create a PLANKA API key for the account and pass
