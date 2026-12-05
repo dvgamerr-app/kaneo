@@ -12,7 +12,7 @@ export default defineConfig({
         cache: false,
       },
       "compile:lib": {
-        command: "tsc -p tsconfig.build.json",
+        command: "node scripts/build-lib.mjs",
         dependsOn: [
           { task: "build", from: ["dependencies", "devDependencies"] },
         ],
