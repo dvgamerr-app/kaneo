@@ -10,6 +10,7 @@ import { resolveFileSecret } from "../utils/file-secret";
 const SECRET_PREFIX = "enc:v1:";
 const SECRET_ALGORITHM = "aes-256-gcm";
 const SECRET_IV_BYTES = 12;
+const SECRET_AUTH_TAG_BYTES = 16;
 
 function getSecretEncryptionKey() {
   const rawKey = resolveFileSecret(
@@ -71,6 +72,7 @@ export function encryptSecret(
     SECRET_ALGORITHM,
     requireSecretEncryptionKey(),
     iv,
+    { authTagLength: SECRET_AUTH_TAG_BYTES },
   );
   const encrypted = Buffer.concat([
     cipher.update(value, "utf8"),
@@ -102,6 +104,7 @@ export function decryptSecret(
       SECRET_ALGORITHM,
       requireSecretEncryptionKey(),
       decodePart(iv),
+      { authTagLength: SECRET_AUTH_TAG_BYTES },
     );
     decipher.setAuthTag(decodePart(authTag));
 
