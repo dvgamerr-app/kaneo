@@ -177,15 +177,16 @@ test("release packages reject a tag outside reviewed main history", () => {
   }
 });
 
-test("Blacksmith actions use immutable commits with no scanner exemption", () => {
+test("GitHub and Docker actions use immutable commits without paid runners", () => {
   for (const file of readdirSync(path.join(root, ".github/workflows"))) {
     if (!file.endsWith(".yml")) continue;
     const source = readFileSync(
       path.join(root, ".github/workflows", file),
       "utf8",
     );
+    assert.doesNotMatch(source, /useblacksmith\/|blacksmith-\d+vcpu/);
     for (const match of source.matchAll(
-      /uses: (useblacksmith\/[^@\s]+)@([^\s]+)/g,
+      /uses: (actions\/checkout|docker\/(?:setup-buildx-action|build-push-action))@([^\s]+)/g,
     )) {
       assert.match(match[2], /^[a-f0-9]{40}$/, `${file}: ${match[1]}`);
     }

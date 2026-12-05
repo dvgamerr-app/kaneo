@@ -22,6 +22,7 @@ export const wikiLocationRoutes = apiRouter().openapi(
     path: "/{shareId}",
     tags: ["Wiki"],
     operationId: "locateMemberWikiPage",
+    summary: "Locate a published Wiki page for a workspace member",
     request: { params },
     responses: {
       200: jsonResponse(
@@ -55,6 +56,7 @@ export const sharedWikiRoutes = apiRouter()
       path: "/{shareId}",
       tags: ["Wiki"],
       operationId: "readSharedWikiPage",
+      summary: "Read a published Wiki page",
       security: [],
       request: { params },
       responses: {
@@ -84,6 +86,7 @@ export const sharedWikiRoutes = apiRouter()
       path: "/{shareId}/images/{imageId}",
       tags: ["Wiki"],
       operationId: "readSharedWikiImage",
+      summary: "Read an image used on a published Wiki page",
       security: [],
       request: { params: params.extend({ imageId: id }) },
       responses: {

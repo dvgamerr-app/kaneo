@@ -65,9 +65,12 @@ export function TwoFactorSetupDialog({
 
   const start = async () => {
     setPending(true);
-    const result = await authClient.twoFactor.enable({ password });
+    const result = await authClient.twoFactor.enable({
+      password,
+      method: "totp",
+    });
     setPending(false);
-    if (result.error || !result.data) {
+    if (result.error || !result.data || result.data.method !== "totp") {
       toast.error(
         result.error?.message || t("settings:informationPage.twoFactor.error"),
       );

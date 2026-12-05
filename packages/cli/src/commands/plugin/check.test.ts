@@ -66,7 +66,7 @@ describe("kaneo plugin check", () => {
       declared: 1,
       kaneoVersion: "2.29.3",
       kaneoVersionSource: "flag",
-      skippedBuiltIn: ["gantt"],
+      skippedBuiltIn: ["gantt", "mermaid"],
       warnings: [],
       plugins: [
         {
@@ -92,6 +92,11 @@ describe("kaneo plugin check", () => {
       version: "0.9.0",
       id: "gantt",
     });
+    await writePluginPackage(join(root, "apps/api"), {
+      name: "@kaneo/mermaid",
+      version: "0.9.0",
+      id: "mermaid",
+    });
     const projectDir = await createTempDir();
     const { output, result } = run({
       projectDir,
@@ -107,6 +112,7 @@ describe("kaneo plugin check", () => {
       skippedBuiltIn: [],
       plugins: [
         { status: "ok", id: "gantt", version: "0.9.0", official: true },
+        { status: "ok", id: "mermaid", version: "0.9.0", official: true },
       ],
     });
   });

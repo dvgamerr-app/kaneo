@@ -22,7 +22,7 @@ function parseValue(raw: string) {
  * rather than being silently ignored.
  */
 export function parseFrontmatter(source: string, file: string) {
-  const normalised = source.replace(/^﻿/, "");
+  const normalised = source.replace(/^﻿/, "").replace(/\r\n/g, "\n");
 
   if (!normalised.startsWith(`${DELIMITER}\n`)) {
     throw new Error(

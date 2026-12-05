@@ -20,12 +20,20 @@ WORKDIR /app
 # Copy package files first for better layer caching
 COPY bun.lock package.json vite.config.ts ./
 COPY patches ./patches
-COPY apps/web/package.json ./apps/web/
 COPY packages/typescript-config/package.json ./packages/typescript-config/
+COPY packages/email/package.json ./packages/email/
 COPY packages/libs/package.json ./packages/libs/
 COPY packages/permissions/package.json ./packages/permissions/
-COPY packages/editor/package.json ./packages/editor/
+COPY packages/importers/package.json ./packages/importers/
+COPY packages/mcp/package.json ./packages/mcp/
 COPY packages/plugin-sdk/package.json ./packages/plugin-sdk/
+COPY packages/plugin-loader/package.json ./packages/plugin-loader/
+COPY packages/cli/package.json ./packages/cli/
+COPY plugins/gantt/package.json ./plugins/gantt/
+COPY plugins/mermaid/package.json ./plugins/mermaid/
+COPY apps/api/package.json ./apps/api/
+COPY apps/web/package.json ./apps/web/
+COPY packages/editor/package.json ./packages/editor/
 
 # Install dependencies
 RUN bun install --frozen-lockfile
@@ -89,6 +97,9 @@ ENV TMPDIR=/var/lib/kaneo/tmp
 ENV NGINX_ENVSUBST_OUTPUT_DIR=/var/lib/kaneo/nginx/conf.d
 USER 1001:0
 EXPOSE 5173
+
+HEALTHCHECK --interval=30s --timeout=5s --start-period=10s --retries=3 \
+  CMD ["wget", "-q", "-O", "/dev/null", "http://127.0.0.1:5173/"]
 
 # Use exec form of CMD for proper signal handling
 CMD ["nginx", "-g", "daemon off;"]

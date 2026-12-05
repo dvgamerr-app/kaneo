@@ -46,6 +46,9 @@ const page: WorkspaceWikiPage = {
   coverPosition: 50,
   isPublic: false,
   shareId: null,
+  childrenLabel: null,
+  childrenPlacement: "bottom",
+  childrenSort: "manual",
 };
 
 const deleteShortcut = {

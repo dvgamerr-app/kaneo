@@ -11,7 +11,6 @@ on:
       - "packages/typescript-config/**"
       - "package.json"
       - "bun.lock"
-      - "package.json"
       - "patches/**"
       - ".github/workflows/android.yml"
   workflow_dispatch:
@@ -26,14 +25,13 @@ permissions:
 jobs:
   apk:
     if: github.event_name == 'pull_request'
-    runs-on: blacksmith-4vcpu-ubuntu-2404
+    runs-on: ubuntu-24.04
     timeout-minutes: 60
     env:
       SIGNED_WITH: debug
     steps:
-      - &checkout
-        name: Checkout repository
-        uses: useblacksmith/checkout@2b9fe87d796feea153b455ec2f3125b471a7b0e7 # v1
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           persist-credentials: false
 
@@ -57,11 +55,13 @@ jobs:
 
       - &build_editor
         name: Build the shared editor
-        run: bun run --filter @kaneo/editor build
+        working-directory: packages/editor
+        run: bun run build
 
       - &prebuild
         name: Generate the Android project
-        run: bun run --filter @kaneo/mobile expo prebuild --platform android --clean --no-install
+        working-directory: apps/mobile
+        run: bun run expo prebuild --platform android --clean --no-install
 
       # After prebuild, so the Gradle cache can key on the generated build files.
       - &setup_java
@@ -75,6 +75,8 @@ jobs:
       - &setup_android
         name: Setup Android SDK
         uses: android-actions/setup-android@be39fa834029ff78f1a44aa3bb0819b8fc2bd8fd # v4.0.4
+        with:
+          packages: platform-tools platforms;android-37.0 build-tools;37.0.0
 
       - name: Build the debug-signed APK
         working-directory: apps/mobile/android
@@ -108,7 +110,7 @@ jobs:
   release-apk:
     if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
     environment: android-release
-    runs-on: blacksmith-4vcpu-ubuntu-2404
+    runs-on: ubuntu-24.04
     timeout-minutes: 60
     env:
       SIGNED_WITH: release
@@ -121,7 +123,10 @@ jobs:
             exit 1
           fi
 
-      - *checkout
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
       - *setup_bun
       - *setup_node
       - *install

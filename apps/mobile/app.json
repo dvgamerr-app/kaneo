@@ -67,6 +67,7 @@
 			"expo-background-task",
 			"expo-font",
 			"./plugins/with-gradle-memory",
+			"./plugins/with-android-dependency-constraints",
 			"./plugins/with-release-signing",
 			"./plugins/with-permission-locales",
 			[

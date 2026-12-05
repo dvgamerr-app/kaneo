@@ -20,13 +20,20 @@ import {
 const OFFICIAL_FACTORY =
   "export default () => ({ kind: 'kaneo-plugin', apiVersion: 1, url: import.meta.url, options: undefined, schema: null });\n";
 
-async function officialGantt() {
+async function officialPlugins() {
   const { root } = await writePluginPackage({
     name: "@kaneo/gantt",
     kaneo: { id: "gantt", name: "Gantt" },
     files: { "dist/index.js": OFFICIAL_FACTORY },
   });
-  return join(root, "../../..");
+  const baseDir = join(root, "../../..");
+  await writePluginPackage({
+    baseDir,
+    name: "@kaneo/mermaid",
+    kaneo: { id: "mermaid", name: "Mermaid" },
+    files: { "dist/index.js": OFFICIAL_FACTORY },
+  });
+  return baseDir;
 }
 
 async function writeConfig(source: string) {
@@ -61,7 +68,7 @@ afterEach(async () => {
 
 describe("loadConfiguredPlugins", () => {
   it("loads official plugins without a config file", async () => {
-    const officialBaseDir = await officialGantt();
+    const officialBaseDir = await officialPlugins();
 
     const loaded = await loadConfiguredPlugins({ officialBaseDir });
     expect(
@@ -70,7 +77,10 @@ describe("loadConfiguredPlugins", () => {
         packageName,
         official,
       })),
-    ).toEqual([{ id: "gantt", packageName: "@kaneo/gantt", official: true }]);
+    ).toEqual([
+      { id: "gantt", packageName: "@kaneo/gantt", official: true },
+      { id: "mermaid", packageName: "@kaneo/mermaid", official: true },
+    ]);
   });
 
   it("loads nothing when plugins are disabled", async () => {
@@ -82,12 +92,13 @@ describe("loadConfiguredPlugins", () => {
   });
 
   it("loads official plugins before config plugins", async () => {
-    const officialBaseDir = await officialGantt();
+    const officialBaseDir = await officialPlugins();
     await configWithPlugin({});
 
     const loaded = await loadConfiguredPlugins({ officialBaseDir });
     expect(loaded.map(({ id, official }) => [id, official])).toEqual([
       ["gantt", true],
+      ["mermaid", true],
       ["kaneo-plugin-progress", false],
     ]);
   });
@@ -99,15 +110,18 @@ describe("loadConfiguredPlugins", () => {
     );
 
     const loaded = await loadConfiguredPlugins({
-      officialBaseDir: await createTempDir(),
+      officialBaseDir: await officialPlugins(),
     });
     expect(
       loaded.map(({ packageName, official }) => [packageName, official]),
-    ).toEqual([["@acme/gantt", false]]);
+    ).toEqual([
+      ["@kaneo/mermaid", true],
+      ["@acme/gantt", false],
+    ]);
   });
 
   it("fails at start when a config plugin takes an official plugin's id", async () => {
-    const officialBaseDir = await officialGantt();
+    const officialBaseDir = await officialPlugins();
     await configWithPlugin({ name: "@acme/gantt", kaneo: { id: "gantt" } });
 
     const error = await loadConfiguredPlugins({ officialBaseDir }).catch(
@@ -119,7 +133,7 @@ describe("loadConfiguredPlugins", () => {
   });
 
   it("fails at resolve when an official plugin cannot be imported", async () => {
-    const officialBaseDir = await officialGantt();
+    const officialBaseDir = await officialPlugins();
     await writeFiles(officialBaseDir, {
       "node_modules/@kaneo/gantt/dist/index.js":
         "throw new Error('Cannot load @kaneo/gantt');\n",

@@ -5,7 +5,7 @@ on:
     branches: [main]
   workflow_dispatch:
   schedule:
-    - cron: '43 5 * * *'
+    - cron: "43 5 * * *"
 
 permissions:
   actions: read
@@ -17,7 +17,8 @@ concurrency:
 
 jobs:
   smoke:
-    if: github.ref == 'refs/heads/main'
+    # External paid services are disabled for this repository.
+    if: ${{ !always() && (github.ref == 'refs/heads/main') }}
     runs-on: ubuntu-26.04
     timeout-minutes: 30
     env:
@@ -53,8 +54,6 @@ jobs:
         with:
           bun-version: 1.4.4
         if: steps.classify.outputs.skip_browserstack != 'true'
-        with:
-          version: 12.18.0
       - run: bun install --cwd tests/e2e --frozen-lockfile --ignore-scripts
         if: steps.classify.outputs.skip_browserstack != 'true'
 
