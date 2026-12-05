@@ -16,19 +16,8 @@ export default defineConfig({
         dependsOn: [
           { task: "build", from: ["dependencies", "devDependencies"] },
         ],
-        cache: {
-          input: [
-            "src/**",
-            "tsconfig.build.json",
-            {
-              pattern: "packages/typescript-config/base.json",
-              base: "workspace",
-            },
-            "package.json",
-            { pattern: "bun.lock", base: "workspace" },
-          ],
-          output: ["dist/**", "!dist/cli/**"],
-        },
+        // Expanded workspace tasks can restore the same SDK outputs concurrently.
+        cache: false,
       },
       "check:types": {
         command: "tsc -p tsconfig.json",
