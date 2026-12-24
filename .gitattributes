@@ -4,3 +4,10 @@
 # trailing carriage return to commitlint and every commit fails on Unix.
 .husky/* text eol=lf
 apps/docs/openapi.json text eol=lf
+
+# Scripts and configs copied into Docker images must stay LF, or a CRLF checkout
+# (core.autocrlf=true on Windows) breaks the shebang and awk/nginx parsing.
+*.sh text eol=lf
+*.awk text eol=lf
+apps/web/nginx*.conf text eol=lf
+Dockerfile* text eol=lf
