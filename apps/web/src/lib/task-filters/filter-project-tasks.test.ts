@@ -22,3 +22,18 @@ it("filters board columns, planned and archived tasks alike", () => {
   expect(filtered.archivedTasks).toEqual([]);
   expect(project.columns[0].tasks).toHaveLength(2);
 });
+
+it("keeps columns that lose no tasks so the board can skip them", () => {
+  const project = {
+    id: "p",
+    columns: [
+      { id: "todo", tasks: [task("a"), task("b")] },
+      { id: "done", tasks: [task("c")] },
+    ],
+  } as unknown as ProjectWithTasks;
+
+  const filtered = filterProjectTasks(project, (item) => item.id !== "b");
+
+  expect(filtered.columns[0]).not.toBe(project.columns[0]);
+  expect(filtered.columns[1]).toBe(project.columns[1]);
+});

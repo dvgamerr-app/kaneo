@@ -361,6 +361,31 @@ describe("cross-column dragging", () => {
       position: 0,
       status: "doing",
     });
+    // The cache write renders later; the card must not snap back meanwhile.
+    expect(shownIds(view, "todo")).toBe("");
+    expect(shownIds(view, "doing")).toBe("a,c,d");
+
+    const saved = mocks.setQueryData.mock.calls[0][1] as ProjectWithTasks;
+    mocks.project = saved;
+    view.rerender(<KanbanBoard project={saved} />);
+    expect(shownIds(view, "todo")).toBe("");
+    expect(shownIds(view, "doing")).toBe("a,c,d");
+  });
+
+  it("shows the board as given once it changes after a drop", () => {
+    const project = crossColumnBoard();
+    mocks.project = project;
+    const view = render(<KanbanBoard project={project} />);
+
+    fireEvent.click(view.getByText("start"));
+    fireEvent.click(view.getByText("over-c"));
+    fireEvent.click(view.getByText("drop-on-card"));
+    expect(shownIds(view, "doing")).toBe("a,c,d");
+
+    // e.g. a rollback or a refresh that disagrees with the optimistic move
+    const refreshed = crossColumnBoard();
+    view.rerender(<KanbanBoard project={refreshed} />);
+    expect(shownIds(view, "todo")).toBe("a");
     expect(shownIds(view, "doing")).toBe("c,d");
   });
 

@@ -4,7 +4,7 @@ import { sentryVitePlugin } from "@sentry/vite-plugin";
 import tailwindcss from "@tailwindcss/vite";
 import { tanstackRouter } from "@tanstack/router-plugin/vite";
 import react, { reactCompilerPreset } from "@vitejs/plugin-react";
-import { defineConfig, lazyPlugins } from "vite-plus";
+import { defineConfig, lazyPlugins, type ViteUserConfig } from "vite-plus";
 import packageJson from "../../package.json";
 import { pluginRuntime } from "./vite-plugins/plugin-runtime";
 
@@ -13,7 +13,7 @@ const sentryOrg = process.env.SENTRY_ORG;
 const sentryProject = process.env.SENTRY_PROJECT;
 const uploadSourceMaps = Boolean(sentryAuthToken && sentryOrg && sentryProject);
 
-export default defineConfig({
+const config = {
   run: {
     tasks: {
       compile: {
@@ -97,4 +97,12 @@ export default defineConfig({
     },
     target: "esnext",
   },
-});
+} satisfies ViteUserConfig;
+
+export default defineConfig(({ command, mode }) => ({
+  ...config,
+  envDir:
+    command === "serve" && mode === "development"
+      ? path.resolve(__dirname, "../..")
+      : undefined,
+}));

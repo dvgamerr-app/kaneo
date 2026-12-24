@@ -58,7 +58,9 @@ function TaskCard({
 
   const style: CSSProperties = {
     transform: CSS.Transform.toString(transform),
-    transition: transition || `transform 200ms ${EASE_OUT_CSS}`,
+    // No fallback: dnd-kit leaves this unset after a drop so cards snap into
+    // their new slot instead of sliding back from the drag-time offset.
+    transition,
     opacity: isDragging ? 0.6 : 1,
     touchAction: isDragging ? "none" : "auto",
     zIndex: isDragging ? 999 : "auto",
