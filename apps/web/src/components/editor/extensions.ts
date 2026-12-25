@@ -16,7 +16,6 @@ export function createEditorExtensions({
   highlighter,
   resolveLanguage,
   image,
-  wikiTables,
   extra = [],
   codeBlocks,
 }: {
@@ -24,14 +23,12 @@ export function createEditorExtensions({
   highlighter: () => Highlighter | null;
   resolveLanguage: (language: string) => string;
   image: AnyExtension;
-  wikiTables?: boolean;
   extra?: AnyExtension[];
   /** Where plugins draw previews of the code blocks they know. */
   codeBlocks?: CodeBlockRegistry;
 }) {
   return createBaseExtensions({
     placeholder,
-    wikiTables,
     keymap: [EditorKeymap],
     decorations: [
       ShikiCodeBlock.configure({

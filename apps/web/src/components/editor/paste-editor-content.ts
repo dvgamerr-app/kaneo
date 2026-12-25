@@ -12,7 +12,6 @@ export function pasteEditorContent(
   event: ClipboardEvent,
   upload: (file: File) => void,
   offerEmbed: (url: string, from: number) => void,
-  preferMarkdown = false,
 ): boolean {
   const file = event.clipboardData?.files[0];
   if (file) {
@@ -22,7 +21,7 @@ export function pasteEditorContent(
   }
 
   const plainText = event.clipboardData?.getData("text/plain") || "";
-  if (pasteMarkdown(view, event, preferMarkdown)) return true;
+  if (pasteMarkdown(view, event)) return true;
 
   const pastedText = plainText.trim();
   if (!pastedText || /\s/.test(pastedText)) return false;

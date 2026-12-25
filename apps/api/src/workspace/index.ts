@@ -11,7 +11,6 @@ import {
   requireWorkspacePermission,
   workspacePermissionChecker,
 } from "../utils/require-workspace-permission";
-import workspaceWikiRoutes from "../wiki/workspace-routes";
 import { workspaceAccess } from "../utils/workspace-access-middleware";
 import getMyCapabilitiesCtrl from "./controllers/get-my-capabilities";
 import getMyProjectAccessCtrl from "./controllers/get-my-project-access";
@@ -233,4 +232,4 @@ const workspace = apiRouter<BaseVariables & { workspaceId: string }>()
     );
   });
 
-export default workspace.route("/:workspaceId/wiki", workspaceWikiRoutes);
+export default workspace;

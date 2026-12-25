@@ -1,1 +1,0 @@
-ALTER TABLE "workspace_wiki_page" ADD COLUMN "position" integer DEFAULT 0 NOT NULL;

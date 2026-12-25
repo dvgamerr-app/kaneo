@@ -22,7 +22,6 @@ export async function readAdminSettings() {
   const effective = resolveInstanceSettings(stored, process.env);
   return {
     instanceName: stored.instanceName,
-    wikiEnabled: effective.wikiEnabled,
     instanceUrl: instanceUrl(),
     registrationEnabled: effective.registrationEnabled,
     passwordRegistrationEnabled: effective.passwordRegistrationEnabled,

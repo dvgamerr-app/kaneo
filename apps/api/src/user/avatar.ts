@@ -25,7 +25,7 @@ export function normalizeAvatarMimeType(value: string) {
   return normalized === "image/jpg" ? "image/jpeg" : normalized;
 }
 
-export function hasMagicBytes(mimeType: AvatarMimeType, bytes: Buffer) {
+function hasMagicBytes(mimeType: AvatarMimeType, bytes: Buffer) {
   switch (mimeType) {
     case "image/png":
       return (
