@@ -688,7 +688,7 @@ export function registerTools(
     {
       ...readOnly,
       description:
-        "Search across tasks, projects, workspaces, comments, and activities.",
+        "Search across tasks, projects, workspaces, comments, activities, and Wiki pages.",
       inputSchema: z.object({
         q: nonEmptyString.describe("Search query"),
         type: z
@@ -699,6 +699,7 @@ export function registerTools(
             "workspaces",
             "comments",
             "activities",
+            "wiki",
           ])
           .optional()
           .describe("Restrict results to one kind. Defaults to all."),

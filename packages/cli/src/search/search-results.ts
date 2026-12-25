@@ -9,6 +9,7 @@ export const RESULT_TYPES = [
   "comment",
   "activity",
   "workspace",
+  "wiki",
 ] as const;
 export type SearchResultType = (typeof RESULT_TYPES)[number];
 
@@ -45,6 +46,7 @@ const ALLOWED: Readonly<Record<SearchType, ReadonlyArray<SearchResultType>>> = {
   workspaces: ["workspace"],
   comments: ["comment"],
   activities: ["activity"],
+  wiki: ["wiki"],
 };
 
 const SNIPPET_LENGTH = 200;
@@ -66,13 +68,26 @@ function isResultType(type: string): type is SearchResultType {
   return (RESULT_TYPES as ReadonlyArray<string>).includes(type);
 }
 
+function discussionUrl(
+  hit: SearchHit,
+  ticket: string | null,
+  { webUrl, workspaceId, workspaceSlug }: SearchContext,
+): string | null {
+  if (ticket && workspaceSlug) {
+    return `${webUrl}/${encodeURIComponent(workspaceSlug)}/task/${encodeURIComponent(ticket)}`;
+  }
+  return hit.projectId
+    ? projectUrl(webUrl, { workspaceId, id: hit.projectId })
+    : null;
+}
+
 function resultUrl(
   type: SearchResultType,
   hit: SearchHit,
   ticket: string | null,
   context: SearchContext,
 ): string | null {
-  const { webUrl, workspaceId, workspaceSlug } = context;
+  const { webUrl, workspaceId } = context;
   switch (type) {
     case "task":
       return hit.projectId
@@ -82,14 +97,11 @@ function resultUrl(
       return projectUrl(webUrl, { workspaceId, id: hit.id });
     case "workspace":
       return `${webUrl}/dashboard/workspace/${hit.id}`;
+    case "wiki":
+      return `${webUrl}/dashboard/workspace/${workspaceId}/wiki/${hit.id}`;
     case "comment":
     case "activity":
-      if (ticket && workspaceSlug) {
-        return `${webUrl}/${encodeURIComponent(workspaceSlug)}/task/${encodeURIComponent(ticket)}`;
-      }
-      return hit.projectId
-        ? projectUrl(webUrl, { workspaceId, id: hit.projectId })
-        : null;
+      return discussionUrl(hit, ticket, context);
   }
 }
 
@@ -134,7 +146,7 @@ export function normalizeSearchResults(
       status: hit.status ?? null,
       priority: hit.priority ?? null,
       snippet: snippet(
-        type === "comment" || type === "activity"
+        type === "comment" || type === "activity" || type === "wiki"
           ? hit.content
           : hit.description,
       ),

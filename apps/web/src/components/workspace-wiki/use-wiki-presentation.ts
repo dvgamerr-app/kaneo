@@ -8,7 +8,7 @@ import {
 } from "@/fetchers/wiki/workspace";
 import { generateLink } from "@/lib/generate-link";
 import { toast } from "@/lib/toast";
-import { workspaceWikiPageOptions } from "./workspace-wiki-data";
+import { storeSavedWikiPage } from "./workspace-wiki-data";
 
 type Change = {
   coverId?: null;
@@ -22,19 +22,7 @@ export function useWikiPresentation(page: WorkspaceWikiPage) {
   const { t } = useTranslation();
   const client = useQueryClient();
   const store = (updated: WorkspaceWikiPage) =>
-    client.setQueryData(
-      workspaceWikiPageOptions(page.workspaceId, page.id).queryKey,
-      (latest) =>
-        latest
-          ? {
-              ...latest,
-              coverId: updated.coverId,
-              coverPosition: updated.coverPosition,
-              isPublic: updated.isPublic,
-              shareId: updated.shareId,
-            }
-          : updated,
-    );
+    storeSavedWikiPage(client, updated);
   const unsplash = useMutation({
     mutationFn: (photoId: string) =>
       setWikiCoverFromUnsplash(page.workspaceId, page.id, photoId),

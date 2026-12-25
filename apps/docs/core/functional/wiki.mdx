@@ -1,0 +1,54 @@
+---
+title: Wiki
+description: Write, organize, search, and share workspace documentation
+---
+
+Each workspace has a Wiki for guides, runbooks, and notes that belong next to the work. Open it from **Wiki** in the sidebar.
+
+## Create pages and folders
+
+1. Open the menu next to **Wiki** in the sidebar, or click **New** on a Wiki page.
+2. Choose a page or a folder.
+3. Enter a title and start writing. Changes save automatically after a short pause.
+
+A page can also contain other pages. Drag a row in the sidebar to reorder it or drop it inside another page, or use **Move page** in the page menu.
+
+If a page changes while you have unsaved edits, Kaneo keeps your text and asks before it reloads the newer version.
+
+## Add detail to a page
+
+- **Icon, owner, and tags** appear under the title.
+- **Cover** accepts an uploaded PNG, JPEG, WebP, or GIF image up to 5 MiB. Images on one page can total 200 MiB. Your administrator can also [turn on Unsplash](/core/installation/environment-variables).
+- **Pages and folders** lists nested pages. Rename the list, change its order, or place it above, below, left, or right of the content.
+
+## Find a page
+
+Workspace search matches Wiki titles and page text. Title matches come first. Searches limited to one project do not include Wiki pages.
+
+## Share a page publicly
+
+Copying a page's link as an editor publishes that page. Anyone with the link can read it without an account, including its cover and the images it uses. Nested pages stay private.
+
+Stop sharing from the page menu. The old link stops working at once, and sharing again creates a new link.
+
+<Warning>
+  Public links are short, so someone could find one by guessing. Do not publish
+  passwords, personal data, or anything confidential. Kaneo blocks an address
+  for up to 10 minutes after 30 unknown links; behind a reverse proxy, set
+  [`TRUSTED_PROXIES`](/core/installation/environment-variables) so visitors are
+  counted separately.
+</Warning>
+
+## Keep notes with a project
+
+Each project also has its own small Wiki. Open it from **Project Wiki** in the project toolbar. Its pages can be nested, moved, and deleted, but they have no covers, tags, or public links, and workspace search does not include them. Archived projects are read-only.
+
+## Permissions
+
+Anyone who can view the workspace can read its Wiki. Creating, editing, moving, sharing, and deleting pages require permission to update the workspace. Project Wiki pages follow access to the project instead.
+
+Turn the Wiki on or off for a workspace in **Settings → Workspace → General**. Turning it off hides the pages and disables public links, but keeps the content.
+
+## Delete a page
+
+Move or delete nested pages first, then choose **Delete page** from the page menu. Deleting a page also deletes its images and cannot be undone.

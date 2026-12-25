@@ -21,6 +21,7 @@ const HEADINGS: Readonly<Record<SearchResultType, string>> = {
   comment: "Comments",
   activity: "Activity",
   workspace: "Workspaces",
+  wiki: "Wiki",
 };
 
 export function statusLabel(slug: string): string {
@@ -83,6 +84,7 @@ function columnsFor(
         },
       ];
     case "workspace":
+    case "wiki":
       return [
         {
           header: "Name",

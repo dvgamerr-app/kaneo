@@ -15,8 +15,8 @@ import { WikiPerson } from "./wiki-person";
 import { wikiTagSuggestions } from "./wiki-tags";
 import { WikiTag, WikiTagsPicker } from "./wiki-tags-picker";
 import {
+  storeSavedWikiPage,
   workspaceWikiListOptions,
-  workspaceWikiPageOptions,
 } from "./workspace-wiki-data";
 
 const valueButton =
@@ -42,31 +42,12 @@ export function WikiProperties({
   const save = useMutation({
     mutationFn: (change: Parameters<typeof saveWorkspaceWikiProperties>[2]) =>
       saveWorkspaceWikiProperties(page.workspaceId, page.id, change),
-    onSuccess: (updated) => {
-      const query = workspaceWikiPageOptions(
-        page.workspaceId,
-        page.id,
-      ).queryKey;
-      client.setQueryData(query, (latest) =>
-        latest
-          ? {
-              ...latest,
-              icon: updated.icon,
-              ownerId: updated.ownerId,
-              tags: updated.tags,
-              updatedAt:
-                latest.updatedAt > updated.updatedAt
-                  ? latest.updatedAt
-                  : updated.updatedAt,
-            }
-          : updated,
-      );
-      void client.invalidateQueries({
-        queryKey: workspaceWikiListOptions(page.workspaceId).queryKey,
-        exact: true,
-      });
-    },
+    // One at a time, so quick tag edits reach the server in order.
+    scope: { id: `wiki-properties-${page.id}` },
+    onSuccess: (updated) => storeSavedWikiPage(client, updated),
   });
+  // Tags can change again before the last change is saved.
+  const tags = (save.isPending && save.variables.tags) || page.tags;
   const owner = workspace.data?.members.find(
     (member) => member.userId === page.ownerId,
   );
@@ -78,8 +59,8 @@ export function WikiProperties({
   ) : (
     <span className="text-muted-foreground">{t("common:wiki.unassigned")}</span>
   );
-  const tagsValue = page.tags.length ? (
-    page.tags.map((tag) => <WikiTag key={tag} tag={tag} />)
+  const tagsValue = tags.length ? (
+    tags.map((tag) => <WikiTag key={tag} tag={tag} />)
   ) : (
     <span className="text-muted-foreground">{t("common:wiki.noTags")}</span>
   );
@@ -145,9 +126,9 @@ export function WikiProperties({
           </span>
           {canEdit ? (
             <WikiTagsPicker
-              tags={page.tags}
+              tags={tags}
               suggestions={wikiTagSuggestions(list.data?.pages ?? [])}
-              onChange={(tags) => save.mutate({ tags })}
+              onChange={(next) => save.mutate({ tags: next })}
               trigger={
                 <button
                   type="button"

@@ -109,3 +109,31 @@ it("rejects unsupported bytes and oversized uploads", async () => {
   expect((await upload(Buffer.from("not an image"))).status).toBe(415);
   expect((await upload(Buffer.alloc(5 * 1024 * 1024 + 1))).status).toBe(413);
 });
+
+it("deletes a replaced cover but keeps one the page text shows", async () => {
+  const { app, path, page, upload } = await fixture();
+  const ids: string[] = [];
+  for (let count = 0; count < 3; count++)
+    ids.push((await (await upload(png)).json()).id);
+  const [plain, shown, last] = ids;
+  const send = (url: string, method: string, body: unknown) =>
+    app.request(url, {
+      method,
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify(body),
+    });
+  await send(path, "PUT", {
+    title: page.title,
+    revision: page.revision,
+    content: `![shown](${path}/images/${shown})`,
+  });
+  for (const coverId of [plain, shown, last])
+    expect(
+      (await send(path + "/appearance", "PATCH", { coverId })).status,
+    ).toBe(200);
+  const status = async (id?: string) =>
+    (await app.request(path + "/images/" + id)).status;
+  expect(await status(plain)).toBe(404);
+  expect(await status(shown)).toBe(200);
+  expect(await status(last)).toBe(200);
+});

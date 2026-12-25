@@ -1,45 +1,24 @@
-import { randomInt } from "node:crypto";
 import { and, asc, eq, isNull, sql } from "drizzle-orm";
 import { HTTPException } from "hono/http-exception";
-import db from "../database";
 import {
-  workspaceTable,
   workspaceUserTable,
   workspaceWikiPageTable as pages,
-  workspaceWikiImageTable as images,
 } from "../database/schema";
 import { ApiError } from "../errors/api-error";
-import { getInstanceSettings } from "../instance-settings/get-instance-settings";
 import type { DbOrTx } from "../project-access/db-or-tx";
-import { wikiDisabled } from "./wiki-disabled";
+import {
+  announce,
+  findPage,
+  findParentId,
+  scope,
+  withWiki,
+} from "./workspace-wiki-access";
 
 type Entry = {
   title: string;
   kind: "page" | "folder";
   parentId?: string | null;
 };
-
-function scope(workspaceId: string, pageId: string) {
-  return and(eq(pages.workspaceId, workspaceId), eq(pages.id, pageId));
-}
-
-const shareAlphabet =
-  "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
-
-async function newShareId(tx: DbOrTx) {
-  for (let attempt = 0; attempt < 20; attempt++) {
-    const candidate = Array.from(
-      { length: 4 },
-      () => shareAlphabet[randomInt(shareAlphabet.length)],
-    ).join("");
-    const [taken] = await tx
-      .select({ id: pages.id })
-      .from(pages)
-      .where(eq(pages.shareId, candidate));
-    if (!taken) return candidate;
-  }
-  throw new HTTPException(503, { message: "Could not allocate a share link" });
-}
 
 function siblings(workspaceId: string, parentId: string | null) {
   return and(
@@ -55,37 +34,8 @@ function changed() {
   });
 }
 
-async function findPage(tx: DbOrTx, workspaceId: string, id: string) {
-  const [page] = await tx.select().from(pages).where(scope(workspaceId, id));
-  if (!page) throw new HTTPException(404, { message: "Wiki page not found" });
-  return page;
-}
-
-// Serializes tree changes and keeps access tied to the workspace's current setting.
-async function withWiki<T>(
-  workspaceId: string,
-  treeChange: boolean,
-  work: (tx: DbOrTx) => Promise<T>,
-) {
-  if (!(await getInstanceSettings()).wikiEnabled) throw wikiDisabled();
-  return db.transaction(async (tx) => {
-    const [workspace] = await tx
-      .select({
-        enabled: workspaceTable.wikiEnabled,
-        archivedAt: workspaceTable.archivedAt,
-      })
-      .from(workspaceTable)
-      .where(eq(workspaceTable.id, workspaceId))
-      .for(treeChange ? "update" : "share");
-    if (!workspace)
-      throw new HTTPException(404, { message: "Workspace not found" });
-    if (!workspace.enabled || workspace.archivedAt) throw wikiDisabled();
-    return work(tx);
-  });
-}
-
 export function listWorkspacePages(workspaceId: string) {
-  return withWiki(workspaceId, false, async (tx) =>
+  return withWiki(workspaceId, "read", async (tx) =>
     tx
       .select({
         id: pages.id,
@@ -103,136 +53,7 @@ export function listWorkspacePages(workspaceId: string) {
 }
 
 export function readWorkspacePage(workspaceId: string, id: string) {
-  return withWiki(workspaceId, false, (tx) => findPage(tx, workspaceId, id));
-}
-
-export function setWikiPresentation(
-  workspaceId: string,
-  pageId: string,
-  input: {
-    coverId?: string | null;
-    coverPosition?: number;
-    childrenLabel?: string | null;
-    childrenPlacement?: "top" | "bottom" | "left" | "right";
-    childrenSort?: "manual" | "updated" | "title";
-    isPublic?: boolean;
-  },
-) {
-  return withWiki(workspaceId, false, async (tx) => {
-    if (input.coverId) {
-      const [cover] = await tx
-        .select({ id: images.id })
-        .from(images)
-        .where(and(eq(images.pageId, pageId), eq(images.id, input.coverId)));
-      if (!cover)
-        throw new HTTPException(404, { message: "Unknown page image" });
-    }
-    const current = await findPage(tx, workspaceId, pageId);
-    // A fresh link is issued each time sharing starts; unsharing retires it.
-    const share =
-      input.isPublic === undefined
-        ? {}
-        : input.isPublic
-          ? { shareId: current.shareId ?? (await newShareId(tx)) }
-          : { shareId: null };
-    // A different cover starts centered unless the caller picks a position.
-    const position =
-      input.coverPosition !== undefined
-        ? { coverPosition: input.coverPosition }
-        : input.coverId !== undefined && input.coverId !== current.coverId
-          ? { coverPosition: 50 }
-          : {};
-    const [page] = await tx
-      .update(pages)
-      .set({
-        ...input,
-        ...(input.childrenLabel !== undefined && {
-          childrenLabel: input.childrenLabel?.trim() || null,
-        }),
-        ...share,
-        ...position,
-        updatedAt: new Date(),
-      })
-      .where(scope(workspaceId, pageId))
-      .returning();
-    if (!page) throw new HTTPException(404, { message: "Wiki page not found" });
-    return page;
-  });
-}
-
-export async function memberWikiLocation(shareId: string, userId: string) {
-  const [row] = await db
-    .select({ workspaceId: pages.workspaceId, pageId: pages.id })
-    .from(pages)
-    .innerJoin(
-      workspaceUserTable,
-      and(
-        eq(pages.workspaceId, workspaceUserTable.workspaceId),
-        eq(workspaceUserTable.userId, userId),
-      ),
-    )
-    .where(and(eq(pages.shareId, shareId), eq(pages.isPublic, true)));
-  if (!row) throw new HTTPException(404);
-  return row;
-}
-
-export async function publicWikiPage(shareId: string) {
-  if (!(await getInstanceSettings()).wikiEnabled) throw new HTTPException(404);
-  const [row] = await db
-    .select({
-      pageId: pages.id,
-      title: pages.title,
-      content: pages.content,
-      icon: pages.icon,
-      coverId: pages.coverId,
-      coverPosition: pages.coverPosition,
-      workspaceId: pages.workspaceId,
-    })
-    .from(pages)
-    .innerJoin(workspaceTable, eq(workspaceTable.id, pages.workspaceId))
-    .where(
-      and(
-        eq(pages.shareId, shareId),
-        eq(pages.isPublic, true),
-        eq(workspaceTable.wikiEnabled, true),
-        isNull(workspaceTable.archivedAt),
-      ),
-    );
-  if (!row) throw new HTTPException(404);
-  return row;
-}
-
-export function addWorkspaceWikiImage(
-  workspaceId: string,
-  pageId: string,
-  mimeType: string,
-  data: Buffer,
-) {
-  return withWiki(workspaceId, false, async (tx) => {
-    await findPage(tx, workspaceId, pageId);
-    const [image] = await tx
-      .insert(images)
-      .values({ pageId, mimeType, data })
-      .returning({ id: images.id });
-    return image;
-  });
-}
-
-export function readWorkspaceWikiImage(
-  workspaceId: string,
-  pageId: string,
-  imageId: string,
-) {
-  return withWiki(workspaceId, false, async (tx) => {
-    const [image] = await tx
-      .select({ mimeType: images.mimeType, data: images.data })
-      .from(images)
-      .innerJoin(pages, eq(images.pageId, pages.id))
-      .where(and(scope(workspaceId, pageId), eq(images.id, imageId)));
-    if (!image)
-      throw new HTTPException(404, { message: "Wiki image not found" });
-    return image;
-  });
+  return withWiki(workspaceId, "read", (tx) => findPage(tx, workspaceId, id));
 }
 
 async function wikiMember(tx: DbOrTx, workspaceId: string, userId: string) {
@@ -249,13 +70,13 @@ async function wikiMember(tx: DbOrTx, workspaceId: string, userId: string) {
   return Boolean(member);
 }
 
-export function createWorkspacePage(
+export async function createWorkspacePage(
   workspaceId: string,
   entry: Entry,
   actorId: string,
 ) {
-  return withWiki(workspaceId, true, async (tx) => {
-    if (entry.parentId) await findPage(tx, workspaceId, entry.parentId);
+  const created = await withWiki(workspaceId, "tree", async (tx) => {
+    if (entry.parentId) await findParentId(tx, workspaceId, entry.parentId);
     const ownerId = (await wikiMember(tx, workspaceId, actorId))
       ? actorId
       : null;
@@ -275,14 +96,16 @@ export function createWorkspacePage(
     if (!page) throw new Error("Wiki page insert returned no row");
     return page;
   });
+  await announce(workspaceId, created, true);
+  return created;
 }
 
-export function setWorkspaceWikiProperties(
+export async function setWorkspaceWikiProperties(
   workspaceId: string,
   id: string,
   input: { icon?: string | null; ownerId?: string | null; tags?: string[] },
 ) {
-  return withWiki(workspaceId, false, async (tx) => {
+  const saved = await withWiki(workspaceId, "write", async (tx) => {
     if (input.ownerId && !(await wikiMember(tx, workspaceId, input.ownerId))) {
       throw new HTTPException(400, {
         message: "The Wiki owner must be a workspace member",
@@ -299,14 +122,20 @@ export function setWorkspaceWikiProperties(
     if (!page) throw new HTTPException(404, { message: "Wiki page not found" });
     return page;
   });
+  await announce(workspaceId, saved, true);
+  return saved;
 }
 
-export function saveWorkspacePage(
+export async function saveWorkspacePage(
   workspaceId: string,
   id: string,
   draft: { title: string; content: string; revision: number },
 ) {
-  return withWiki(workspaceId, false, async (tx) => {
+  const { page, renamed } = await withWiki(workspaceId, "write", async (tx) => {
+    const [before] = await tx
+      .select({ title: pages.title })
+      .from(pages)
+      .where(scope(workspaceId, id));
     const [saved] = await tx
       .update(pages)
       .set({
@@ -317,23 +146,25 @@ export function saveWorkspacePage(
       })
       .where(and(scope(workspaceId, id), eq(pages.revision, draft.revision)))
       .returning();
-    if (saved) return saved;
-    const page = await findPage(tx, workspaceId, id);
-    if (page.title === draft.title && page.content === draft.content)
-      return page;
+    if (saved) return { page: saved, renamed: before?.title !== saved.title };
+    const current = await findPage(tx, workspaceId, id);
+    if (current.title === draft.title && current.content === draft.content)
+      return { page: current, renamed: false };
     throw changed();
   });
+  await announce(workspaceId, page, renamed);
+  return page;
 }
 
 // `beforeId`: undefined keeps the current spot when the parent is unchanged,
 // null puts the page last, and a sibling id inserts the page just before it.
-export function moveWorkspacePage(
+export async function moveWorkspacePage(
   workspaceId: string,
   id: string,
   parentId: string | null,
   beforeId?: string | null,
 ) {
-  return withWiki(workspaceId, true, async (tx) => {
+  const result = await withWiki(workspaceId, "tree", async (tx) => {
     const page = await findPage(tx, workspaceId, id);
     if (page.parentId === parentId && beforeId === undefined) return page;
     let parent = parentId;
@@ -342,12 +173,11 @@ export function moveWorkspacePage(
         throw new HTTPException(400, {
           message: "A Wiki page cannot contain itself",
         });
-      const ancestor = await findPage(tx, workspaceId, parent);
-      parent = ancestor.parentId;
+      parent = await findParentId(tx, workspaceId, parent);
     }
     const order = (
       await tx
-        .select({ id: pages.id, position: pages.position })
+        .select({ id: pages.id })
         .from(pages)
         .where(siblings(workspaceId, parentId))
         .orderBy(asc(pages.position), asc(pages.createdAt), asc(pages.id))
@@ -360,23 +190,31 @@ export function moveWorkspacePage(
           message: "The target page is not in the destination",
         });
     }
-    order.splice(index, 0, { id, position: -1 });
-    let moved = page;
-    for (const [position, entry] of order.entries()) {
-      if (entry.id !== id && entry.position === position) continue;
-      const [updated] = await tx
-        .update(pages)
-        .set(entry.id === id ? { parentId, position } : { position })
-        .where(scope(workspaceId, entry.id))
-        .returning();
-      if (updated && entry.id === id) moved = updated;
-    }
+    order.splice(index, 0, { id });
+    // One statement: a long list would otherwise need one round trip per page.
+    const ids = JSON.stringify(order.map((entry) => entry.id));
+    await tx.execute(sql`
+      update ${pages} set position = ordered.n - 1
+      from jsonb_array_elements_text(${ids}::jsonb) with ordinality as ordered(id, n)
+      where ${pages.workspaceId} = ${workspaceId}
+        and ${pages.id} = ordered.id
+        and ${pages.position} <> ordered.n - 1
+    `);
+    const [moved] = await tx
+      .update(pages)
+      .set({ parentId })
+      .where(scope(workspaceId, id))
+      .returning();
+    if (!moved)
+      throw new HTTPException(404, { message: "Wiki page not found" });
     return moved;
   });
+  await announce(workspaceId, result, true);
+  return result;
 }
 
-export function deleteWorkspacePage(workspaceId: string, id: string) {
-  return withWiki(workspaceId, true, async (tx) => {
+export async function deleteWorkspacePage(workspaceId: string, id: string) {
+  const deleted = await withWiki(workspaceId, "tree", async (tx) => {
     const [child] = await tx
       .select({ id: pages.id })
       .from(pages)
@@ -395,4 +233,6 @@ export function deleteWorkspacePage(workspaceId: string, id: string) {
       throw new HTTPException(404, { message: "Wiki page not found" });
     return removed;
   });
+  await announce(workspaceId, deleted, true);
+  return deleted;
 }

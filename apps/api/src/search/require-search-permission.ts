@@ -11,6 +11,7 @@ export function requireSearchPermission(c: Context, next: Next) {
       permissions = { project: ["read"] };
       break;
     case "workspaces":
+    case "wiki":
       permissions = { workspace: ["read"] };
       break;
     case "tasks":

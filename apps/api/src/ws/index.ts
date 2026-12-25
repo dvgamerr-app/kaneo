@@ -1117,6 +1117,33 @@ subscribeToEvent<{ workspaceId: string; pluginId: string; enabled: boolean }>(
   },
 );
 
+// Carries no page text; clients refetch what they may read. The window that made
+// the change already has the result, so its owner's copy names it.
+subscribeToEvent<{
+  workspaceId: string;
+  pageId?: string;
+  tree: boolean;
+  updatedAt?: string;
+  initiatorId?: string;
+}>(
+  "workspace_wiki.updated",
+  async ({ workspaceId, pageId, tree, updatedAt, initiatorId }) => {
+    const message = {
+      type: "WORKSPACE_WIKI_UPDATED",
+      workspaceId,
+      pageId,
+      tree,
+      updatedAt,
+    };
+    for (const userId of await listWorkspaceRecipientIds(workspaceId)) {
+      const windowId = initiatorId?.startsWith(`${userId}:`)
+        ? initiatorId.slice(userId.length + 1)
+        : undefined;
+      broadcastToUser(userId, { ...message, windowId });
+    }
+  },
+);
+
 async function broadcastProjectMembersUpdated(
   workspaceId: string,
   projectIds?: string[],
