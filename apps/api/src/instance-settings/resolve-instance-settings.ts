@@ -3,7 +3,6 @@ export const DEFAULT_INSTANCE_NAME = "Kaneo";
 /** What the `instance_settings` row holds, with defaults for a missing row. */
 export type StoredInstanceSettings = {
   instanceName: string | null;
-  wikiEnabled: boolean;
   registrationEnabled: boolean;
   passwordRegistrationEnabled: boolean;
   requireEmailVerification: boolean;
@@ -27,7 +26,6 @@ export type InstanceSettings = Omit<StoredInstanceSettings, "instanceName"> & {
 
 export const DEFAULT_STORED_SETTINGS: StoredInstanceSettings = {
   instanceName: null,
-  wikiEnabled: true,
   registrationEnabled: true,
   passwordRegistrationEnabled: true,
   requireEmailVerification: false,

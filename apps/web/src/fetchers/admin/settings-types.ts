@@ -4,7 +4,6 @@ export type AdminSettings = Awaited<ReturnType<typeof getAdminSettings>>;
 
 export type AdminSettingsChange = Partial<{
   instanceName: string | null;
-  wikiEnabled: boolean;
   registrationEnabled: boolean;
   passwordRegistrationEnabled: boolean;
   requireEmailVerification: boolean;

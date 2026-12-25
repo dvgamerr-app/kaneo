@@ -6,7 +6,6 @@ import MobileProjectNav from "@/components/common/header/mobile-project-nav";
 import ProjectCrumbSelect from "@/components/common/header/project-crumb-select";
 import WorkspaceCrumbSelect from "@/components/common/header/workspace-crumb-select";
 import Layout from "@/components/common/layout";
-import { ProjectWikiLink } from "@/components/project/wiki/project-wiki-link";
 import { ProjectScopeToggle } from "@/components/project/views/project-scope-toggle";
 import {
   type BoardLayout,
@@ -48,7 +47,6 @@ type ProjectLayoutProps = {
   children: ReactNode;
   showViewSwitcher?: boolean;
   activeView?: ProjectRoute;
-  hideProjectToolbar?: boolean;
   boardLayout?: BoardLayout;
   tasksReturnTo?: TaskLayout;
 };
@@ -62,7 +60,6 @@ export default function ProjectLayout({
   children,
   showViewSwitcher = true,
   activeView,
-  hideProjectToolbar = false,
   boardLayout,
   tasksReturnTo,
 }: ProjectLayoutProps) {
@@ -161,7 +158,7 @@ export default function ProjectLayout({
         </div>
       </Layout.Header>
 
-      {unavailableReason || hideProjectToolbar ? null : (
+      {unavailableReason ? null : (
         <TooltipProvider>
           <div
             className={cn(
@@ -176,12 +173,6 @@ export default function ProjectLayout({
                 currentView={currentView}
                 tasksView={tasksView}
                 onSelect={goToView}
-              />
-            )}
-            {showViewSwitcher && (
-              <ProjectWikiLink
-                workspaceId={workspaceId}
-                projectId={projectId}
               />
             )}
             {summary}

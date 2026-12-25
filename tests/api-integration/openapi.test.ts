@@ -73,8 +73,6 @@ describe("Kaneo API OpenAPI spec", () => {
       "GET /public-project/{id}",
       "GET /public-project/{id}/description",
       "GET /public-project/{id}/task/{taskId}/description",
-      "GET /public/wiki/{shareId}",
-      "GET /public/wiki/{shareId}/images/{imageId}",
       "GET /user/avatar/{id}",
       "POST /mcp/register",
       "POST /tangled-integration/webhook/{integrationId}",

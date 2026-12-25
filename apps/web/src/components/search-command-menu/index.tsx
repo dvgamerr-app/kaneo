@@ -1,6 +1,5 @@
 import { useNavigate } from "@tanstack/react-router";
 import {
-  BookOpen,
   FileText,
   FolderKanban,
   Hash,
@@ -27,14 +26,13 @@ import {
 } from "@/components/ui/command";
 import useGlobalSearch from "@/hooks/queries/search/use-global-search";
 import useActiveWorkspace from "@/hooks/queries/workspace/use-active-workspace";
-import { wikiPageLink } from "@/components/workspace-wiki/workspace-wiki-data";
 
 type SearchResultItem = {
   id: string;
   title: string;
   description?: string;
   content?: string;
-  type: "task" | "project" | "workspace" | "comment" | "activity" | "wiki";
+  type: "task" | "project" | "workspace" | "comment" | "activity";
   projectId?: string;
   workspaceId?: string;
   taskNumber?: number;
@@ -126,9 +124,6 @@ function SearchCommandMenu({ open, setOpen }: SearchCommandMenuProps) {
           });
         }
         break;
-      case "wiki":
-        if (item.workspaceId) navigate(wikiPageLink(item.workspaceId, item.id));
-        break;
     }
   };
 
@@ -144,8 +139,6 @@ function SearchCommandMenu({ open, setOpen }: SearchCommandMenuProps) {
         return MessageSquare;
       case "activity":
         return Zap;
-      case "wiki":
-        return BookOpen;
       default:
         return FileText;
     }
@@ -175,8 +168,6 @@ function SearchCommandMenu({ open, setOpen }: SearchCommandMenuProps) {
           return t("navigation:search.groups.comment");
         case "activity":
           return t("navigation:search.groups.activity");
-        case "wiki":
-          return t("common:wiki.title");
         default:
           return t("navigation:search.groups.fallback");
       }
@@ -217,10 +208,6 @@ function SearchCommandMenu({ open, setOpen }: SearchCommandMenuProps) {
                     <CommandCollection>
                       {(item: SearchResultItem) => {
                         const Icon = getItemIcon(item.type);
-                        const preview =
-                          item.type === "wiki"
-                            ? item.content
-                            : item.description;
                         return (
                           <CommandItem
                             key={`${item.type}-${item.id}`}
@@ -237,9 +224,9 @@ function SearchCommandMenu({ open, setOpen }: SearchCommandMenuProps) {
                               <div className="font-medium text-sm truncate">
                                 {item.title}
                               </div>
-                              {preview && (
+                              {item.description && (
                                 <div className="text-xs text-muted-foreground truncate mt-1">
-                                  {preview}
+                                  {item.description}
                                 </div>
                               )}
                             </div>

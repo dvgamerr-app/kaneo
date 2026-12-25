@@ -10,8 +10,7 @@ type SearchParams = {
     | "projects"
     | "workspaces"
     | "comments"
-    | "activities"
-    | "wiki";
+    | "activities";
   workspaceId: string;
   projectId?: string;
   limit?: number;
