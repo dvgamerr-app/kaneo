@@ -2,8 +2,6 @@
 	"common": {
 		"wiki": {
 			"addCover": "Add cover",
-			"publishCopy": "Publish and copy public link",
-			"copyPublic": "Copy public link",
 			"stopSharing": "Stop sharing",
 			"dragBlock": "Drag block",
 			"rowActions": "Row actions",
@@ -34,7 +32,7 @@
 			"disabled": "Wiki is turned off for this workspace.",
 			"noAccess": "You don’t have access to this Wiki.",
 			"loadError": "Couldn’t load the Wiki.",
-			"pageMissing": "This page couldn’t be found in this project.",
+			"pageMissing": "This page couldn’t be found.",
 			"linkExpired": {
 				"title": "This link has expired",
 				"description": "The owner stopped sharing this page, or it hasn’t been shared yet. Ask them for a new link.",
@@ -60,7 +58,6 @@
 			"new": "New",
 			"newFolder": "New folder",
 			"untitledFolder": "Untitled folder",
-			"toggleTree": "Toggle Wiki pages",
 			"wikiActions": "Wiki actions",
 			"pageActions": "Page actions",
 			"copyPageId": "Copy page ID",
@@ -85,7 +82,6 @@
 				"right": "Right of content"
 			},
 			"addBlock": "Add block",
-			"editProperties": "Edit page properties",
 			"icon": "Icon",
 			"owner": "Owner",
 			"unassigned": "Empty",

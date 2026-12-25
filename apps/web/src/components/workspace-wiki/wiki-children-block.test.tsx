@@ -1,7 +1,17 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import {
+  act,
+  cleanup,
+  fireEvent,
+  render,
+  screen,
+  waitFor,
+} from "@testing-library/react";
 import { afterEach, expect, it, vi } from "vite-plus/test";
-import type { WorkspaceWikiPage } from "@/fetchers/wiki/workspace";
+import {
+  setWikiPresentation,
+  type WorkspaceWikiPage,
+} from "@/fetchers/wiki/workspace";
 import { WikiChildrenBlock } from "./wiki-children-block";
 
 vi.mock("@tanstack/react-router", () => ({
@@ -51,4 +61,34 @@ it("opens the options menu with sort and position choices", async () => {
   expect(
     screen.getByRole("menuitemradio", { name: "common:wiki.children.left" }),
   ).toBeVisible();
+});
+
+it("cancels a rename with Escape and saves it with Enter", async () => {
+  render(
+    <QueryClientProvider client={new QueryClient()}>
+      <WikiChildrenBlock
+        page={page}
+        entries={[]}
+        canEdit
+        onDragStart={() => {}}
+        onDragEnd={() => {}}
+      />
+    </QueryClientProvider>,
+  );
+  const label = screen.getByRole("textbox");
+  const rename = (key: string) => {
+    act(() => label.focus());
+    fireEvent.change(label, { target: { value: "Renamed" } });
+    fireEvent.keyDown(label, { key });
+  };
+  rename("Escape");
+  expect(label).toHaveValue("common:wiki.pagesAndFolders");
+  await Promise.resolve();
+  expect(setWikiPresentation).not.toHaveBeenCalled();
+  rename("Enter");
+  await waitFor(() =>
+    expect(setWikiPresentation).toHaveBeenCalledWith("w1", "p1", {
+      childrenLabel: "Renamed",
+    }),
+  );
 });

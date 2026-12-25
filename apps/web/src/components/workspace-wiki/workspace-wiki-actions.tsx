@@ -12,7 +12,6 @@ import {
 import { type ReactNode, useState } from "react";
 import { useTranslation } from "react-i18next";
 import type { WikiDraft } from "@/components/project/wiki/wiki-document";
-import { ConfirmDialog } from "@/components/settings/confirm-dialog";
 import { ShortcutKeys } from "@/components/shortcuts/shortcut-keys";
 import { Button } from "@/components/ui/button";
 import {
@@ -39,7 +38,7 @@ import {
   workspaceWikiPageOptions,
   workspaceWikiPath,
 } from "./workspace-wiki-data";
-import { wikiAncestors } from "./wiki-ancestors";
+import { WikiPageDialog, type WikiPageOperation } from "./wiki-page-dialog";
 import { useWikiPresentation } from "./use-wiki-presentation";
 
 export function WorkspaceWikiActions({
@@ -62,7 +61,6 @@ export function WorkspaceWikiActions({
   const client = useQueryClient();
   const { share } = useWikiPresentation(page);
   const [dialog, setDialog] = useState<"move" | "delete">();
-  const [destination, setDestination] = useState(page.parentId ?? "");
   const copy = async (text: string) => {
     try {
       await navigator.clipboard.writeText(text);
@@ -99,23 +97,27 @@ export function WorkspaceWikiActions({
     enabled: canEdit && !dialog,
   });
   const update = useMutation({
-    mutationFn: async (operation: "move" | "delete") => {
-      if (operation === "delete")
+    mutationFn: async (operation: WikiPageOperation) => {
+      if (operation.kind === "delete")
         return removeWorkspaceWikiPage(workspaceId, page.id);
-      return moveWorkspaceWikiPage(workspaceId, page.id, destination || null);
+      return moveWorkspaceWikiPage(workspaceId, page.id, operation.parentId);
     },
     onSuccess: async (_, operation) => {
       setDialog(undefined);
-      if (operation === "delete") {
+      if (operation.kind === "delete") {
         client.removeQueries({
           queryKey: workspaceWikiPageOptions(workspaceId, page.id).queryKey,
         });
         if (page.parentId)
-          await navigate(wikiPageLink(workspaceId, page.parentId));
+          await navigate({
+            ...wikiPageLink(workspaceId, page.parentId),
+            ignoreBlocker: true,
+          });
         else
           await navigate({
             to: workspaceWikiPath,
             params: { workspaceId },
+            ignoreBlocker: true,
           });
       } else {
         void client.invalidateQueries({
@@ -136,19 +138,6 @@ export function WorkspaceWikiActions({
         ),
       ),
   });
-
-  const byId = new Map(pages.map((entry) => [entry.id, entry]));
-  const available =
-    dialog === "move"
-      ? pages.filter(
-          (entry) =>
-            entry.id !== page.id &&
-            !wikiAncestors(entry, byId).some(
-              (ancestor) => ancestor.id === page.id,
-            ),
-        )
-      : [];
-  const isMove = dialog === "move";
 
   return (
     <>
@@ -197,12 +186,7 @@ export function WorkspaceWikiActions({
             <>
               {extraItems}
               <MenuSeparator />
-              <DropdownMenuItem
-                onClick={() => {
-                  setDestination(page.parentId ?? "");
-                  setDialog("move");
-                }}
-              >
+              <DropdownMenuItem onClick={() => setDialog("move")}>
                 <FolderInput aria-hidden="true" />
                 {t("common:wiki.movePage")}
               </DropdownMenuItem>
@@ -217,46 +201,17 @@ export function WorkspaceWikiActions({
           )}
         </DropdownMenuContent>
       </DropdownMenu>
-      <ConfirmDialog
-        open={!!dialog}
-        onOpenChange={(open) => {
-          if (!open) setDialog(undefined);
-        }}
-        title={t(isMove ? "common:wiki.movePage" : "common:wiki.deletePage")}
-        description={t(
-          isMove
-            ? "common:wiki.moveDescription"
-            : "common:wiki.deleteDescription",
-          { title: draft.title },
-        )}
-        pending={update.isPending}
-        destructive={!isMove}
-        confirmLabel={t(isMove ? "common:wiki.move" : "common:actions.delete")}
-        confirmDisabled={isMove && destination === (page.parentId ?? "")}
-        onConfirm={() => {
-          if (dialog) update.mutate(dialog);
-        }}
-      >
-        {isMove && (
-          <label className="grid gap-2 text-sm">
-            {t("common:wiki.parentPage")}
-            <select
-              className="rounded-md border border-border bg-background p-2"
-              value={destination}
-              onChange={(event) => setDestination(event.target.value)}
-            >
-              <option value="">{t("common:wiki.title")}</option>
-              {available.map((entry) => (
-                <option key={entry.id} value={entry.id}>
-                  {[...wikiAncestors(entry, byId), entry]
-                    .map((part) => part.title)
-                    .join(" / ")}
-                </option>
-              ))}
-            </select>
-          </label>
-        )}
-      </ConfirmDialog>
+      {dialog && (
+        <WikiPageDialog
+          kind={dialog}
+          page={{ ...page, title: draft.title }}
+          pages={pages}
+          rootLabel={t("common:wiki.title")}
+          pending={update.isPending}
+          onClose={() => setDialog(undefined)}
+          onConfirm={(operation) => update.mutate(operation)}
+        />
+      )}
     </>
   );
 }

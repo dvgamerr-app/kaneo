@@ -35,7 +35,12 @@ function ProjectWikiRoute() {
         workspaceId={workspaceId}
         projectId={projectId}
         pageId={page}
-        openPage={(pageId) => void navigate({ search: { page: pageId } })}
+        openPage={(pageId, discardDraft) =>
+          void navigate({
+            search: { page: pageId },
+            ignoreBlocker: discardDraft,
+          })
+        }
       />
     </ProjectLayout>
   );
