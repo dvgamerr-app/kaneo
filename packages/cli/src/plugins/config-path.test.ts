@@ -1,3 +1,4 @@
+import { join, resolve } from "node:path";
 import { Result } from "effect";
 import { describe, expect, it } from "vite-plus/test";
 import { resolveConfigPath } from "./config-path.js";
@@ -11,9 +12,9 @@ describe("resolveConfigPath", () => {
       resolveConfigPath({
         ...base,
         flag: "conf/kaneo.config.ts",
-        exists: existing(["/home/me/conf/kaneo.config.ts"]),
+        exists: existing([resolve("/home/me/conf/kaneo.config.ts")]),
       }),
-    ).toEqual(Result.succeed("/home/me/conf/kaneo.config.ts"));
+    ).toEqual(Result.succeed(resolve("/home/me/conf/kaneo.config.ts")));
   });
 
   it("fails when --config points to a missing file", () => {
@@ -23,7 +24,7 @@ describe("resolveConfigPath", () => {
       exists: () => false,
     });
     expect(Result.isFailure(result) && result.failure.message).toBe(
-      "--config points to /home/me/missing.ts, which does not exist.",
+      `--config points to ${resolve("/home/me/missing.ts")}, which does not exist.`,
     );
   });
 
@@ -33,11 +34,11 @@ describe("resolveConfigPath", () => {
         ...base,
         flag: undefined,
         exists: existing([
-          "/srv/project/kaneo.config.js",
-          "/srv/project/kaneo.config.mjs",
+          join("/srv/project", "kaneo.config.js"),
+          join("/srv/project", "kaneo.config.mjs"),
         ]),
       }),
-    ).toEqual(Result.succeed("/srv/project/kaneo.config.js"));
+    ).toEqual(Result.succeed(join("/srv/project", "kaneo.config.js")));
     expect(
       resolveConfigPath({ ...base, flag: undefined, exists: () => false }),
     ).toEqual(Result.succeed(null));

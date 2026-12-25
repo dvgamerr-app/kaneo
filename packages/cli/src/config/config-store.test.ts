@@ -1,6 +1,6 @@
 import { mkdtemp, readFile, stat, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { join, normalize } from "node:path";
 import { Effect, Result } from "effect";
 import { describe, expect, it } from "vite-plus/test";
 import { configPath } from "./config-path.js";
@@ -18,9 +18,11 @@ describe("configPath", () => {
       "/x/c.json",
     );
     expect(configPath({ XDG_CONFIG_HOME: "/xdg" }, "/home/a")).toBe(
-      "/xdg/kaneo/config.json",
+      normalize("/xdg/kaneo/config.json"),
     );
-    expect(configPath({}, "/home/a")).toBe("/home/a/.config/kaneo/config.json");
+    expect(configPath({}, "/home/a")).toBe(
+      normalize("/home/a/.config/kaneo/config.json"),
+    );
   });
 });
 
@@ -38,8 +40,11 @@ describe("makeConfigStore", () => {
       token: "secret",
     }));
     await Effect.runPromise(store.save(config));
-    expect((await stat(path)).mode & 0o777).toBe(0o600);
-    expect((await stat(join(path, ".."))).mode & 0o777).toBe(0o700);
+    // Windows has no POSIX permission bits to check.
+    if (process.platform !== "win32") {
+      expect((await stat(path)).mode & 0o777).toBe(0o600);
+      expect((await stat(join(path, ".."))).mode & 0o777).toBe(0o700);
+    }
     expect(await Effect.runPromise(store.load)).toEqual(config);
   });
 
