@@ -12,6 +12,7 @@ import { canAccessProject } from "../../project-access/can-access-project";
 import { projectAccessCondition } from "../../project-access/project-access-condition";
 import { escapeLikePattern } from "../like-pattern";
 import { TASK_SHORT_ID_PATTERN } from "../task-short-id";
+import { searchWikiPages } from "./search-wiki-pages";
 
 type SearchParams = {
   query: string;
@@ -23,7 +24,8 @@ type SearchParams = {
     | "projects"
     | "workspaces"
     | "comments"
-    | "activities";
+    | "activities"
+    | "wiki";
   workspaceId?: string;
   projectId?: string;
   limit?: number;
@@ -31,7 +33,7 @@ type SearchParams = {
 
 type SearchResult = {
   id: string;
-  type: "task" | "project" | "workspace" | "comment" | "activity";
+  type: "task" | "project" | "workspace" | "comment" | "activity" | "wiki";
   title: string;
   description?: string;
   content?: string;
@@ -481,6 +483,17 @@ async function globalSearch(params: SearchParams): Promise<{
         taskNumber: activity.taskNumber || undefined,
       });
     }
+  }
+
+  // Wiki pages belong to a workspace, so a project filter excludes them.
+  if ((type === "all" || type === "wiki") && !projectId) {
+    const wikiPages = await searchWikiPages(
+      query,
+      accessibleWorkspaceIds.filter((id) => !workspaceId || id === workspaceId),
+      limit,
+    );
+    for (const { excerpt, ...page } of wikiPages)
+      results.push({ ...page, type: "wiki", content: excerpt || undefined });
   }
 
   results.sort((a, b) => {

@@ -3,12 +3,19 @@ import { responseTimestamp, z } from "../openapi";
 export const searchResultSchema = z
   .object({
     id: z.string(),
-    type: z.enum(["task", "project", "workspace", "comment", "activity"]),
+    type: z.enum([
+      "task",
+      "project",
+      "workspace",
+      "comment",
+      "activity",
+      "wiki",
+    ]),
     title: z.string(),
     description: z.string().optional(),
     content: z.string().optional().openapi({
       description:
-        "Matched body text, for comment and activity results. Activities get a rendered summary such as `changed status from Todo to In Progress`.",
+        "Matched body text, for comment, activity, and Wiki results. Wiki pages get a short Markdown excerpt around the match. Activities get a rendered summary such as `changed status from Todo to In Progress`.",
     }),
     projectId: z.string().optional(),
     projectName: z.string().optional(),

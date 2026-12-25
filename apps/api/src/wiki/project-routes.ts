@@ -12,12 +12,16 @@ import {
 import { workspaceAccess } from "../utils/workspace-access-middleware";
 import {
   createWikiPage,
+  deleteWikiPage,
   listWikiPages,
+  moveWikiPage,
   readWikiPage,
   updateWikiPage,
 } from "./controllers";
 import {
   createWikiPageBody,
+  deletedWikiPage,
+  moveWikiPageBody,
   updateWikiPageBody,
   wikiPageList,
   wikiPageParam,
@@ -36,6 +40,11 @@ const failures = {
   403: errorResponse("Project Wiki is disabled or the caller lacks access"),
   404: errorResponse("Project or Wiki page not found"),
 };
+
+const jsonBody = <T>(schema: T) => ({
+  required: true,
+  content: { "application/json": { schema } },
+});
 
 const listPages = createRoute({
   method: "get",
@@ -57,10 +66,7 @@ const createPage = createRoute({
   middleware: write,
   request: {
     params: wikiProjectParam,
-    body: {
-      required: true,
-      content: { "application/json": { schema: createWikiPageBody } },
-    },
+    body: jsonBody(createWikiPageBody),
   },
   responses: {
     201: jsonResponse("Created page", wikiPageResponse),
@@ -89,15 +95,45 @@ const updatePage = createRoute({
   middleware: write,
   request: {
     params: wikiPageParam,
-    body: {
-      required: true,
-      content: { "application/json": { schema: updateWikiPageBody } },
-    },
+    body: jsonBody(updateWikiPageBody),
   },
   responses: {
     200: jsonResponse("Saved Wiki page", wikiPageResponse),
     400: errorResponse("Invalid page"),
     409: errorResponse("The page has changed since its supplied revision"),
+    ...failures,
+  },
+});
+
+const movePage = createRoute({
+  method: "patch",
+  path: "/{pageId}",
+  operationId: "moveProjectWikiPage",
+  tags: ["Wiki"],
+  summary: "Move a Wiki page under another page",
+  middleware: write,
+  request: {
+    params: wikiPageParam,
+    body: jsonBody(moveWikiPageBody),
+  },
+  responses: {
+    200: jsonResponse("Moved Wiki page", wikiPageResponse),
+    400: errorResponse("Invalid parent"),
+    ...failures,
+  },
+});
+
+const deletePage = createRoute({
+  method: "delete",
+  path: "/{pageId}",
+  operationId: "deleteProjectWikiPage",
+  tags: ["Wiki"],
+  summary: "Delete a Wiki page with no nested pages",
+  middleware: write,
+  request: { params: wikiPageParam },
+  responses: {
+    200: jsonResponse("Deleted Wiki page ID", deletedWikiPage),
+    409: errorResponse("Wiki page contains nested pages"),
     ...failures,
   },
 });
@@ -144,6 +180,27 @@ export default apiRouter<BaseVariables & { workspaceId: string }>()
         { projectId, workspaceId: c.get("workspaceId") },
         pageId,
         c.req.valid("json"),
+      ),
+      200,
+    );
+  })
+  .openapi(movePage, async (c) => {
+    const { projectId, pageId } = c.req.valid("param");
+    return c.json(
+      await moveWikiPage(
+        { projectId, workspaceId: c.get("workspaceId") },
+        pageId,
+        c.req.valid("json").parentId,
+      ),
+      200,
+    );
+  })
+  .openapi(deletePage, async (c) => {
+    const { projectId, pageId } = c.req.valid("param");
+    return c.json(
+      await deleteWikiPage(
+        { projectId, workspaceId: c.get("workspaceId") },
+        pageId,
       ),
       200,
     );
