@@ -1,3 +1,4 @@
+import { resolve } from "node:path";
 import { describe, expect, it } from "vite-plus/test";
 import { resolveProjectDir } from "./project-dir.js";
 
@@ -12,7 +13,7 @@ describe("resolveProjectDir", () => {
         cwd: "/home/me/work",
         exists: existing(["/kaneo"]),
       }),
-    ).toBe("/home/me/my-kaneo");
+    ).toBe(resolve("/home/me/my-kaneo"));
   });
 
   it("falls back to KANEO_PROJECT_DIR", () => {
@@ -23,7 +24,7 @@ describe("resolveProjectDir", () => {
         cwd: "/home/me",
         exists: existing(["/kaneo"]),
       }),
-    ).toBe("/srv/kaneo");
+    ).toBe(resolve("/srv/kaneo"));
   });
 
   it("uses /kaneo when it exists, else the working directory", () => {

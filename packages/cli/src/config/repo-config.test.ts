@@ -1,3 +1,4 @@
+import { normalize } from "node:path";
 import { describe, expect, it } from "vite-plus/test";
 import {
   findRepoConfig,
@@ -11,14 +12,15 @@ import {
 
 describe("findRepoConfig", () => {
   const files: Record<string, string> = {
-    "/work/app/.kaneo.json": '{"workspace":"ws_1","project":"KAN"}',
-    "/broken/.kaneo.json": "{nope",
+    [normalize("/work/app/.kaneo.json")]:
+      '{"workspace":"ws_1","project":"KAN"}',
+    [normalize("/broken/.kaneo.json")]: "{nope",
   };
   const read = (path: string) => files[path];
 
   it("walks up from the working directory", () => {
     expect(findRepoConfig("/work/app/src/deep", read)).toEqual({
-      path: "/work/app/.kaneo.json",
+      path: normalize("/work/app/.kaneo.json"),
       workspace: "ws_1",
       project: "KAN",
     });
@@ -32,11 +34,11 @@ describe("findRepoConfig", () => {
 
 describe("linkFilePath", () => {
   const existing = (paths: ReadonlyArray<string>) => (path: string) =>
-    paths.includes(path);
+    paths.map((entry) => normalize(entry)).includes(path);
 
   it("writes at the git repository root", () => {
     expect(linkFilePath("/repo/packages/app", existing(["/repo/.git"]))).toBe(
-      "/repo/.kaneo.json",
+      normalize("/repo/.kaneo.json"),
     );
   });
 
@@ -46,12 +48,12 @@ describe("linkFilePath", () => {
         "/repo/packages/app/src",
         existing(["/repo/.git", "/repo/packages/app/.kaneo.json"]),
       ),
-    ).toBe("/repo/packages/app/.kaneo.json");
+    ).toBe(normalize("/repo/packages/app/.kaneo.json"));
   });
 
   it("uses the current directory outside a repository", () => {
     expect(linkFilePath("/tmp/scratch", existing(["/tmp/.kaneo.json"]))).toBe(
-      "/tmp/scratch/.kaneo.json",
+      normalize("/tmp/scratch/.kaneo.json"),
     );
   });
 });

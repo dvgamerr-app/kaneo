@@ -1,5 +1,5 @@
 import { readFile } from "node:fs/promises";
-import { join } from "node:path";
+import { join, resolve } from "node:path";
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { Effect, Layer, Option, Result } from "effect";
 import { afterEach, describe, expect, it } from "vite-plus/test";
@@ -270,7 +270,7 @@ describe("kaneo plugin add", () => {
     const { result } = run({ projectDir: "/no/such/dir" });
     const outcome = await result;
     expect(Result.isFailure(outcome) && outcome.failure.message).toBe(
-      "The project directory /no/such/dir does not exist.",
+      `The project directory ${resolve("/no/such/dir")} does not exist.`,
     );
   });
 });
