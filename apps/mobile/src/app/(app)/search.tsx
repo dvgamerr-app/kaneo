@@ -1,6 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { router, useLocalSearchParams } from "expo-router";
-import { CircleX, Search } from "lucide-react-native";
+import * as WebBrowser from "expo-web-browser";
+import { BookOpen, CircleX, Search } from "lucide-react-native";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { ActivityIndicator, ScrollView, TextInput, View } from "react-native";
@@ -17,15 +18,17 @@ import type { SearchResult } from "@/lib/api/types";
 import { relativeLong, ticketId } from "@/lib/format";
 import { toPlainText } from "@/lib/markdown";
 import { qk } from "@/lib/query";
+import { useRequiredSession } from "@/lib/session";
 import { font, inset, useColors } from "@/theme";
 
 type Kind = "all" | "tasks" | "projects" | "comments";
 
 export default function SearchScreen() {
   const { workspaceId } = useLocalSearchParams<{ workspaceId: string }>();
-  const { t } = useTranslation(["mobile"]);
+  const { t } = useTranslation(["mobile", "common"]);
   const c = useColors();
   const toast = useToast();
+  const session = useRequiredSession();
   const [input, setInput] = useState("");
   const [query, setQuery] = useState("");
   const [kind, setKind] = useState<Kind>("all");
@@ -45,6 +48,7 @@ export default function SearchScreen() {
     { title: t("mobile:search.kinds.comments"), type: "comment" },
     { title: t("mobile:search.kinds.activity"), type: "activity" },
     { title: t("mobile:search.kinds.projects"), type: "project" },
+    { title: t("common:wiki.title"), type: "wiki" },
   ];
   // Only count result types the screen has a group for, so the empty state still shows.
   const results = (search.data?.results ?? []).filter((r) =>
@@ -67,6 +71,11 @@ export default function SearchScreen() {
         pathname: "/board/[projectId]",
         params: { projectId: r.id, workspaceId: r.workspaceId ?? workspaceId },
       });
+    // The app has no Wiki screen, so pages open on the web.
+    if (r.type === "wiki")
+      return void WebBrowser.openBrowserAsync(
+        `${session.serverUrl}/dashboard/workspace/${r.workspaceId ?? workspaceId}/wiki/${r.id}`,
+      );
     // Comment and activity hits only carry the task's ticket key, so resolve it to a task id.
     if (r.projectSlug && r.taskNumber) {
       try {
@@ -225,6 +234,8 @@ export default function SearchScreen() {
                         <StatusIcon status={r.status ?? "to-do"} />
                       ) : isNote ? (
                         <Avatar name={r.userName ?? "?"} size={24} />
+                      ) : g.type === "wiki" ? (
+                        <BookOpen size={16} color={c.ink2} strokeWidth={2} />
                       ) : (
                         <ProjectIcon color={c.ink2} />
                       )}

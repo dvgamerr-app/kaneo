@@ -35,6 +35,7 @@ export const SEARCH_TYPES = [
   "workspaces",
   "comments",
   "activities",
+  "wiki",
 ] as const;
 export type SearchType = (typeof SEARCH_TYPES)[number];
 
