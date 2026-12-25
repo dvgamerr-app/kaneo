@@ -191,29 +191,6 @@ describe("user WebSocket lifecycle", () => {
     });
   });
 
-  it("applies Wiki changes from other windows and skips its own", () => {
-    renderHook(useUserWebSocket);
-    const receive = (from: string) =>
-      act(() =>
-        TestSocket.instances[0].onmessage?.({
-          data: JSON.stringify({
-            type: "WORKSPACE_WIKI_UPDATED",
-            workspaceId: "workspace",
-            pageId: "page",
-            tree: false,
-            windowId: from,
-          }),
-        }),
-      );
-    receive("local-test");
-    expect(client.invalidateQueries).not.toHaveBeenCalled();
-    receive("another-window");
-    expect(client.invalidateQueries).toHaveBeenCalledWith({
-      queryKey: ["workspace-wiki", "workspace", "page"],
-      exact: true,
-    });
-  });
-
   it("refetches plugins after reconnecting, since updates sent while offline are lost", () => {
     renderHook(useUserWebSocket);
     const first = TestSocket.instances[0];

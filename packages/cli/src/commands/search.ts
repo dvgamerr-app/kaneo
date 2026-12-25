@@ -120,6 +120,6 @@ export const search = Command.make(
   },
   (options) => runSearch(options),
 ).pipe(
-  Command.withDescription("Search tasks, projects, comments and wiki pages"),
+  Command.withDescription("Search tasks, projects and comments"),
   Command.provide(ApiLayer),
 );

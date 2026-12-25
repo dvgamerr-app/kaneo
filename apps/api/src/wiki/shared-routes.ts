@@ -7,18 +7,14 @@ import {
   jsonResponse,
   z,
 } from "../openapi";
-import { readClientIp } from "../utils/client-ip";
-import { wikiImageResponse } from "./image-response";
-import { createShareLookupLimit } from "./share-lookup-limit";
 import {
   memberWikiLocation,
-  publicWikiImage,
   publicWikiPage,
-} from "./workspace-sharing";
+  readWorkspaceWikiImage,
+} from "./workspace-pages";
 
 const id = z.string().min(1).max(128);
 const params = z.object({ shareId: id });
-const limitedLookup = createShareLookupLimit();
 const missing = errorResponse("Wiki page unavailable");
 export const wikiLocationRoutes = apiRouter().openapi(
   createRoute({
@@ -77,15 +73,11 @@ export const sharedWikiRoutes = apiRouter()
           }),
         ),
         404: missing,
-        429: errorResponse("Too many unknown links; retry after Retry-After"),
       },
     }),
     async (c) => {
       c.header("Cache-Control", "no-store");
-      const page = await limitedLookup(readClientIp(c.req.raw.headers), () =>
-        publicWikiPage(c.req.valid("param").shareId),
-      );
-      return c.json(page, 200);
+      return c.json(await publicWikiPage(c.req.valid("param").shareId), 200);
     },
   )
   .openapi(
@@ -104,14 +96,27 @@ export const sharedWikiRoutes = apiRouter()
             "image/*": { schema: { type: "string", format: "binary" } },
           },
         },
-        304: { description: "The image matches If-None-Match" },
         404: missing,
       },
     }),
     async (c) => {
       const { shareId, imageId } = c.req.valid("param");
-      return wikiImageResponse(c, imageId, (withData) =>
-        publicWikiImage(shareId, imageId, withData),
+      const page = await publicWikiPage(shareId);
+      const { pageId } = page;
+      const reference = `/wiki/pages/${pageId}/images/${imageId}`;
+      if (page.coverId !== imageId && !page.content.includes(reference))
+        throw new HTTPException(404);
+      const image = await readWorkspaceWikiImage(
+        page.workspaceId,
+        pageId,
+        imageId,
       );
+      return new Response(new Uint8Array(image.data), {
+        headers: {
+          "Content-Type": image.mimeType,
+          "Cache-Control": "no-store",
+          "X-Content-Type-Options": "nosniff",
+        },
+      });
     },
   );

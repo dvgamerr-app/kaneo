@@ -1,5 +1,5 @@
 import { GripVertical, MoreHorizontal } from "lucide-react";
-import { useRef, useState } from "react";
+import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Button } from "@/components/ui/button";
 import {
@@ -53,13 +53,10 @@ export function WikiChildrenBlock({
   const title = page.childrenLabel ?? fallback;
   const [draft, setDraft] = useState<string | null>(null);
 
-  // Blur runs before the cleared draft renders, so Escape has to say so.
-  const cancelled = useRef(false);
-
   const commitLabel = () => {
     const next = (draft ?? title).trim();
     setDraft(null);
-    if (cancelled.current || next === title) return;
+    if (next === title) return;
     settings.mutate({ childrenLabel: next === fallback ? null : next });
   };
 
@@ -90,15 +87,12 @@ export function WikiChildrenBlock({
             maxLength={80}
             className="min-w-0 flex-1 rounded bg-transparent px-1 text-sm font-semibold hover:bg-accent focus:bg-accent focus:outline-none"
             value={draft ?? title}
-            onFocus={() => {
-              cancelled.current = false;
-            }}
             onChange={(event) => setDraft(event.target.value)}
             onBlur={commitLabel}
             onKeyDown={(event) => {
               if (event.key === "Enter") event.currentTarget.blur();
               if (event.key === "Escape") {
-                cancelled.current = true;
+                setDraft(null);
                 event.currentTarget.blur();
               }
             }}

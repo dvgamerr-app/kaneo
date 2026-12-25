@@ -1,10 +1,10 @@
-type TreeEntry = { id: string; parentId: string | null };
+import type { WorkspaceWikiEntry } from "@/fetchers/wiki/workspace";
 
-export function wikiAncestors<Entry extends TreeEntry>(
-  page: TreeEntry,
-  byId: Map<string, Entry>,
+export function wikiAncestors(
+  page: WorkspaceWikiEntry,
+  byId: Map<string, WorkspaceWikiEntry>,
 ) {
-  const ancestors: Entry[] = [];
+  const ancestors: WorkspaceWikiEntry[] = [];
   const visited = new Set([page.id]);
   let parent = page.parentId;
   while (parent && !visited.has(parent)) {

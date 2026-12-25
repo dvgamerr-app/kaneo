@@ -2,7 +2,6 @@ import { eq } from "drizzle-orm";
 import { HTTPException } from "hono/http-exception";
 import db from "../database";
 import { workspaceTable } from "../database/schema";
-import { publishEvent } from "../events";
 import { getInstanceSettings } from "../instance-settings/get-instance-settings";
 import { isUnsplashEnabled } from "./unsplash";
 import { wikiDisabled } from "./wiki-disabled";
@@ -37,7 +36,6 @@ export async function updateWorkspaceWiki(
     .returning({ enabled: workspaceTable.wikiEnabled });
   if (!workspace)
     throw new HTTPException(404, { message: "Workspace not found" });
-  await publishEvent("workspace_wiki.updated", { workspaceId, tree: true });
   return {
     instanceEnabled: true,
     workspaceEnabled: workspace.enabled,

@@ -16,7 +16,7 @@ type ProjectScope = { projectId: string; workspaceId: string };
 async function assertWikiAccess(
   scope: ProjectScope,
   database: DbOrTx,
-  mode: "read" | "write" | "tree" = "read",
+  write = false,
 ) {
   const query = database
     .select({
@@ -31,17 +31,10 @@ async function assertWikiAccess(
         eq(workspaceTable.id, scope.workspaceId),
       ),
     );
-  // Readers take no lock: a row lock is a disk write. "tree" writers (move,
-  // delete) exclude every other writer, so a page cannot gain a child or end up
-  // inside itself halfway through.
-  const [project] = await (mode === "read"
-    ? query
-    : mode === "tree"
-      ? query.for("no key update", { of: projectTable })
-      : query.for("share"));
+  const [project] = await query.for("share");
   if (!project) throw new HTTPException(404, { message: "Project not found" });
   if (!project.enabled) throw wikiDisabled();
-  if (mode !== "read" && project.archivedAt) {
+  if (write && project.archivedAt) {
     throw new HTTPException(403, {
       message: "Archived projects are read-only",
     });
@@ -98,7 +91,7 @@ export async function createWikiPage(
 ) {
   if (!(await getInstanceSettings()).wikiEnabled) throw wikiDisabled();
   return db.transaction(async (tx) => {
-    await assertWikiAccess(scope, tx, "write");
+    await assertWikiAccess(scope, tx, true);
     if (input.parentId) await findPage(tx, scope.projectId, input.parentId);
     const [page] = await tx
       .insert(wikiPageTable)
@@ -120,7 +113,7 @@ export async function updateWikiPage(
 ) {
   if (!(await getInstanceSettings()).wikiEnabled) throw wikiDisabled();
   return db.transaction(async (tx) => {
-    await assertWikiAccess(scope, tx, "write");
+    await assertWikiAccess(scope, tx, true);
     const { title, content, revision } = input;
     const [page] = await tx
       .update(wikiPageTable)
@@ -144,67 +137,5 @@ export async function updateWikiPage(
       code: "WIKI_PAGE_CHANGED",
       message: "This wiki page was edited elsewhere",
     });
-  });
-}
-
-export async function moveWikiPage(
-  scope: ProjectScope,
-  pageId: string,
-  parentId: string | null,
-) {
-  if (!(await getInstanceSettings()).wikiEnabled) throw wikiDisabled();
-  return db.transaction(async (tx) => {
-    await assertWikiAccess(scope, tx, "tree");
-    await findPage(tx, scope.projectId, pageId);
-    let ancestor = parentId;
-    while (ancestor) {
-      if (ancestor === pageId)
-        throw new HTTPException(400, {
-          message: "A Wiki page cannot contain itself",
-        });
-      const [parent] = await tx
-        .select({ parentId: wikiPageTable.parentId })
-        .from(wikiPageTable)
-        .where(pageScope(scope.projectId, ancestor));
-      if (!parent)
-        throw new HTTPException(404, { message: "Wiki page not found" });
-      ancestor = parent.parentId;
-    }
-    const [moved] = await tx
-      .update(wikiPageTable)
-      .set({ parentId })
-      .where(pageScope(scope.projectId, pageId))
-      .returning();
-    if (!moved) throw new Error("Wiki page move returned no row");
-    return moved;
-  });
-}
-
-export async function deleteWikiPage(scope: ProjectScope, pageId: string) {
-  if (!(await getInstanceSettings()).wikiEnabled) throw wikiDisabled();
-  return db.transaction(async (tx) => {
-    await assertWikiAccess(scope, tx, "tree");
-    const [child] = await tx
-      .select({ id: wikiPageTable.id })
-      .from(wikiPageTable)
-      .where(
-        and(
-          eq(wikiPageTable.projectId, scope.projectId),
-          eq(wikiPageTable.parentId, pageId),
-        ),
-      )
-      .limit(1);
-    if (child)
-      throw new ApiError(409, {
-        code: "WIKI_HAS_CHILDREN",
-        message: "Move or delete the nested pages first",
-      });
-    const [removed] = await tx
-      .delete(wikiPageTable)
-      .where(pageScope(scope.projectId, pageId))
-      .returning({ id: wikiPageTable.id });
-    if (!removed)
-      throw new HTTPException(404, { message: "Wiki page not found" });
-    return removed;
   });
 }

@@ -10,7 +10,6 @@ import {
 } from "@/lib/evict-workspace-cache";
 import { authClient } from "@/lib/auth-client";
 import { reconcileProjectAccess } from "@/lib/reconcile-project-access";
-import { refreshAllWikis, refreshWiki } from "@/lib/refresh-wiki";
 
 export function getUserWsUrl() {
   const base = getApiUrl("ws");
@@ -104,7 +103,6 @@ export function useUserWebSocket() {
         if (disposed || activeSocket !== ws) return;
         if (hasConnected) {
           void queryClient.invalidateQueries({ queryKey: ["plugins"] });
-          refreshAllWikis(queryClient);
         }
         hasConnected = true;
         retryDelay = BASE_DELAY;
@@ -124,10 +122,6 @@ export function useUserWebSocket() {
             workspaceId?: string;
             workspaceIds?: string[] | null;
             reason?: string;
-            pageId?: string;
-            tree?: boolean;
-            updatedAt?: string;
-            windowId?: string;
           };
           if (message.type === "USER_ACCESS_REVOKED") {
             leaveSession();
@@ -211,14 +205,6 @@ export function useUserWebSocket() {
             void queryClient.invalidateQueries({
               queryKey: ["plugins", message.workspaceId],
             });
-          }
-          if (
-            message.type === "WORKSPACE_WIKI_UPDATED" &&
-            message.workspaceId &&
-            message.windowId !== windowId
-          ) {
-            const { workspaceId, pageId, tree, updatedAt } = message;
-            refreshWiki(queryClient, { workspaceId, pageId, tree, updatedAt });
           }
         } catch {
           // Ignore malformed messages

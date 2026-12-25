@@ -5,7 +5,6 @@ import { useTranslation } from "react-i18next";
 import { Button } from "@/components/ui/button";
 import { createWikiPage, saveWikiPage } from "@/fetchers/wiki";
 import { HttpError } from "@/lib/http-error";
-import { ProjectWikiActions } from "./project-wiki-actions";
 import { WikiDocument } from "./wiki-document";
 import { WikiPageTree } from "./wiki-page-tree";
 import {
@@ -23,11 +22,10 @@ export function ProjectWiki({
   workspaceId: string;
   projectId: string;
   pageId?: string;
-  openPage: (pageId?: string, discardDraft?: boolean) => void;
+  openPage: (pageId: string) => void;
 }) {
   const { t } = useTranslation();
   const [newPageId, setNewPageId] = useState<string>();
-  const [dirty, setDirty] = useState(false);
   const queryClient = useQueryClient();
   const settings = useQuery(wikiSettingsOptions(workspaceId));
   const enabled =
@@ -78,7 +76,7 @@ export function ProjectWiki({
             aria-hidden="true"
             className="size-4 text-muted-foreground"
           />
-          {t("common:wiki.projectTitle")}
+          {t("common:wiki.title")}
         </h1>
         {enabled && !displayError && canEdit && (
           <Button
@@ -141,7 +139,6 @@ export function ProjectWiki({
           />
           {pageId ? (
             page.isError &&
-            !(dirty && page.data) &&
             (!page.data || forbidden(page.error) || notFound) ? (
               <div className="flex flex-wrap items-center gap-2 p-6">
                 <p role="alert" className="text-sm">
@@ -178,18 +175,6 @@ export function ProjectWiki({
                   return saved;
                 }}
                 canEdit={canEdit}
-                onDirtyChange={setDirty}
-                renderToolbar={(draft) =>
-                  canEdit && (
-                    <ProjectWikiActions
-                      workspaceId={workspaceId}
-                      page={page.data}
-                      pages={list.data?.pages ?? []}
-                      title={draft.title}
-                      openPage={openPage}
-                    />
-                  )
-                }
                 focusTitle={newPageId === pageId}
                 reload={() => page.refetch({ throwOnError: true })}
               />

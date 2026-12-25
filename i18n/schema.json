@@ -16,6 +16,12 @@
 						"addCover": {
 							"type": "string"
 						},
+						"publishCopy": {
+							"type": "string"
+						},
+						"copyPublic": {
+							"type": "string"
+						},
 						"stopSharing": {
 							"type": "string"
 						},
@@ -186,6 +192,9 @@
 						"untitledFolder": {
 							"type": "string"
 						},
+						"toggleTree": {
+							"type": "string"
+						},
 						"wikiActions": {
 							"type": "string"
 						},
@@ -270,6 +279,9 @@
 							]
 						},
 						"addBlock": {
+							"type": "string"
+						},
+						"editProperties": {
 							"type": "string"
 						},
 						"icon": {
@@ -504,6 +516,8 @@
 					},
 					"required": [
 						"addCover",
+						"publishCopy",
+						"copyPublic",
 						"stopSharing",
 						"dragBlock",
 						"rowActions",
@@ -550,6 +564,7 @@
 						"new",
 						"newFolder",
 						"untitledFolder",
+						"toggleTree",
 						"wikiActions",
 						"pageActions",
 						"copyPageId",
@@ -561,6 +576,7 @@
 						"pagesAndFolders",
 						"children",
 						"addBlock",
+						"editProperties",
 						"icon",
 						"owner",
 						"unassigned",

@@ -26,11 +26,7 @@ export function WikiIcon({
         {parsed.emoji}
       </span>
     );
-  // The API checks only the name's shape, so "constructor" can get here.
-  const custom =
-    parsed && Object.hasOwn(wikiIconSet, parsed.name)
-      ? wikiIconSet[parsed.name]
-      : undefined;
+  const custom = parsed ? wikiIconSet[parsed.name] : undefined;
   // Icons come from a fixed module-level map, never created during render.
   return createElement(custom ?? (kind === "folder" ? Folder : FileText), {
     "aria-hidden": true,

@@ -16,7 +16,6 @@ export function WikiDocument({
   canEdit,
   focusTitle,
   reload,
-  onDirtyChange,
   className,
   showBlockInsertButton,
   uploadImage,
@@ -29,7 +28,6 @@ export function WikiDocument({
   canEdit: boolean;
   focusTitle: boolean;
   reload: () => Promise<unknown>;
-  onDirtyChange?: (dirty: boolean) => void;
   className?: string;
   showBlockInsertButton?: boolean;
   uploadImage?: (file: File) => ReturnType<typeof uploadWorkspaceWikiImage>;
@@ -40,8 +38,6 @@ export function WikiDocument({
 }) {
   const { t } = useTranslation();
   const [draft, setDraft] = useState<WikiDraft | null>(null);
-  // The server trims titles; keep a space typed between two words.
-  const [typedTitle, setTypedTitle] = useState<string | null>(null);
   const [reloadFailed, setReloadFailed] = useState(false);
   const titleRef = useRef<HTMLInputElement>(null);
   const current = draft ?? {
@@ -57,18 +53,13 @@ export function WikiDocument({
     if (focusTitle) titleRef.current?.select();
   }, [focusTitle]);
 
-  useEffect(() => {
-    onDirtyChange?.(dirty);
-    return () => onDirtyChange?.(false);
-  }, [dirty, onDirtyChange]);
-
   useBlocker({
     shouldBlockFn: () =>
       dirty && !window.confirm(t("common:wiki.leaveUnsaved")),
     enableBeforeUnload: dirty,
   });
 
-  const { mutate, reset, isPending, error, variables } = useMutation({
+  const { mutate, reset, isPending, error } = useMutation({
     mutationFn: save,
     onSuccess: (saved, submitted) => {
       setDraft((latest) =>
@@ -79,17 +70,14 @@ export function WikiDocument({
     },
   });
 
-  const conflict =
-    error instanceof HttpError && error.code === "WIKI_PAGE_CHANGED";
-  // After a failed save, wait for another edit instead of retrying in a loop.
-  const stuck = conflict || (error !== null && variables === draft);
-
   useEffect(() => {
-    if (!draft || !valid || !canEdit || isPending || stuck) return;
+    if (!draft || !valid || !canEdit || isPending || error) return;
     const timer = window.setTimeout(() => mutate(draft), 700);
     return () => window.clearTimeout(timer);
-  }, [draft, valid, canEdit, isPending, stuck, mutate]);
+  }, [draft, valid, canEdit, isPending, error, mutate]);
 
+  const conflict =
+    error instanceof HttpError && error.code === "WIKI_PAGE_CHANGED";
   const status = isPending
     ? t("common:wiki.saving")
     : dirty
@@ -131,15 +119,9 @@ export function WikiDocument({
         className="w-full border-0 bg-transparent py-1 text-4xl font-semibold tracking-tight focus:outline-none"
         maxLength={160}
         required
-        value={
-          typedTitle?.trim() === current.title.trim()
-            ? typedTitle
-            : current.title
-        }
-        onBlur={() => setTypedTitle(null)}
+        value={current.title}
         onChange={(event) => {
           const title = event.target.value;
-          setTypedTitle(title);
           setDraft((previous) => ({ ...(previous ?? current), title }));
         }}
       />

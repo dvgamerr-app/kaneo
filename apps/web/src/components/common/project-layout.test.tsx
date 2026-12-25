@@ -167,7 +167,7 @@ describe("ProjectLayout access states", () => {
     ).toBeVisible();
   });
 
-  it("renders project controls with a Wiki link when Wiki is enabled", () => {
+  it("renders project controls without a Wiki link when Wiki is enabled", () => {
     project.current = { data: { name: "Alpha" }, error: null };
     renderLayout();
 
@@ -175,10 +175,8 @@ describe("ProjectLayout access states", () => {
     expect(screen.getByText("Toolbar action")).toBeVisible();
     expect(screen.getByText("5 tasks")).toBeVisible();
     expect(
-      screen
-        .getByRole("link", { name: "common:wiki.projectTitle" })
-        .getAttribute("href"),
-    ).toBe("/dashboard/workspace/$workspaceId/project/$projectId/wiki");
+      screen.queryByRole("link", { name: "common:wiki.projectTitle" }),
+    ).toBeNull();
   });
 
   it("marks tasks as current and links the backlog", () => {

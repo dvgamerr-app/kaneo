@@ -1,7 +1,6 @@
 import { createFileRoute, redirect } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
-import PageTitle from "@/components/page-title";
 import { MarkdownRenderer } from "@/components/public-project/markdown-renderer";
 import { authClient } from "@/lib/auth-client";
 import { getApiUrl } from "@/fetchers/get-api-url";
@@ -73,7 +72,6 @@ function SharedWiki() {
     .replaceAll('src="' + relativeBase, 'src="' + publicImages);
   return (
     <main className="h-full w-full overflow-y-auto">
-      <PageTitle title={page.title} />
       {page.coverId && (
         <img
           alt=""

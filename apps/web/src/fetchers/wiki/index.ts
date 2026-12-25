@@ -58,25 +58,6 @@ export async function saveWikiPage(
   return response.json();
 }
 
-export async function moveWikiPage(
-  projectId: string,
-  pageId: string,
-  parentId: string | null,
-) {
-  const response = await wikiPage.$patch({
-    param: { projectId, pageId },
-    json: { parentId },
-  });
-  if (!response.ok) throw await HttpError.fromResponse(response);
-  return response.json();
-}
-
-export async function removeWikiPage(projectId: string, pageId: string) {
-  const response = await wikiPage.$delete({ param: { projectId, pageId } });
-  if (!response.ok) throw await HttpError.fromResponse(response);
-  return response.json();
-}
-
 export type WikiPage = Awaited<ReturnType<typeof getWikiPage>>;
 export type WikiPageSummary = Awaited<
   ReturnType<typeof listWikiPages>

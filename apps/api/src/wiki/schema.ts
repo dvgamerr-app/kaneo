@@ -36,12 +36,6 @@ export const wikiPageResponse = wikiPageSummary.extend({
   updatedAt: responseTimestamp,
 });
 
-export const moveWikiPageBody = z.object({
-  parentId: wikiId
-    .nullable()
-    .describe("The new parent page; null moves the page to the top level"),
-});
-export const deletedWikiPage = z.object({ id: wikiId });
 export const createWikiPageBody = z.object({
   title,
   parentId: wikiId.nullish(),

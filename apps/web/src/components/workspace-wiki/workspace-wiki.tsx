@@ -7,7 +7,6 @@ import {
   Folder,
   Plus,
 } from "lucide-react";
-import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import WorkspaceLayout from "@/components/common/workspace-layout";
 import PageTitle from "@/components/page-title";
@@ -33,7 +32,7 @@ import { WorkspaceWikiActions } from "./workspace-wiki-actions";
 import {
   useCreateWorkspaceWikiPage,
   useWorkspaceWiki,
-  storeSavedWikiPage,
+  workspaceWikiListOptions,
   workspaceWikiPageOptions,
   workspaceWikiPath,
   wikiPageLink,
@@ -49,7 +48,6 @@ export function WorkspaceWiki({
 }) {
   const { t } = useTranslation();
   const client = useQueryClient();
-  const [dirty, setDirty] = useState(false);
   const { enabled, settings, list } = useWorkspaceWiki(workspaceId);
   const create = useCreateWorkspaceWikiPage(workspaceId);
   const pageOptions = workspaceWikiPageOptions(workspaceId, pageId ?? "");
@@ -67,10 +65,6 @@ export function WorkspaceWiki({
   const blocked =
     disabled ||
     (error instanceof HttpError && [403, 404].includes(error.status));
-  const failed =
-    blocked || (!!error && (!chosen || !!settings.error || !!list.error));
-  // Losing the page must not take unsaved text with it.
-  const keepDraft = dirty && !!chosen;
   const message = t(
     disabled
       ? "common:wiki.disabled"
@@ -112,15 +106,7 @@ export function WorkspaceWiki({
       <PageTitle title={chosen?.title ?? t("common:wiki.title")} />
       <WorkspaceLayout title={t("common:wiki.title")}>
         <div className="h-full overflow-y-auto">
-          {failed && keepDraft && (
-            <p
-              role="alert"
-              className="border-b border-border px-6 py-3 text-sm text-destructive"
-            >
-              {message}
-            </p>
-          )}
-          {failed && !keepDraft ? (
+          {blocked || (error && (!chosen || settings.error || list.error)) ? (
             <div className="mx-auto flex max-w-4xl flex-wrap items-center gap-3 p-6">
               <p role="status" className="text-sm text-muted-foreground">
                 {message}
@@ -148,7 +134,7 @@ export function WorkspaceWiki({
                 </Link>
               )}
             </div>
-          ) : loading && !keepDraft ? (
+          ) : loading ? (
             <p role="status" className="p-6 text-sm text-muted-foreground">
               {t("common:wiki.loading")}
             </p>
@@ -160,7 +146,6 @@ export function WorkspaceWiki({
                   key={chosen.id}
                   page={chosen}
                   canEdit={canEdit}
-                  onDirtyChange={setDirty}
                   showBlockInsertButton
                   uploadImage={(file) =>
                     uploadWorkspaceWikiImage(workspaceId, chosen.id, file)
@@ -237,7 +222,11 @@ export function WorkspaceWiki({
                       chosen.id,
                       draft,
                     );
-                    await storeSavedWikiPage(client, saved);
+                    client.setQueryData(pageOptions.queryKey, saved);
+                    void client.invalidateQueries({
+                      queryKey: workspaceWikiListOptions(workspaceId).queryKey,
+                      exact: true,
+                    });
                     return saved;
                   }}
                   reload={() => page.refetch({ throwOnError: true })}
